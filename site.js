@@ -107,12 +107,19 @@
     }
   } catch (e) { }
 
-  /* ── loader file size (real Content-Length, never the full app size) ── */
+  /* ── loader file size (read the real decoded size via a 1-byte Range probe;
+        CDN gzip makes Content-Length report the compressed wire size) ── */
   async function loadLoaderSize() {
     try {
-      const res = await fetch('downloads/KrynexLoader.exe', { method: 'HEAD', cache: 'no-store' });
-      if (!res.ok) return;
-      const len = Number(res.headers.get('content-length') || 0);
+      const res = await fetch('downloads/KrynexLoader.exe', { headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
+      let len = 0;
+      if (res.status === 206) {
+        const m = /\/\s*(\d+)\s*$/.exec(res.headers.get('content-range') || '');
+        if (m) len = Number(m[1]);
+      } else if (res.ok) {
+        len = Number(res.headers.get('content-length') || 0);
+      }
+      try { if (res.body && !res.bodyUsed) await res.body.cancel(); } catch (e) { }
       if (len > 1000) {
         setText('#dl-size', fmtSize(len));
         setText('#loader-size', '~' + fmtSize(len));
