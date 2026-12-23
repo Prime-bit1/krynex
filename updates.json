@@ -1,0 +1,17 @@
+{
+    "schema":  1,
+    "version":  "2.3.0",
+    "name":  "VOIDS 2.3.0",
+    "publishedAt":  "2026-12-23T21:36:16Z",
+    "notes":  [
+                  "New live update screen with an animated progress experience while VOIDS updates itself",
+                  "VOIDS Loader is now the single download: it checks WebView2, installs missing components with permission, verifies and installs the latest signed build",
+                  "Faster, smarter release downloads with versioned packages, live speed, size and SHA-256 verification",
+                  "Redesigned website with animated code typer, live terminal activity, bot cards and smoother transitions"
+              ],
+    "site":  "https://prime-bit1.github.io/voids/",
+    "download":  "https://prime-bit1.github.io/voids/releases/Voids-2.3.0.exe?sha256=e7cc2f9f44369f91",
+    "loader":  "https://prime-bit1.github.io/voids/downloads/VoidLoader.exe",
+    "sha256":  "e7cc2f9f44369f91ea4ef4a5ebed317759d182d68d03ed0c71c43dadd4cd71ba",
+    "size":  8795136
+}
