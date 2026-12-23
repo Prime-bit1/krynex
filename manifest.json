@@ -1,19 +1,20 @@
 {
     "schema":  2,
-    "version":  "2.3.0",
-    "name":  "VOIDS 2.3.0",
-    "publishedAt":  "2026-12-23T21:36:16Z",
-    "url":  "https://prime-bit1.github.io/voids/releases/Voids-2.3.0.exe?sha256=e7cc2f9f44369f91",
-    "size":  8795136,
-    "sha256":  "e7cc2f9f44369f91ea4ef4a5ebed317759d182d68d03ed0c71c43dadd4cd71ba",
+    "version":  "2.3.1",
+    "name":  "KRYNEX V2.3.1",
+    "publishedAt":  "2026-12-23T23:39:00Z",
+    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.1.exe?sha256=eec2f8901415b6a1",
+    "size":  8857088,
+    "sha256":  "eec2f8901415b6a12a57ad6bbe9dd4565d2bcd617873a71bd30c1321c36ffca8",
     "notes":  [
-                  "New live update screen with an animated progress experience while VOIDS updates itself",
-                  "VOIDS Loader is now the single download: it checks WebView2, installs missing components with permission, verifies and installs the latest signed build",
-                  "Faster, smarter release downloads with versioned packages, live speed, size and SHA-256 verification",
-                  "Redesigned website with animated code typer, live terminal activity, bot cards and smoother transitions"
+                  "Rebranded to KRYNEX with a new V2.3.1 version scheme: after V2.3.9 comes V2.4.0 and after V2.9.9 comes V3.0.0",
+                  "Startup now shows only the animated splash; the editor never flashes before it, and disabling the startup animation opens the workspace directly",
+                  "Removed the stray minimap strip under the Execute button and polished the splash ring, editor and update gate animations",
+                  "One clean public download: KrynexLoader.exe verifies the RSA-signed manifest, installs WebView2 on request and keeps KRYNEX self-updating",
+                  "New website with live signed-release panel, script demos and refreshed Discord update bots"
               ],
-    "signature":  "qEDGrulZ6w9FfOt7aH4d5p29T9LC0WUFnCpt0wO5JPEyqFhx7H9l2jeYlGztiO7z2O0tH+VHV2FEZ/FUDN720ISfFmWSUskiLhD4WwON52spgv4ebB5aGbUldYE8ISkTmHq9Jz7+z4DfAR90ar1XccW1evh1DTAoNyQyrpTWmnxSqmvMZL0dxlwzBxamwU2xeObEq+xf/iIGthaGt+fDHLVoUrTY8GYYNU+aqTfz6PFe+/IMicROgQnCxZPUjf9m3svvo8TxC1tobnzrQQGWw+nyKK4OPPNJxKBOAMEOyH7CRwxNbM7+xuV6l3sHLPbbGYAiBBQvdAXwLWy11vQyZ46v8uDNT/QOpAoASVNxx25w0PQv1Gddc9bFGIBuqCDK0U2vCwjW4q926YU45F0pDqLe3rpGIMZa0A3b74SWyMk092MWAKjPwhhG05Xd8YV+/FqN+s3CKh7vMRmmWBtLNgb29Yf+kBzNTepeHgBZ3UXKLGwTU3BmpkHTji1tMbdh",
-    "signer":  "VOIDS Publisher",
-    "loader":  "https://prime-bit1.github.io/voids/downloads/VoidLoader.exe",
-    "site":  "https://prime-bit1.github.io/voids/"
+    "signature":  "kLEo9n2NXcmTkgqo+/TLLV3OCkXspNcyRBtrIeUON7LVPE2ErreedJssKNeIR3Nr1bbqKh86L7CTHsc4Iz9UrLx8ue29C7XbcaxDVCEehKKTB37bv9h3rXlxExfXO/N4T9z+Hpcz0pYDgrVLmg46s1u95y43593M47cdL7REqmrIEH/fIXCKnhEqMS9NpKM3tC45fJ/Q2eyrlYjsM7O25fphctzSpMi1+W7VG0VGjZDyNsqYnhdOSHJlbObBglGG0mxuVHWwcevd1WIBAIYOHZNfQBlveruOXjAzsI0qpd/YKu959gA0jwP66TT+eNqCaU6y66GbA6y4iavmvn4GgQXNlsijIfSz26/rjJowkEAy2grveYnIDVgsxGRVrX5Ea3tblpNkBoazxp0QrVMjAotIZTxyS5NYjLAV7IQaGW51JCKcL65Qwr7aXho8vsWZo44Z7hPvn/mYBqDzCfKHOS6sdvWnTAklFTD3qqSPYtdQTNYebQ8F7NTPgTC8s5Xo",
+    "signer":  "KRYNEX Publisher",
+    "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
+    "site":  "https://prime-bit1.github.io/krynex/"
 }

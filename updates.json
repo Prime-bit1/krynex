@@ -1,17 +1,18 @@
 {
     "schema":  1,
-    "version":  "2.3.0",
-    "name":  "VOIDS 2.3.0",
-    "publishedAt":  "2026-12-23T21:36:16Z",
+    "version":  "2.3.1",
+    "name":  "KRYNEX V2.3.1",
+    "publishedAt":  "2026-12-23T23:39:00Z",
     "notes":  [
-                  "New live update screen with an animated progress experience while VOIDS updates itself",
-                  "VOIDS Loader is now the single download: it checks WebView2, installs missing components with permission, verifies and installs the latest signed build",
-                  "Faster, smarter release downloads with versioned packages, live speed, size and SHA-256 verification",
-                  "Redesigned website with animated code typer, live terminal activity, bot cards and smoother transitions"
+                  "Rebranded to KRYNEX with a new V2.3.1 version scheme: after V2.3.9 comes V2.4.0 and after V2.9.9 comes V3.0.0",
+                  "Startup now shows only the animated splash; the editor never flashes before it, and disabling the startup animation opens the workspace directly",
+                  "Removed the stray minimap strip under the Execute button and polished the splash ring, editor and update gate animations",
+                  "One clean public download: KrynexLoader.exe verifies the RSA-signed manifest, installs WebView2 on request and keeps KRYNEX self-updating",
+                  "New website with live signed-release panel, script demos and refreshed Discord update bots"
               ],
-    "site":  "https://prime-bit1.github.io/voids/",
-    "download":  "https://prime-bit1.github.io/voids/releases/Voids-2.3.0.exe?sha256=e7cc2f9f44369f91",
-    "loader":  "https://prime-bit1.github.io/voids/downloads/VoidLoader.exe",
-    "sha256":  "e7cc2f9f44369f91ea4ef4a5ebed317759d182d68d03ed0c71c43dadd4cd71ba",
-    "size":  8795136
+    "site":  "https://prime-bit1.github.io/krynex/",
+    "download":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.1.exe?sha256=eec2f8901415b6a1",
+    "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
+    "sha256":  "eec2f8901415b6a12a57ad6bbe9dd4565d2bcd617873a71bd30c1321c36ffca8",
+    "size":  8857088
 }

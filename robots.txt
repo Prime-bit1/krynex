@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /publisher/
+Disallow: /src/
+Disallow: /cloudflare/
+Disallow: /discord-bots/
+
+Sitemap: https://prime-bit1.github.io/krynex/sitemap.xml

@@ -3,285 +3,472 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>VOIDS — Roblox Lua Executor &amp; Script Workspace</title>
-<meta name="description" content="VOIDS is a fast Roblox Lua executor with a built-in Luau editor, a live script hub and signed automatic updates for Windows." />
+<title>KRYNEX — Roblox Lua Executor &amp; Script Workspace</title>
+<meta name="description" content="KRYNEX is a fast Roblox Lua executor for Windows with a live Luau editor, ScriptBlox / RScripts / WeAreDevs hub, one signed loader and automatic updates." />
 <meta name="theme-color" content="#0b0b10" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta property="og:title" content="KRYNEX — Roblox Lua Executor" />
+<meta property="og:description" content="A fast Roblox Lua executor with a live editor, script hub and signed automatic updates. One download: KrynexLoader.exe." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://prime-bit1.github.io/krynex/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="canonical" href="https://prime-bit1.github.io/krynex/" />
+<link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
 
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
 <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+<div class="bg-beam" aria-hidden="true"></div>
+<canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
 
-<header class="nav">
-  <a class="brand" href="#top" aria-label="VOIDS home">
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav" id="site-nav">
+  <a class="brand" href="#top" aria-label="KRYNEX home">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
       <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
-      <path d="M4 4h4.4l3.6 10.2L15.6 4H20l-6.4 16h-3.2z" fill="url(#lg)"/>
+      <path d="M4.5 4h4.6v6.1L15.2 4h5.5l-7 8 7.6 8h-5.7l-4.5-5.2L9.1 16v4H4.5z" fill="url(#lg)"/>
     </svg>
-    <span>VOIDS</span>
+    <span>KRYNEX</span>
+    <span class="brand-tag"><span id="nav-version">V2.3</span></span>
   </a>
-  <nav class="nav-links" aria-label="Sections">
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
     <a href="#features">Features</a>
     <a href="#download">Download</a>
-    <a href="#install">Install</a>
+    <a href="#release">Release</a>
+    <a href="#bots">Discord bots</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn primary sm" href="#download">Get VOIDS</a>
+  <div class="nav-cta">
+    <a class="nav-ghost" href="#bots">Discord</a>
+    <a class="btn primary sm" href="#download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+      Get KRYNEX
+    </a>
+  </div>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
 </header>
 
 <main id="top">
 
-  <!-- hero -->
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="live-dot"></span> Windows 10 / 11 · signed releases</div>
-      <h1>Run Luau scripts<br><span class="grad">without the friction.</span></h1>
-      <p class="lead">VOIDS is a polished Roblox Lua executor and script workspace: a real code editor, a live hub with ScriptBlox, RScripts and WeAreDevs, instant execution and updates that install themselves.</p>
-      <div class="cta-row">
-        <a class="btn primary big" id="btn-main-download" href="downloads/VoidSetup.exe" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
-          Download VOIDS Setup
-        </a>
-        <a class="btn ghost big" href="downloads/Voids.exe" download>Direct .exe</a>
-      </div>
-      <div class="hero-meta">
-        <span id="hero-version">Checking latest release…</span>
-        <span>·</span>
-        <span>No account required</span>
-        <span>·</span>
-        <span>Automatic updates</span>
-      </div>
+<!-- ── hero ─────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow hero-eyebrow"><span class="live-dot"></span> Signed releases only <span class="dot-sep">·</span> <span id="hero-version">KRYNEX is live</span></div>
+    <h1>Run scripts.<br /><span class="grad">Own the session.</span></h1>
+    <p class="lead">KRYNEX is a fast Roblox Lua executor for Windows with a live Luau workspace, a built-in script hub and <b>signed, automatic updates</b>. One small loader gives you everything — no manual runtime hunting.</p>
+
+    <div class="hero-type" aria-hidden="true">
+      <span class="prompt">lua&gt;</span>
+      <span id="hero-typer" class="typer-text"></span><span class="type-caret"></span>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="app-mock">
-        <div class="am-bar"><i></i><i></i><i></i><span>VOIDS</span></div>
-        <div class="am-body">
-          <div class="am-rail"><b></b><b></b><b></b><b></b></div>
-          <div class="am-main">
-            <div class="am-tabs"><span class="on">welcome.lua</span><span>farm.lua</span><span>ui.lua</span><i>+</i></div>
-            <div class="am-code">
-              <div><em>1</em><span><k>local</k> p = <b>Instance</b>.new(<s>"Part"</s>)</span></div>
-              <div><em>2</em><span>p.Parent = workspace</span></div>
-              <div><em>3</em><span><b>print</b>(<s>"hello from VOIDS"</s>)</span></div>
-              <div><em>4</em><span><c>-- press Ctrl+Enter to run</c></span></div>
-              <div class="caret"><em>5</em><span></span></div>
-            </div>
-            <div class="am-status"><span>Luau</span><span class="ok">attached · 8412</span></div>
+    <div class="cta-row">
+      <a class="btn primary big" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe" id="hero-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+        Download KRYNEX Loader
+      </a>
+      <a class="btn ghost big" href="#bots">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-5.1 0-9 3.4-9 7.7 0 2.4 1.2 4.5 3.2 5.9-.2 1.3-.8 2.4-1.6 3.2 1.9-.1 3.5-.7 4.8-1.7 0.8.2 1.7.3 2.6.3 5.1 0 9-3.4 9-7.7S17.1 3.5 12 3.5z"/><path d="M8.2 11.4h.01M12 11.4h.01M15.8 11.4h.01" /></svg>
+        Meet the Discord bots
+      </a>
+    </div>
+
+    <div class="hero-meta">
+      <span class="meta-chip"><i class="tick"></i>Windows 10 / 11 · 64-bit</span>
+      <span class="meta-chip"><i class="tick"></i>WebView2 installed automatically</span>
+      <span class="meta-chip"><i class="tick"></i>SHA-256 + RSA-3072 verified</span>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="app-mock" id="app-mock">
+      <div class="am-bar">
+        <i></i><i></i><i></i>
+        <span class="am-title">KRYNEX <em><span class="mock-version">V2.3</span></em></span>
+        <span class="am-client"><b></b> Roblox attached</span>
+      </div>
+      <div class="am-body">
+        <div class="am-rail">
+          <b class="on"></b><b></b><b></b><b></b>
+          <b class="am-rail-bottom"></b>
+        </div>
+        <div class="am-main">
+          <div class="am-tabs"><span class="on">welcome.lua</span><span>blade-ball.lua</span><span>+</span></div>
+          <div class="am-code" id="am-code">
+            <div><em>1</em><c>-- Welcome to KRYNEX</c></div>
+            <div><em>2</em><c>-- Live Luau workspace with instant execution</c></div>
+            <div><em>3</em>&nbsp;</div>
+            <div><em>4</em><k>local</k> Players = <b>game</b>:<b>GetService</b>(<s>"Players"</s>)</div>
+            <div><em>5</em><k>local</k> player = Players.LocalPlayer</div>
+            <div><em>6</em><k>if</k> player <k>then</k></div>
+            <div><em>7</em>&nbsp;&nbsp;&nbsp;&nbsp;<b>print</b>(<s>"hello from KRYNEX"</s>)</div>
+            <div><em>8</em><k>end</k></div>
+            <div class="am-typing"><em>9</em><span id="mock-typer"></span><span class="type-caret small"></span></div>
           </div>
-          <div class="am-console">
-            <div class="am-con-title">RUN CONSOLE</div>
-            <div class="am-line"><i class="ok"></i>executed welcome.lua in 14 ms</div>
-            <div class="am-line"><i class="ok"></i>hello from VOIDS</div>
-            <div class="am-line dim"><i></i>waiting for next run…</div>
+          <div class="am-status">
+            <span><i class="am-dot"></i><span id="mock-status">ready</span></span>
+            <span>Ln 8, Col 4 · Luau</span>
+            <span class="am-run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg> Execute</span>
           </div>
         </div>
-      </div>
-      <div class="float-card fc-a"><span class="fc-badge">Verified</span><b>Script hub</b><small>3 live sources · real thumbnails</small></div>
-      <div class="float-card fc-b"><span class="fc-badge acc">Signed</span><b>Auto update</b><small>RSA-verified releases</small></div>
-    </div>
-  </section>
-
-  <!-- stats strip -->
-  <section class="strip">
-    <div><b>3</b><span>live script sources</span></div>
-    <div><b>6+</b><span>theme presets &amp; custom accent</span></div>
-    <div><b>1-click</b><span>from hub to editor to run</span></div>
-    <div><b>RSA-3072</b><span>owner-signed updates</span></div>
-  </section>
-
-  <!-- features -->
-  <section class="section" id="features">
-    <div class="section-head">
-      <div class="eyebrow">Everything in one window</div>
-      <h2>Built for people who actually<br>write and run scripts.</h2>
-    </div>
-    <div class="feature-grid">
-      <article class="feature big">
-        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5.5 4h8.6L18.5 8.5V20h-13z"/><path d="m9.5 12.5-1.7 1.7 1.7 1.7M13 12.5l1.7 1.7-1.7 1.7"/></svg></div>
-        <h3>Real Luau editor</h3>
-        <p>Monaco powered tabs with syntax colors that follow your accent, snippets, drag-friendly layout, saved scripts and tab restore between launches.</p>
-        <div class="mini-code"><span><k>for</k> i = 1, 3 <k>do</k></span><span>&nbsp;&nbsp;<b>print</b>(<s>"run"</s>, i)</span><span><k>end</k></span></div>
-      </article>
-      <article class="feature">
-        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></div>
-        <h3>Live script hub</h3>
-        <p>Browse ScriptBlox, RScripts and WeAreDevs together. Search, filter verified / no-key / not-patched, and see real thumbnails on every card.</p>
-      </article>
-      <article class="feature">
-        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 5v14l12-7z"/></svg></div>
-        <h3>Inspect, then run</h3>
-        <p>Every card opens a detail view with author, stats, key badge and description. Open in editor, execute now, save to your folder or copy the source.</p>
-      </article>
-      <article class="feature">
-        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.6A7.6 7.6 0 0 0 7 6.6l-2.4-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></div>
-        <h3>Make it yours</h3>
-        <p>Theme presets, custom hex accent, animation levels from cinematic to off, editor typography, console behavior and startup options.</p>
-      </article>
-      <article class="feature">
-        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></div>
-        <h3>Owner-signed updates</h3>
-        <p>VOIDS checks a signed manifest at launch. Outdated copies show a non-skippable update window and install the new build in one click.</p>
-      </article>
-      <article class="feature wide">
-        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></div>
-        <h3>Three ways to get it</h3>
-        <p>Use <b>VOIDS Setup</b> for a proper install with Start Menu and Windows Search integration, <b>VOIDS Loader</b> to always start the newest signed build, or grab the single <b>Voids.exe</b> directly.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- download -->
-  <section class="section" id="download">
-    <div class="section-head center">
-      <div class="eyebrow">Download</div>
-      <h2>Pick how you want to install.</h2>
-      <p class="section-sub">All files come from this official site. The latest release is also described in the signed manifest below.</p>
-    </div>
-
-    <div class="download-grid">
-      <article class="dl-card recommended">
-        <div class="dl-tag">Recommended</div>
-        <h3>VOIDS Setup</h3>
-        <p class="dl-file">VoidSetup.exe</p>
-        <p>Fetches the latest signed build, verifies its SHA-256 and signature, installs VOIDS for your user account and adds it to the Start Menu and Windows Search.</p>
-        <ul class="ticks">
-          <li>No admin prompt needed</li>
-          <li>Desktop &amp; Start Menu shortcuts</li>
-          <li>Launches VOIDS when finished</li>
-        </ul>
-        <a class="btn primary block" href="downloads/VoidSetup.exe" download>Download Setup</a>
-      </article>
-
-      <article class="dl-card">
-        <h3>VOIDS Loader</h3>
-        <p class="dl-file">VoidLoader.exe</p>
-        <p>A tiny always-updated launcher. It reads the signed manifest, installs the newest version only when needed, then starts VOIDS for you.</p>
-        <ul class="ticks">
-          <li>Never launches an outdated copy</li>
-          <li>Only downloads when something changed</li>
-          <li>Works as a portable shortcut</li>
-        </ul>
-        <a class="btn block" id="btn-loader" href="downloads/VoidLoader.exe" download>Get VOIDS Loader</a>
-      </article>
-
-      <article class="dl-card">
-        <h3>Direct executable</h3>
-        <p class="dl-file">Voids.exe</p>
-        <p>The complete single-file app. No installer, no extra files: unpack it anywhere and run it. VOIDS still keeps itself updated when newer builds are published.</p>
-        <ul class="ticks">
-          <li>Single portable file</li>
-          <li>Same signed build as the installer</li>
-          <li>Great for USB sticks or quick tests</li>
-        </ul>
-        <a class="btn block" href="downloads/Voids.exe" download>Download Voids.exe</a>
-      </article>
-    </div>
-
-    <div class="release-panel" id="release-panel">
-      <div class="rp-head">
-        <div>
-          <div class="eyebrow">Latest signed release</div>
-          <h3 id="rp-version">Loading manifest…</h3>
-        </div>
-        <div class="rp-badges">
-          <span class="chip">RSA-3072 signed</span>
-          <span class="chip" id="rp-date">—</span>
+        <div class="am-console">
+          <div class="am-console-title">RUN CONSOLE</div>
+          <div class="am-line ok"><i class="ok"></i><span>client attached</span></div>
+          <div class="am-line"><i></i><span>loading workspace…</span></div>
+          <div class="am-line"><i></i><span id="mock-console">executing script…</span></div>
+          <div class="am-line dim"><i></i><span>KRYNEX ready</span></div>
+          <div class="am-console-foot"><span></span><b>0 errors</b></div>
         </div>
       </div>
-      <div class="rp-body">
-        <div>
-          <div class="rp-label">What's new</div>
-          <ul class="notes" id="rp-notes"><li>Loading release notes…</li></ul>
+    </div>
+
+    <div class="float-card fc-a">
+      <div class="fc-row">
+        <span class="fc-badge acc">AUTO UPDATE</span>
+        <span class="fc-pct" id="fc-pct">100%</span>
+      </div>
+      <b>KRYNEX <span id="fc-ver">V2.3.1</span> installed</b>
+      <small>signed · verified · restarted</small>
+      <div class="fc-progress"><i id="fc-bar"></i></div>
+    </div>
+    <div class="float-card fc-b">
+      <span class="fc-badge">CONNECTED</span>
+      <b>RobloxPlayerBeta</b>
+      <small>thread method · beats 60 fps</small>
+    </div>
+  </div>
+</section>
+
+<!-- ── live strip ───────────────────────────────────────── -->
+<div class="strip-wrap">
+  <div class="strip">
+    <div><b>3</b><span>script sources built in</span></div>
+    <div><b>RSA-3072</b><span>owner-signed manifests</span></div>
+    <div><b>1</b><span>download — the KRYNEX Loader</span></div>
+    <div><b id="loader-size">~100 KB</b><span>loader size, zero dependencies</span></div>
+  </div>
+</div>
+
+<!-- ── live terminal + features ─────────────────────────── -->
+<section class="section" id="features">
+  <div class="section-head">
+    <div class="eyebrow">Built for real sessions</div>
+    <h2>Everything you need,<br /><span class="grad">nothing in your way.</span></h2>
+    <p class="section-sub">From the first attach to the hundredth saved script, KRYNEX keeps the workspace fast, clean and always on the newest signed build.</p>
+  </div>
+
+  <div class="feature-grid">
+    <article class="feature big span-2 reveal">
+      <div class="f-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg>
+      </div>
+      <h3>A live Luau workspace</h3>
+      <p>Multi-tab Monaco editor with <b>syntax highlighting, snippets, problem markers and drag-to-reorder tabs</b>. Your tabs restore between launches, and <b>Ctrl+Enter</b> executes against every attached client at once — with a live console right beside it.</p>
+      <div class="mini-terminal" aria-hidden="true">
+        <div class="mt-head"><i></i><i></i><i></i><span>KRYNEX · Run Console</span><b id="mt-clock">live</b></div>
+        <div class="mt-body" id="mt-body"></div>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
+      <h3>Signed self-updates</h3>
+      <p>Every build is announced in a manifest signed with the publisher's <b>RSA-3072</b> key. KRYNEX verifies the signature and SHA-256, then installs and restarts itself with a live progress experience — old builds cannot skip an update.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M9 12h6"/></svg></div>
+      <h3>Three hub sources, one view</h3>
+      <p><b>ScriptBlox, RScripts and WeAreDevs</b> live side by side with real thumbnails. Open any card for a detail view with author, stats, description and one-click <b>open, run, save or copy</b>.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.4 3.4 7.4 8 8 4.6-.6 8-3.6 8-8V7z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div>
+      <h3>Protected native core</h3>
+      <p>The injector core is encrypted per build and never ships as a loose DLL. The Loader stages, verifies and installs the signed package for you, so there is no raw payload to copy or tamper with.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/><path d="M9 9h6v6H9z"/></svg></div>
+      <h3>Makes it yours</h3>
+      <p>Six theme presets, custom hex accents, animation levels, editor font and spacing, minimap, word wrap and console preferences — all persisted per user and applied instantly.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5c0-3 2-5 5-5h5c3 0 5 2 5 5"/><circle cx="12" cy="7.5" r="4"/></svg></div>
+      <h3>Smart clients &amp; elevation</h3>
+      <p>KRYNEX finds running Roblox clients, picks the best attach target, supports multiple clients in parallel and only asks for elevation when Windows actually requires it.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ── download (single file) ───────────────────────────── -->
+<section class="section" id="download">
+  <div class="section-head center">
+    <div class="eyebrow">One file. Everything handled.</div>
+    <h2>Download the <span class="grad">KRYNEX Loader</span></h2>
+    <p class="section-sub">The Loader is the only download you need. It checks your PC, installs anything missing with your permission, verifies the latest signed release and starts KRYNEX.</p>
+  </div>
+
+  <div class="dl-hero">
+    <div class="dl-hero-main">
+      <div class="dl-window-bar"><i></i><i></i><i></i><span>KrynexLoader.exe</span><b>official</b></div>
+      <div class="dl-hero-body">
+        <div class="dl-file-row">
+          <div class="dl-file-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          </div>
+          <div>
+            <h3>KRYNEX Loader</h3>
+            <p class="dl-filename">KrynexLoader.exe <span class="dot-sep">·</span> <span id="dl-size">~100 KB</span> <span class="dot-sep">·</span> Windows x64</p>
+          </div>
+          <span class="pill rec">Recommended</span>
         </div>
-        <div class="rp-facts">
-          <div><span>Download URL</span><code id="rp-url">—</code></div>
-          <div><span>Size</span><code id="rp-size">—</code></div>
-          <div><span>SHA-256</span><code id="rp-sha" class="break">—</code></div>
+        <p class="dl-desc">A tiny always-updated launcher that reads the signed release manifest, checks WebView2 Runtime, downloads the newest KRYNEX build from the official release channel, verifies its SHA-256 and installs it per-user — then opens KRYNEX. No admin prompt needed unless Windows asks for the runtime installer.</p>
+        <ul class="ticks two-col">
+          <li>Checks <b>WebView2 Runtime</b> and offers to download &amp; install Microsoft's official runtime</li>
+          <li>Verifies the <b>RSA-3072 signed manifest</b> and the package SHA-256</li>
+          <li>Installs to <b>%LOCALAPPDATA%\Programs\KRYNEX</b> with Start Menu &amp; Desktop shortcuts</li>
+          <li>Never launches an outdated copy — updates are staged and installed automatically</li>
+          <li>Shows live speed, size, stage and progress for every download</li>
+          <li>Re-running it later simply updates KRYNEX to the newest signed build</li>
+        </ul>
+        <div class="dl-actions">
+          <a class="btn primary big" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe" id="dl-main-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+            Download KrynexLoader.exe
+          </a>
+          <a class="btn ghost big" href="#release">See what's new</a>
+        </div>
+        <p class="dl-fine">Krynex is installed automatically after the Loader verifies the signed release. If Windows SmartScreen appears for a fresh unsigned build, choose <b>More info → Run anyway</b>.</p>
+      </div>
+    </div>
+
+    <aside class="dl-flow" aria-label="How the loader works">
+      <div class="eyebrow">What happens next</div>
+      <ol class="flow">
+        <li><span>1</span><div><b>Run KrynexLoader.exe</b><small>No installer wizard. It opens a compact live progress window.</small></div></li>
+        <li><span>2</span><div><b>Runtime check</b><small>If WebView2 is missing, it asks once and downloads Microsoft's official installer.</small></div></li>
+        <li><span>3</span><div><b>Signed release check</b><small>Fetches manifest.json, verifies the owner signature and checks the installed version.</small></div></li>
+        <li><span>4</span><div><b>Verified install</b><small>Downloads only when changed, verifies SHA-256, installs per-user and launches KRYNEX.</small></div></li>
+      </ol>
+      <div class="flow-note">
+        <span class="live-dot"></span>
+        <p>After the first install, KRYNEX updates itself. When a new release is published, it shows a live update screen and restarts into the new version — then shows <b>What's New?</b>.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ── release panel ────────────────────────────────────── -->
+<section class="section" id="release">
+  <div class="section-head">
+    <div class="eyebrow">Signed release channel</div>
+    <h2>Always on the newest <span class="grad">signed build.</span></h2>
+  </div>
+  <div class="release-panel">
+    <div class="rp-head">
+      <div>
+        <div class="eyebrow">Current release</div>
+        <h3 id="rp-version">KRYNEX V2.3.1</h3>
+      </div>
+      <div class="rp-badges">
+        <span class="chip" id="rp-state">Verified</span>
+        <span class="chip">RSA-3072</span>
+        <span class="chip">SHA-256</span>
+      </div>
+    </div>
+    <div class="rp-body">
+      <div>
+        <div class="rp-label">What changed</div>
+        <ul class="notes" id="rp-notes">
+          <li>Live update screen with animated self-update progress.</li>
+          <li>KRYNEX Loader is now the single verified download.</li>
+          <li>Automatic WebView2 Runtime check and install.</li>
+          <li>Three Discord bots for setup, releases and Roblox updates.</li>
+        </ul>
+      </div>
+      <div class="rp-facts">
+        <div><span>Published</span><code id="rp-date">—</code></div>
+        <div><span>Package size</span><code id="rp-size">—</code></div>
+        <div><span>Release package</span><code class="break" id="rp-url">—</code></div>
+        <div><span>SHA-256</span><code class="break" id="rp-sha">—</code></div>
+      </div>
+    </div>
+    <div class="rp-foot" id="rp-status">Loading live manifest…</div>
+  </div>
+</section>
+
+<!-- ── Discord bots ─────────────────────────────────────── -->
+<section class="section" id="bots">
+  <div class="section-head center">
+    <div class="eyebrow">KRYNEX on Discord</div>
+    <h2>Three bots. <span class="grad">One command away.</span></h2>
+    <p class="section-sub">The <code>discord-bots</code> folder ships three independent Node.js bots that keep your community set up, informed about KRYNEX releases and first to know when Roblox updates.</p>
+  </div>
+
+  <div class="bot-grid">
+    <article class="bot-card reveal">
+      <div class="bot-top">
+        <div class="bot-ava a1">S</div>
+        <div><h3>KRYNEX Setup</h3><p class="bot-tag">/setup · server builder</p></div>
+        <span class="bot-online"><i></i>bot</span>
+      </div>
+      <p class="bot-desc">Run <code>/setup</code> to build your whole server in one go. The bot previews every change first and waits for your <b>Confirm</b> button — nothing is changed without approval.</p>
+      <ul class="bot-list">
+        <li>Categories, text/voice channels and clean channel topics</li>
+        <li>Roles with colors, hierarchy, permissions and bot roles</li>
+        <li>Channel permission overwrites and optional extra bot invites</li>
+        <li>Detailed summary + safe two-click confirmation</li>
+      </ul>
+      <div class="discord-embed">
+        <div class="de-bar"></div>
+        <div class="de-body">
+          <b>KRYNEX Setup Plan</b>
+          <small>Category: Updates · #krynex-updates · #roblox-updates</small>
+          <small>Roles: Member, Updates, Roblox · Bots: Update Feed, Roblox Watch</small>
+          <div class="de-btns"><span class="ok">Confirm</span><span>Cancel</span></div>
         </div>
       </div>
-      <div class="rp-foot" id="rp-status">Waiting for manifest…</div>
-    </div>
-  </section>
+    </article>
 
-  <!-- install -->
-  <section class="section" id="install">
-    <div class="section-head">
-      <div class="eyebrow">Install</div>
-      <h2>From download to first script<br>in under a minute.</h2>
-    </div>
-    <ol class="steps">
-      <li>
-        <span class="step-n">01</span>
-        <div><h3>Run VOIDS Setup or VOIDS Loader</h3><p>Windows may ask for confirmation because the file is new. VOIDS installs per-user under <code>%LOCALAPPDATA%\Programs\VOIDS</code>, so no administrator rights are needed.</p></div>
-      </li>
-      <li>
-        <span class="step-n">02</span>
-        <div><h3>Let it verify the signed build</h3><p>Setup checks the SHA-256 checksum and the owner's RSA signature before anything is installed. If the manifest can't be verified, nothing is written.</p></div>
-      </li>
-      <li>
-        <span class="step-n">03</span>
-        <div><h3>Open VOIDS and follow the tour</h3><p>The first launch shows a short 5-step tutorial you can skip on any step. Pick a script in the hub or write your own, then press Execute.</p></div>
-      </li>
-      <li>
-        <span class="step-n">04</span>
-        <div><h3>Start Roblox</h3><p>VOIDS finds RobloxPlayerBeta automatically. When it is attached, press Ctrl+Enter in the editor to run your script and watch output in the Run Console.</p></div>
-      </li>
-    </ol>
-  </section>
+    <article class="bot-card reveal">
+      <div class="bot-top">
+        <div class="bot-ava a2">U</div>
+        <div><h3>Update Feed</h3><p class="bot-tag">automatic release posts</p></div>
+        <span class="bot-online"><i></i>bot</span>
+      </div>
+      <p class="bot-desc">Watches the signed release channel and posts a rich Discord message in your chosen channel the moment a new KRYNEX version is published — with version, changelog, website link and download button.</p>
+      <ul class="bot-list">
+        <li>Reads <code>manifest.json</code> and verifies the publisher signature</li>
+        <li>Posts only on new versions, with retry and deduplication</li>
+        <li>Optional variant check for staging / preview feeds</li>
+        <li><code>/check-update</code> slash command for instant manual posts</li>
+      </ul>
+      <div class="discord-embed accent">
+        <div class="de-bar"></div>
+        <div class="de-body">
+          <b>KRYNEX 2.3.0 is live</b>
+          <small>Live update screen · Loader as single download · runtime auto-install</small>
+          <div class="de-btns"><span class="ok">Open website</span><span>Update notes</span></div>
+        </div>
+      </div>
+    </article>
 
-  <!-- faq -->
-  <section class="section" id="faq">
-    <div class="section-head center">
-      <div class="eyebrow">Questions</div>
-      <h2>Good to know.</h2>
-    </div>
-    <div class="faq">
-      <details open>
-        <summary>What happens when a new version is released?</summary>
-        <p>VOIDS checks the signed manifest on every launch. If a newer version exists, an <b>Outdated – Install New Version</b> window locks the app until the update is installed. After it installs, a <b>What's New?</b> window lists the changes.</p>
-      </details>
-      <details>
-        <summary>Who can publish updates?</summary>
-        <p>Only the VOIDS owner. Every manifest is signed with a private RSA-3072 key that never leaves the owner's machine, and VOIDS only accepts updates whose signature and checksum match the public key built into the app.</p>
-      </details>
-      <details>
-        <summary>What is the difference between Setup, Loader and the direct exe?</summary>
-        <p>Setup installs VOIDS with Start Menu and Windows Search integration. Loader is a small launcher that always ensures the newest signed version is installed before starting VOIDS. Voids.exe is the whole portable app in one file.</p>
-      </details>
-      <details>
-        <summary>Which script sources are built in?</summary>
-        <p>ScriptBlox, RScripts and WeAreDevs are available in the Script Hub, plus a Saved tab for scripts in your workspace folder. Each card opens a detail view with real thumbnails where the source provides them.</p>
-      </details>
-      <details>
-        <summary>Does VOIDS work on my Windows version?</summary>
-        <p>VOIDS runs on 64-bit Windows 10 and Windows 11 and uses the Microsoft Edge WebView2 runtime that ships with modern Windows.</p>
-      </details>
-    </div>
-  </section>
+    <article class="bot-card reveal">
+      <div class="bot-top">
+        <div class="bot-ava a3">R</div>
+        <div><h3>Roblox Watch</h3><p class="bot-tag">Roblox release tracker</p></div>
+        <span class="bot-online"><i></i>bot</span>
+      </div>
+      <p class="bot-desc">Polls Roblox's live Windows client deployment and announces each new Roblox version in Discord, so your members know when the client has updated.</p>
+      <ul class="bot-list">
+        <li>Tracks version, deployment hash and UTC detection time</li>
+        <li>One clean embed per Roblox update, persisted across restarts</li>
+        <li>Configurable polling interval and channel</li>
+        <li><code>/roblox-version</code> slash command to check on demand</li>
+      </ul>
+      <div class="discord-embed blue">
+        <div class="de-bar"></div>
+        <div class="de-body">
+          <b>Roblox update detected</b>
+          <small>WindowsPlayer 0.751.0.7511602 · version-c1f9d027352b4852</small>
+          <div class="de-btns"><span class="ok">Roblox version history</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
 
-  <!-- final cta -->
-  <section class="final-cta">
+  <div class="bots-note reveal">
     <div>
-      <h2>Ready when you are.</h2>
-      <p>Grab the signed installer and run your first script today.</p>
+      <b>Ready to run</b>
+      <span>Node.js 18+ · discord.js v14 · <code>npm install</code> · <code>npm run setup-bot</code>, <code>npm run update-bot</code>, <code>npm run roblox-bot</code></span>
     </div>
-    <a class="btn primary big" href="downloads/VoidSetup.exe" download>Download VOIDS Setup</a>
-  </section>
+    <a class="btn ghost sm" href="https://github.com/Prime-bit1/krynex" target="_blank" rel="noopener">View project on GitHub</a>
+  </div>
+</section>
+
+<!-- ── install / trust ──────────────────────────────────── -->
+<section class="section" id="trust">
+  <div class="section-head center">
+    <div class="eyebrow">Security model</div>
+    <h2>Open delivery. <span class="grad">Owner-signed updates.</span></h2>
+    <p class="section-sub">Only the holder of the private signing key can publish an update that KRYNEX accepts. Everyone else can verify exactly what they run.</p>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card reveal"><b>01</b><h3>Signed manifest</h3><p>The public key is embedded in every KRYNEX build. The manifest signature covers version, publish time, download URL, SHA-256 and all release notes.</p></div>
+    <div class="trust-card reveal"><b>02</b><h3>Verified package</h3><p>KrynexLoader and KRYNEX both check SHA-256 and the signature before staging or executing anything. Failed downloads are discarded, never installed.</p></div>
+    <div class="trust-card reveal"><b>03</b><h3>Encrypted native core</h3><p>The native injector ships only inside the single-file app, encrypted per build with a per-build key — never as a plain DLL on disk.</p></div>
+    <div class="trust-card reveal"><b>04</b><h3>Automatic lockout</h3><p>If a newer release exists and the connection fails, the last cached signed manifest stays authoritative. Outdated builds cannot be used until updated.</p></div>
+  </div>
+</section>
+
+<!-- ── FAQ ──────────────────────────────────────────────── -->
+<section class="section" id="faq">
+  <div class="section-head center">
+    <div class="eyebrow">Questions, answered</div>
+    <h2>Good to know</h2>
+  </div>
+  <div class="faq">
+    <details open>
+      <summary>Why is there only one download now?</summary>
+      <p>Three names for the same product was confusing. <b>KrynexLoader.exe</b> is the single official download: it chooses, verifies and installs the newest signed KRYNEX build for you, so you never have to pick a different file after an update.</p>
+    </details>
+    <details>
+      <summary>Do I need WebView2 or other runtimes?</summary>
+      <p>KRYNEX uses Microsoft Edge WebView2 for its interface. If it is missing, the Loader asks whether you want to download and install the official Microsoft runtime automatically and carries on once it is ready. A modern 64-bit Windows 10 or 11 already includes .NET Framework 4.8.</p>
+    </details>
+    <details>
+      <summary>How do updates work inside KRYNEX?</summary>
+      <p>At startup KRYNEX fetches the signed manifest. When a newer version is published, a live update screen locks the app, shows progress, downloads the release package, verifies its SHA-256, stages the replacement and restarts into the new version. A <b>What's New?</b> dialog then shows the changelog.</p>
+    </details>
+    <details>
+      <summary>What do the three Discord bots do?</summary>
+      <p><b>KRYNEX Setup</b> builds your server after a preview and confirmation. <b>Update Feed</b> posts KRYNEX releases with the website and changelog. <b>Roblox Watch</b> announces new Roblox Windows deployments. Each runs from its own bot token and can be deployed independently.</p>
+    </details>
+    <details>
+      <summary>How is the website protected?</summary>
+      <p>The site is served from GitHub Pages behind Cloudflare with HTTPS, managed security headers, caching rules and bot / rate-limit rules. A Cloudflare Worker proxy configuration is included in <code>cloudflare/</code> for turnstile-free edge protection, and the page loads only its own static assets.</p>
+    </details>
+    <details>
+      <summary>Which script sources are built in?</summary>
+      <p>ScriptBlox, RScripts and WeAreDevs are available in the Script Hub, plus a Saved tab for scripts in your workspace folder. Each script card opens a detail view with real thumbnails where the source provides them, plus one-click open, run, save and copy actions.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ── final CTA ────────────────────────────────────────── -->
+<section class="final-cta reveal">
+  <div>
+    <div class="eyebrow">Ready when you are</div>
+    <h2>Your next session starts with <span class="grad">one file.</span></h2>
+    <p>Download the KRYNEX Loader. It checks your PC, verifies the signed build and launches the workspace.</p>
+  </div>
+  <div class="cta-row">
+    <a class="btn primary big" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+      Download KRYNEX
+    </a>
+    <a class="btn ghost big" href="#release">Read release notes</a>
+  </div>
+</section>
 
 </main>
 
 <footer class="footer">
   <div class="brand small">
-    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.4l3.6 10.2L15.6 4H20l-6.4 16h-3.2z" fill="currentColor"/></svg>
-    <span>VOIDS</span>
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.6v6.1L15.2 4h5.5l-7 8 7.6 8h-5.7l-4.5-5.2L9.1 16v4H4.5z" fill="currentColor"/></svg>
+    <span>KRYNEX</span>
   </div>
-  <p>Official VOIDS website · Updates signed by the VOIDS publisher · <a href="manifest.json">manifest.json</a></p>
+  <p>Official KRYNEX website · signed releases published by the KRYNEX publisher · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
 </footer>
 
-<script src="site.js"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>
