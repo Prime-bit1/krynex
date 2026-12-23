@@ -1,19 +1,18 @@
 {
     "schema":  2,
-    "version":  "2.3.1",
-    "name":  "KRYNEX V2.3.1",
-    "publishedAt":  "2026-12-23T23:39:00Z",
-    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.1.exe?sha256=eec2f8901415b6a1",
+    "version":  "2.3.2",
+    "name":  "KRYNEX V2.3.2",
+    "publishedAt":  "2026-12-23T23:56:48Z",
+    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.2.exe?sha256=d1dd75e40e433cf2",
     "size":  8857088,
-    "sha256":  "eec2f8901415b6a12a57ad6bbe9dd4565d2bcd617873a71bd30c1321c36ffca8",
+    "sha256":  "d1dd75e40e433cf20f74d0a4d30fd915341646865bb8aceb087a8cd07a4d7286",
     "notes":  [
-                  "Rebranded to KRYNEX with a new V2.3.1 version scheme: after V2.3.9 comes V2.4.0 and after V2.9.9 comes V3.0.0",
-                  "Startup now shows only the animated splash; the editor never flashes before it, and disabling the startup animation opens the workspace directly",
-                  "Removed the stray minimap strip under the Execute button and polished the splash ring, editor and update gate animations",
-                  "One clean public download: KrynexLoader.exe verifies the RSA-signed manifest, installs WebView2 on request and keeps KRYNEX self-updating",
-                  "New website with live signed-release panel, script demos and refreshed Discord update bots"
+                  "KRYNEX identity is now complete inside the native core: identifyexecutor() reports KRYNEX and the real build version, runtime warnings carry a KRYNEX prefix, and native logs are named krynexcore.log / krynexcore_crash.log",
+                  "Windows application manifests, diagnostics and the project icon are fully KRYNEX-branded",
+                  "Website polish: the Loader size is measured accurately from the Range response, narrow phones no longer overflow the header, and the menu button has a full 44px touch target",
+                  "Everything from V2.3.1 stays: animated splash-only startup with direct-open option, minimap-free editor, signed self-updates with What\u0027s New, and the single signed KrynexLoader.exe download"
               ],
-    "signature":  "kLEo9n2NXcmTkgqo+/TLLV3OCkXspNcyRBtrIeUON7LVPE2ErreedJssKNeIR3Nr1bbqKh86L7CTHsc4Iz9UrLx8ue29C7XbcaxDVCEehKKTB37bv9h3rXlxExfXO/N4T9z+Hpcz0pYDgrVLmg46s1u95y43593M47cdL7REqmrIEH/fIXCKnhEqMS9NpKM3tC45fJ/Q2eyrlYjsM7O25fphctzSpMi1+W7VG0VGjZDyNsqYnhdOSHJlbObBglGG0mxuVHWwcevd1WIBAIYOHZNfQBlveruOXjAzsI0qpd/YKu959gA0jwP66TT+eNqCaU6y66GbA6y4iavmvn4GgQXNlsijIfSz26/rjJowkEAy2grveYnIDVgsxGRVrX5Ea3tblpNkBoazxp0QrVMjAotIZTxyS5NYjLAV7IQaGW51JCKcL65Qwr7aXho8vsWZo44Z7hPvn/mYBqDzCfKHOS6sdvWnTAklFTD3qqSPYtdQTNYebQ8F7NTPgTC8s5Xo",
+    "signature":  "k+32DtGT4YGmr4x6cgYzFvQT7Mt4P4Xux+83ynwltjRdjJgfZla0K3X9Ql4SzPNsG9dPlsrxnN81ApZx5sc45W7yuxzmn11mdQlU91Vs8TV2ojqh3YcUCGTbQAPhszTR/+JSztNXGAKRz/Ko9Woazc/Mg8OE0yksresOtxT2GXPYGWMOTqxYlbKCtV5WeCcBmoGf1TLUwZnMHju+v2Iuloltq8zS9Z0h3oXSacTxGXiPs9sBAoRiaZzaA4jhAEJDxoXFtjmdGcP8NviyE0SBk8MQZZ0aP0jIt8J7TzH6LZqBOO3D3wxqMHJQGcF9JGRSbx7Fg1L96DTZGMiurPEOOJzi/Ttcv0PrYJzLD7wJDJP+1jeIcqFQFU/Gfy+Ux+pQ/qeaFCRS4RmJ7p4lImKL4jrPErFtLcAwrjPjLBnpYXe5IOdks9LRiF+hDVToS0oMdI/9R9Km42MSSYGo+6fxpPlwzpzWhsue91BwLO5so+v7xTFmpEtPgGCVpcj9Q9o/",
     "signer":  "KRYNEX Publisher",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
     "site":  "https://prime-bit1.github.io/krynex/"
