@@ -1,0 +1,19 @@
+{
+    "schema":  1,
+    "version":  "2.2.0",
+    "name":  "VOIDS 2.2.0",
+    "publishedAt":  "2026-12-23T20:51:45Z",
+    "url":  "https://prime-bit1.github.io/voids/downloads/Voids.exe",
+    "size":  8794624,
+    "sha256":  "f7b8857f6c401ad23c707c130f83eb384258ef34c9a5d32ea24590fa8584b85b",
+    "notes":  [
+                  "Polished rounded window shell with a smoother, eased splash counter",
+                  "Script Hub now includes WeAreDevs alongside ScriptBlox and RScripts",
+                  "Real thumbnails on script cards plus a new detail view: open in editor, execute now, save or copy",
+                  "Redesigned editor and Run Console with multi-tab restore, snippets and a live status bar",
+                  "Richer Settings: 6 theme presets, custom accent color, animation levels, editor and console options",
+                  "Signed automatic updates with an install-required update screen and a What\u0027s New dialog",
+                  "First-run tutorial you can skip on any step, and a small VOIDS Loader that always starts the newest signed build"
+              ],
+    "signature":  "Pi9J7xjDBRq3d0+94Z3AyqskYRV1r5mFI/XULbBPyqVuqE2uHkjNawQtorI8ho5i6SgqwSJl2s1ISRbCopDjCv4Ji0lcEY28cxs7/lanVtwiX75IiyhxSYkzrbT+X1IabFHpZDzmM7RXMc5/LA44ZZR6dy1rHAolfK7Dtj1Yfsg/4GKSufs7BugDLGU7mCbYnmvOL6JrkJSrgoF1edyN62OgtW57x1wHWcbI8W3wA/M3CxdSSd0DAi54lZGGOCPk3tUEPE56mtTMGv9eXSq4eXoV1+M+wWC01l1pj7mgPzAGoqRMUAM8eigHqxU1DXF1OI4wbNeClLcnng7qcXiy86J5rFRxVUEE8xo3Ywx5vNuJD8VJVVBipUV+lxv9mwZO5etHu9m+hYr/TNHcTa/CI2UMyyzriPtSc21UAEIz9O1zKhftycDv006iEuBK1Oks5w887uNvqbnO/vXNE/VAcPhntq4gmiPsmk/z0hZJIhkrcYAQ2U3xvVpqXDyAivBz"
+}

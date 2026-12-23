@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VOIDS — Roblox Lua Executor &amp; Script Workspace</title>
+<meta name="description" content="VOIDS is a fast Roblox Lua executor with a built-in Luau editor, a live script hub and signed automatic updates for Windows." />
+<meta name="theme-color" content="#0b0b10" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="VOIDS home">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+      <path d="M4 4h4.4l3.6 10.2L15.6 4H20l-6.4 16h-3.2z" fill="url(#lg)"/>
+    </svg>
+    <span>VOIDS</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#download">Download</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn primary sm" href="#download">Get VOIDS</a>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> Windows 10 / 11 · signed releases</div>
+      <h1>Run Luau scripts<br><span class="grad">without the friction.</span></h1>
+      <p class="lead">VOIDS is a polished Roblox Lua executor and script workspace: a real code editor, a live hub with ScriptBlox, RScripts and WeAreDevs, instant execution and updates that install themselves.</p>
+      <div class="cta-row">
+        <a class="btn primary big" id="btn-main-download" href="downloads/VoidSetup.exe" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+          Download VOIDS Setup
+        </a>
+        <a class="btn ghost big" href="downloads/Voids.exe" download>Direct .exe</a>
+      </div>
+      <div class="hero-meta">
+        <span id="hero-version">Checking latest release…</span>
+        <span>·</span>
+        <span>No account required</span>
+        <span>·</span>
+        <span>Automatic updates</span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="app-mock">
+        <div class="am-bar"><i></i><i></i><i></i><span>VOIDS</span></div>
+        <div class="am-body">
+          <div class="am-rail"><b></b><b></b><b></b><b></b></div>
+          <div class="am-main">
+            <div class="am-tabs"><span class="on">welcome.lua</span><span>farm.lua</span><span>ui.lua</span><i>+</i></div>
+            <div class="am-code">
+              <div><em>1</em><span><k>local</k> p = <b>Instance</b>.new(<s>"Part"</s>)</span></div>
+              <div><em>2</em><span>p.Parent = workspace</span></div>
+              <div><em>3</em><span><b>print</b>(<s>"hello from VOIDS"</s>)</span></div>
+              <div><em>4</em><span><c>-- press Ctrl+Enter to run</c></span></div>
+              <div class="caret"><em>5</em><span></span></div>
+            </div>
+            <div class="am-status"><span>Luau</span><span class="ok">attached · 8412</span></div>
+          </div>
+          <div class="am-console">
+            <div class="am-con-title">RUN CONSOLE</div>
+            <div class="am-line"><i class="ok"></i>executed welcome.lua in 14 ms</div>
+            <div class="am-line"><i class="ok"></i>hello from VOIDS</div>
+            <div class="am-line dim"><i></i>waiting for next run…</div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc-a"><span class="fc-badge">Verified</span><b>Script hub</b><small>3 live sources · real thumbnails</small></div>
+      <div class="float-card fc-b"><span class="fc-badge acc">Signed</span><b>Auto update</b><small>RSA-verified releases</small></div>
+    </div>
+  </section>
+
+  <!-- stats strip -->
+  <section class="strip">
+    <div><b>3</b><span>live script sources</span></div>
+    <div><b>6+</b><span>theme presets &amp; custom accent</span></div>
+    <div><b>1-click</b><span>from hub to editor to run</span></div>
+    <div><b>RSA-3072</b><span>owner-signed updates</span></div>
+  </section>
+
+  <!-- features -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <div class="eyebrow">Everything in one window</div>
+      <h2>Built for people who actually<br>write and run scripts.</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature big">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5.5 4h8.6L18.5 8.5V20h-13z"/><path d="m9.5 12.5-1.7 1.7 1.7 1.7M13 12.5l1.7 1.7-1.7 1.7"/></svg></div>
+        <h3>Real Luau editor</h3>
+        <p>Monaco powered tabs with syntax colors that follow your accent, snippets, drag-friendly layout, saved scripts and tab restore between launches.</p>
+        <div class="mini-code"><span><k>for</k> i = 1, 3 <k>do</k></span><span>&nbsp;&nbsp;<b>print</b>(<s>"run"</s>, i)</span><span><k>end</k></span></div>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></div>
+        <h3>Live script hub</h3>
+        <p>Browse ScriptBlox, RScripts and WeAreDevs together. Search, filter verified / no-key / not-patched, and see real thumbnails on every card.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 5v14l12-7z"/></svg></div>
+        <h3>Inspect, then run</h3>
+        <p>Every card opens a detail view with author, stats, key badge and description. Open in editor, execute now, save to your folder or copy the source.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.5-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.6A7.6 7.6 0 0 0 7 6.6l-2.4-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 3l-2 1.5 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></div>
+        <h3>Make it yours</h3>
+        <p>Theme presets, custom hex accent, animation levels from cinematic to off, editor typography, console behavior and startup options.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></div>
+        <h3>Owner-signed updates</h3>
+        <p>VOIDS checks a signed manifest at launch. Outdated copies show a non-skippable update window and install the new build in one click.</p>
+      </article>
+      <article class="feature wide">
+        <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></div>
+        <h3>Three ways to get it</h3>
+        <p>Use <b>VOIDS Setup</b> for a proper install with Start Menu and Windows Search integration, <b>VOIDS Loader</b> to always start the newest signed build, or grab the single <b>Voids.exe</b> directly.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- download -->
+  <section class="section" id="download">
+    <div class="section-head center">
+      <div class="eyebrow">Download</div>
+      <h2>Pick how you want to install.</h2>
+      <p class="section-sub">All files come from this official site. The latest release is also described in the signed manifest below.</p>
+    </div>
+
+    <div class="download-grid">
+      <article class="dl-card recommended">
+        <div class="dl-tag">Recommended</div>
+        <h3>VOIDS Setup</h3>
+        <p class="dl-file">VoidSetup.exe</p>
+        <p>Fetches the latest signed build, verifies its SHA-256 and signature, installs VOIDS for your user account and adds it to the Start Menu and Windows Search.</p>
+        <ul class="ticks">
+          <li>No admin prompt needed</li>
+          <li>Desktop &amp; Start Menu shortcuts</li>
+          <li>Launches VOIDS when finished</li>
+        </ul>
+        <a class="btn primary block" href="downloads/VoidSetup.exe" download>Download Setup</a>
+      </article>
+
+      <article class="dl-card">
+        <h3>VOIDS Loader</h3>
+        <p class="dl-file">VoidLoader.exe</p>
+        <p>A tiny always-updated launcher. It reads the signed manifest, installs the newest version only when needed, then starts VOIDS for you.</p>
+        <ul class="ticks">
+          <li>Never launches an outdated copy</li>
+          <li>Only downloads when something changed</li>
+          <li>Works as a portable shortcut</li>
+        </ul>
+        <a class="btn block" id="btn-loader" href="downloads/VoidLoader.exe" download>Get VOIDS Loader</a>
+      </article>
+
+      <article class="dl-card">
+        <h3>Direct executable</h3>
+        <p class="dl-file">Voids.exe</p>
+        <p>The complete single-file app. No installer, no extra files: unpack it anywhere and run it. VOIDS still keeps itself updated when newer builds are published.</p>
+        <ul class="ticks">
+          <li>Single portable file</li>
+          <li>Same signed build as the installer</li>
+          <li>Great for USB sticks or quick tests</li>
+        </ul>
+        <a class="btn block" href="downloads/Voids.exe" download>Download Voids.exe</a>
+      </article>
+    </div>
+
+    <div class="release-panel" id="release-panel">
+      <div class="rp-head">
+        <div>
+          <div class="eyebrow">Latest signed release</div>
+          <h3 id="rp-version">Loading manifest…</h3>
+        </div>
+        <div class="rp-badges">
+          <span class="chip">RSA-3072 signed</span>
+          <span class="chip" id="rp-date">—</span>
+        </div>
+      </div>
+      <div class="rp-body">
+        <div>
+          <div class="rp-label">What's new</div>
+          <ul class="notes" id="rp-notes"><li>Loading release notes…</li></ul>
+        </div>
+        <div class="rp-facts">
+          <div><span>Download URL</span><code id="rp-url">—</code></div>
+          <div><span>Size</span><code id="rp-size">—</code></div>
+          <div><span>SHA-256</span><code id="rp-sha" class="break">—</code></div>
+        </div>
+      </div>
+      <div class="rp-foot" id="rp-status">Waiting for manifest…</div>
+    </div>
+  </section>
+
+  <!-- install -->
+  <section class="section" id="install">
+    <div class="section-head">
+      <div class="eyebrow">Install</div>
+      <h2>From download to first script<br>in under a minute.</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
+        <div><h3>Run VOIDS Setup or VOIDS Loader</h3><p>Windows may ask for confirmation because the file is new. VOIDS installs per-user under <code>%LOCALAPPDATA%\Programs\VOIDS</code>, so no administrator rights are needed.</p></div>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <div><h3>Let it verify the signed build</h3><p>Setup checks the SHA-256 checksum and the owner's RSA signature before anything is installed. If the manifest can't be verified, nothing is written.</p></div>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <div><h3>Open VOIDS and follow the tour</h3><p>The first launch shows a short 5-step tutorial you can skip on any step. Pick a script in the hub or write your own, then press Execute.</p></div>
+      </li>
+      <li>
+        <span class="step-n">04</span>
+        <div><h3>Start Roblox</h3><p>VOIDS finds RobloxPlayerBeta automatically. When it is attached, press Ctrl+Enter in the editor to run your script and watch output in the Run Console.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- faq -->
+  <section class="section" id="faq">
+    <div class="section-head center">
+      <div class="eyebrow">Questions</div>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What happens when a new version is released?</summary>
+        <p>VOIDS checks the signed manifest on every launch. If a newer version exists, an <b>Outdated – Install New Version</b> window locks the app until the update is installed. After it installs, a <b>What's New?</b> window lists the changes.</p>
+      </details>
+      <details>
+        <summary>Who can publish updates?</summary>
+        <p>Only the VOIDS owner. Every manifest is signed with a private RSA-3072 key that never leaves the owner's machine, and VOIDS only accepts updates whose signature and checksum match the public key built into the app.</p>
+      </details>
+      <details>
+        <summary>What is the difference between Setup, Loader and the direct exe?</summary>
+        <p>Setup installs VOIDS with Start Menu and Windows Search integration. Loader is a small launcher that always ensures the newest signed version is installed before starting VOIDS. Voids.exe is the whole portable app in one file.</p>
+      </details>
+      <details>
+        <summary>Which script sources are built in?</summary>
+        <p>ScriptBlox, RScripts and WeAreDevs are available in the Script Hub, plus a Saved tab for scripts in your workspace folder. Each card opens a detail view with real thumbnails where the source provides them.</p>
+      </details>
+      <details>
+        <summary>Does VOIDS work on my Windows version?</summary>
+        <p>VOIDS runs on 64-bit Windows 10 and Windows 11 and uses the Microsoft Edge WebView2 runtime that ships with modern Windows.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- final cta -->
+  <section class="final-cta">
+    <div>
+      <h2>Ready when you are.</h2>
+      <p>Grab the signed installer and run your first script today.</p>
+    </div>
+    <a class="btn primary big" href="downloads/VoidSetup.exe" download>Download VOIDS Setup</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="brand small">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.4l3.6 10.2L15.6 4H20l-6.4 16h-3.2z" fill="currentColor"/></svg>
+    <span>VOIDS</span>
+  </div>
+  <p>Official VOIDS website · Updates signed by the VOIDS publisher · <a href="manifest.json">manifest.json</a></p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
