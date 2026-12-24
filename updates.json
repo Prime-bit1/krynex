@@ -2,7 +2,7 @@
     "schema":  1,
     "version":  "2.3.3",
     "name":  "KRYNEX V2.3.3",
-    "publishedAt":  "2026-12-24T22:01:04Z",
+    "publishedAt":  "2026-12-24T22:24:22Z",
     "notes":  [
                   "Fixed the executor injection failing after 15 seconds: the native core now detects the real in-game environment from the place ID instead of the old env probe, pins the heartbeat thread to the private executor env every tick, and dispatches queued scripts reliably as soon as Roblox enters a game",
                   "Added startup splash polish and tightened the live env logging so attaches, heartbeats and script dispatch can be verified from krynexcore.log",

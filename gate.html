@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Unlock KRYNEX Loader — Access Tasks</title>
-<meta name="description" content="Complete three short tasks to generate your private KRYNEX Loader download link, then download the signed Loader." />
+<meta name="description" content="Complete three quick tasks to generate your private KRYNEX Loader download link, then download the signed Loader." />
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#0b0b10" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css?v=10" />
+<link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body class="page-gate">
 
@@ -45,16 +45,28 @@
   </button>
 </header>
 
+<div class="marquee slim" aria-hidden="true">
+  <div class="marquee-track rev">
+    <span>ACCESS TASKS</span><i>✦</i><span>REBUILD THE LINE</span><i>✦</i><span>LOCK 3 PHASES</span><i>✦</i><span>MIRROR THE PULSE</span><i>✦</i><span>PRIVATE LINK 30 MIN</span><i>✦</i><span>SIGNED LOADER</span><i>✦</i>
+    <span>ACCESS TASKS</span><i>✦</i><span>REBUILD THE LINE</span><i>✦</i><span>LOCK 3 PHASES</span><i>✦</i><span>MIRROR THE PULSE</span><i>✦</i><span>PRIVATE LINK 30 MIN</span><i>✦</i><span>SIGNED LOADER</span><i>✦</i>
+  </div>
+</div>
+
 <main id="gate-main" class="sub-main">
   <section class="gate-hero">
     <div class="eyebrow"><span class="live-dot"></span> Access tasks <span class="dot-sep">·</span> <span id="task-eyebrow">0 of 3 tasks complete</span></div>
     <h1 data-scramble>Unlock the <span class="grad">KRYNEX Loader</span> download.</h1>
-    <p class="lead">There is no direct link on the site. Finish the three short tasks below — patch a Luau line, charge the link and align the key — to generate a <b>private unlock link</b> that opens the signed Loader download page for 30 minutes.</p>
+    <p class="lead" data-words>There is no direct link on the site. Beat the three short challenges below — rebuild the Luau line, lock three signal phases and mirror the pulse sequence — to generate a <b>private unlock link</b> that opens the signed Loader download page for 30 minutes.</p>
+
+    <div class="gate-term" aria-hidden="true">
+      <span class="gt-prompt">operator@krynex:~$</span>
+      <span id="gate-term-text"></span><span class="type-caret small"></span>
+    </div>
 
     <ol class="gate-steps" id="gate-steps" aria-label="Access steps">
-      <li class="on" data-step="1"><span>1</span><div><b>Patch the script</b><small>pick the right Luau keyword</small></div></li>
-      <li data-step="2"><span>2</span><div><b>Charge the link</b><small>hold until 100%</small></div></li>
-      <li data-step="3"><span>3</span><div><b>Align the key</b><small>match the code, lock it in</small></div></li>
+      <li class="on" data-step="1"><span>1</span><div><b>Rebuild the line</b><small>order the Luau tokens</small></div></li>
+      <li data-step="2"><span>2</span><div><b>Lock 3 phases</b><small>hit the green zone</small></div></li>
+      <li data-step="3"><span>3</span><div><b>Mirror the pulse</b><small>repeat the 5-step sequence</small></div></li>
     </ol>
     <div class="gate-progress" aria-hidden="true"><i id="gate-progress-fill"></i></div>
   </section>
@@ -68,15 +80,14 @@
     <article class="task-card" id="task-1" data-task="1">
       <header class="task-head">
         <span class="task-num">01</span>
-        <div><h2>Patch the script</h2><p>Pick the missing keyword so this Luau line runs.</p></div>
+        <div><h2>Rebuild the Luau line</h2><p>Tap the tokens in the right order to build a valid line that grabs the Players service.</p></div>
         <span class="task-state" id="task-1-state">pending</span>
       </header>
-      <pre class="task-code" aria-label="Luau code with a missing keyword"><code><span class="task-blank" id="task-1-blank">?</span> p = <span class="tok-b">game</span>:<span class="tok-f">GetService</span>(<span class="tok-s">"Players"</span>)</code></pre>
-      <div class="task-opts" id="task-1-opts">
-        <button type="button" class="tok-opt" data-val="for"><span class="tok-k">for</span></button>
-        <button type="button" class="tok-opt" data-val="local"><span class="tok-k">local</span></button>
-        <button type="button" class="tok-opt" data-val="return"><span class="tok-k">return</span></button>
-        <button type="button" class="tok-opt" data-val="until"><span class="tok-k">until</span></button>
+      <div class="slot-row" id="token-slots" aria-label="Your Luau line"></div>
+      <div class="token-bank" id="token-bank" role="group" aria-label="Luau tokens"></div>
+      <div class="task-actions">
+        <button type="button" class="btn primary sm task-verify" id="token-check">Check line</button>
+        <button type="button" class="btn ghost sm" id="token-reset">Clear</button>
       </div>
       <p class="task-hint" id="task-1-hint" aria-live="polite"></p>
     </article>
@@ -84,17 +95,21 @@
     <article class="task-card" id="task-2" data-task="2">
       <header class="task-head">
         <span class="task-num">02</span>
-        <div><h2>Charge the link</h2><p>Press and hold the ring until the stabilizer hits 100%.</p></div>
+        <div><h2>Lock 3 signal phases</h2><p>Press the button when the needle is inside the green zone. Each phase gets faster and the zone narrows.</p></div>
         <span class="task-state" id="task-2-state">pending</span>
       </header>
-      <div class="hold-wrap">
-        <button type="button" class="hold-btn" id="hold-btn" aria-label="Press and hold to charge the unlock link">
-          <svg class="hold-ring" viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="52" class="hold-ring-bg"></circle>
-            <circle cx="60" cy="60" r="52" class="hold-ring-fg" id="hold-ring-fg"></circle>
-          </svg>
-          <span class="hold-face"><b id="hold-pct">0%</b><small id="hold-label">HOLD</small></span>
-        </button>
+      <div class="timing" id="timing">
+        <div class="timing-track" id="timing-track">
+          <div class="timing-zone" id="timing-zone"></div>
+          <div class="timing-needle" id="timing-needle"></div>
+          <div class="timing-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="timing-meta">
+          <span>PHASE <b id="timing-phase">1</b> / 3</span>
+          <span>HITS <b id="timing-hits">0</b> / 3</span>
+          <span>ZONE <b id="timing-width">18</b>%</span>
+        </div>
+        <button type="button" class="btn primary sm" id="timing-btn">Lock phase 1</button>
       </div>
       <p class="task-hint" id="task-2-hint" aria-live="polite"></p>
     </article>
@@ -102,28 +117,31 @@
     <article class="task-card" id="task-3" data-task="3">
       <header class="task-head">
         <span class="task-num">03</span>
-        <div><h2>Align the unlock key</h2><p>Rotate the three wheels to match the target code, then lock it in.</p></div>
+        <div><h2>Mirror the pulse sequence</h2><p>Watch the 5-tile pulse, then tap the tiles in the same order.</p></div>
         <span class="task-state" id="task-3-state">pending</span>
       </header>
-      <div class="wheel-target">TARGET <code id="wheel-target">K-7-X</code></div>
-      <div class="wheels" id="wheels" role="group" aria-label="Unlock key wheels">
-        <div class="wheel" data-wheel="0">
-          <button type="button" data-dir="-1" aria-label="Previous character">&#9650;</button>
-          <b class="wheel-char">K</b>
-          <button type="button" data-dir="1" aria-label="Next character">&#9660;</button>
+      <div class="pulse-wrap">
+        <div class="pulse-grid" id="pulse-grid" role="group" aria-label="Pulse sequence grid">
+          <button type="button" data-i="0" aria-label="Tile 1">◆</button>
+          <button type="button" data-i="1" aria-label="Tile 2">▲</button>
+          <button type="button" data-i="2" aria-label="Tile 3">●</button>
+          <button type="button" data-i="3" aria-label="Tile 4">✦</button>
+          <button type="button" data-i="4" aria-label="Tile 5">■</button>
+          <button type="button" data-i="5" aria-label="Tile 6">◈</button>
+          <button type="button" data-i="6" aria-label="Tile 7">★</button>
+          <button type="button" data-i="7" aria-label="Tile 8">✚</button>
+          <button type="button" data-i="8" aria-label="Tile 9">⬢</button>
         </div>
-        <div class="wheel" data-wheel="1">
-          <button type="button" data-dir="-1" aria-label="Previous character">&#9650;</button>
-          <b class="wheel-char">K</b>
-          <button type="button" data-dir="1" aria-label="Next character">&#9660;</button>
-        </div>
-        <div class="wheel" data-wheel="2">
-          <button type="button" data-dir="-1" aria-label="Previous character">&#9650;</button>
-          <b class="wheel-char">K</b>
-          <button type="button" data-dir="1" aria-label="Next character">&#9660;</button>
+        <div class="pulse-side">
+          <div class="pulse-meta">
+            <span>LENGTH <b>5</b></span>
+            <span>STEP <b id="pulse-step">0</b> / 5</span>
+          </div>
+          <div class="pulse-dots" id="pulse-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button type="button" class="btn ghost sm" id="pulse-replay">Replay sequence</button>
+          <span class="pulse-status" id="pulse-status">Get ready…</span>
         </div>
       </div>
-      <button type="button" class="btn primary sm task-verify" id="wheel-verify">Lock in code</button>
       <p class="task-hint" id="task-3-hint" aria-live="polite"></p>
     </article>
   </section>
@@ -134,8 +152,8 @@
       <i class="gu-ping"></i>
     </div>
     <div class="eyebrow">All 3 tasks complete</div>
-    <h2>Access <span class="grad">unlocked.</span></h2>
-    <p class="gu-text">Your private download link is ready. It opens the signed Loader download page and stays valid for <b>30 minutes</b>.</p>
+    <h2 data-scramble>Access <span class="grad">unlocked.</span></h2>
+    <p class="gu-text" data-words>Your private download link is ready. It opens the signed Loader download page and stays valid for <b>30 minutes</b>.</p>
     <div class="unlock-link-row">
       <input type="text" id="unlock-link" readonly spellcheck="false" aria-label="Private unlock link" />
       <button type="button" class="btn ghost sm" id="copy-unlock-link">Copy link</button>
@@ -150,13 +168,13 @@
   <section class="section gate-faq" id="gate-faq">
     <div class="section-head center">
       <div class="eyebrow">Access questions</div>
-      <h2>How the unlock works</h2>
+      <h2 data-scramble>How the unlock works</h2>
     </div>
     <div class="gate-info">
       <article class="gate-card">
         <div class="eyebrow">From tasks to Loader</div>
         <ol class="flow">
-          <li><span>1</span><div><b>Complete all three tasks</b><small>Fix the Luau line, charge the link and align the key wheels.</small></div></li>
+          <li><span>1</span><div><b>Complete all three challenges</b><small>Rebuild the Luau line, lock three signal phases and mirror the pulse sequence.</small></div></li>
           <li><span>2</span><div><b>Receive your private link</b><small>A unique <code>download.html?key=…</code> link is generated right here.</small></div></li>
           <li><span>3</span><div><b>Open the download page</b><small>Only a valid, unexpired link unlocks the signed Loader page.</small></div></li>
           <li><span>4</span><div><b>Run KrynexLoader.exe</b><small>It checks WebView2, verifies the release and installs KRYNEX per-user.</small></div></li>
@@ -166,7 +184,7 @@
       <article class="gate-card gate-honest">
         <div class="eyebrow">Why the tasks?</div>
         <h3>Soft access gate, not DRM.</h3>
-        <p>The tasks exist so visitors do not just grab a raw file link in one click. No account, no payment and no personal data — just three quick checks that take under a minute.</p>
+        <p>The tasks exist so visitors do not just grab a raw file link in one click. No account, no payment and no personal data — just three quick challenges that take about a minute.</p>
         <ul class="ticks">
           <li>Free to complete — never enter payment details anywhere</li>
           <li>The private link lasts 30 minutes and works for that session</li>
@@ -200,7 +218,7 @@
   <p>KRYNEX access tasks · three quick tasks unlock the signed Loader download page · <a href="index.html">home</a> · <a href="manifest.json">manifest.json</a></p>
 </footer>
 
-<script src="unlock.js?v=10"></script>
-<script src="gate.js?v=10"></script>
+<script src="unlock.js?v=11"></script>
+<script src="gate.js?v=11"></script>
 </body>
 </html>

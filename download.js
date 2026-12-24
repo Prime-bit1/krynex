@@ -1,4 +1,4 @@
-/* KRYNEX download page v10 — unlock-link gate, manifest facts, readiness trace and loader actions. */
+/* KRYNEX download page v11 — unlock-link gate, manifest facts, readiness trace and loader actions. */
 (function () {
   'use strict';
 
@@ -95,6 +95,52 @@
         }
       }, { threshold: 0.3 });
       $$('[data-scramble]').forEach(el => io.observe(el));
+    }
+  } catch (e) { }
+
+  /* ── word-by-word reveal for visible lead copy ───────────── */
+  try {
+    if (!reduced) {
+      const wrapWords = root => {
+        if (!root || root.getAttribute('data-words-ready') || root.closest('[hidden]')) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && /\S/.test(node.nodeValue)) textNodes.push(node);
+        }
+        let wi = 0;
+        for (const tn of textNodes) {
+          const parts = tn.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          for (const part of parts) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+            const sp = document.createElement('span');
+            sp.className = 'w';
+            sp.style.setProperty('--i', String(wi++));
+            sp.textContent = part;
+            frag.appendChild(sp);
+          }
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        }
+        if (wi > 0) root.setAttribute('data-words-ready', '1');
+      };
+      const roots = $$('[data-words]');
+      roots.forEach(wrapWords);
+      const wrapped = roots.filter(el => el.getAttribute('data-words-ready'));
+      if ('IntersectionObserver' in window) {
+        const wio = new IntersectionObserver(entries => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            en.target.classList.add('in');
+            wio.unobserve(en.target);
+          }
+        }, { threshold: 0.18 });
+        wrapped.forEach(el => wio.observe(el));
+      } else {
+        wrapped.forEach(el => el.classList.add('in'));
+      }
     }
   } catch (e) { }
 

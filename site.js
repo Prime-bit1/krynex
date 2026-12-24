@@ -1,4 +1,4 @@
-/* KRYNEX website v10 — signed manifest, rich Luau typer, live studio, text motion and ambient canvas. */
+/* KRYNEX website v11 — signed manifest, rich Luau typer, live studio, text motion and ambient canvas. */
 (function () {
   'use strict';
 
@@ -745,6 +745,36 @@
       };
       requestAnimationFrame(step);
     };
+
+    /* word-by-word reveal for lead paragraphs */
+    const wrapWords = root => {
+      if (!root || root.getAttribute('data-words-ready')) return 0;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && /\S/.test(node.nodeValue)) textNodes.push(node);
+      }
+      let wi = 0;
+      for (const tn of textNodes) {
+        const parts = tn.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+          const sp = document.createElement('span');
+          sp.className = 'w';
+          sp.style.setProperty('--i', String(wi++));
+          sp.textContent = part;
+          frag.appendChild(sp);
+        }
+        if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+      }
+      if (wi > 0) root.setAttribute('data-words-ready', '1');
+      return wi;
+    };
+    if (!reduced) $$('[data-words]').forEach(wrapWords);
+
     if (!reduced && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
         for (const en of entries) {
@@ -754,6 +784,15 @@
         }
       }, { threshold: 0.35 });
       $$('[data-scramble]').forEach(el => io.observe(el));
+
+      const wio = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          en.target.classList.add('in');
+          wio.unobserve(en.target);
+        }
+      }, { threshold: 0.18 });
+      $$('[data-words][data-words-ready]').forEach(el => wio.observe(el));
 
       /* rotating gradient headline word with scramble transitions */
       const rot = $('[data-rotate]');
@@ -822,6 +861,7 @@
       [['f', 'probe'], ['p', '('], ['s', '"KrynexLoader.exe"'], ['p', ')']],
       [['', 'loader 109 KB · reachable']],
       [['f', 'await'], ['p', ' '], ['s', '"3 access tasks"'], ['p', ' …']],
+      [['ok', '✓'], ['', ' tokens · timing · pulse cleared']],
       [['ok', '✓'], ['', ' private link generated']],
       [['f', 'check'], ['p', '('], ['b', 'download'], ['p', ')']],
       [['', 'signed release ready for Windows x64']]

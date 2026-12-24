@@ -1,4 +1,4 @@
-/* KRYNEX access tasks v10 — three interactive unlock tasks and private download link. */
+/* KRYNEX access tasks v11 — token puzzle, timing lock, pulse memory and private download link. */
 (function () {
   'use strict';
 
@@ -40,52 +40,123 @@
     }
   } catch (e) { }
 
-  /* ── scramble heading reveal ────────────────────────────── */
+  /* ── word-by-word reveal ────────────────────────────────── */
+  const revealWordsNow = el => {
+    if (!el) return;
+    if (el.hasAttribute && el.hasAttribute('data-words')) el.classList.add('in');
+    if (el.querySelectorAll) el.querySelectorAll('[data-words]').forEach(n => n.classList.add('in'));
+  };
   try {
-    if (!reduced && 'IntersectionObserver' in window) {
-      const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
-      const scramble = el => {
-        if (el.getAttribute('data-scrambled')) return;
-        el.setAttribute('data-scrambled', '1');
-        const nodes = [];
+    if (!reduced) {
+      const roots = $$('[data-words]');
+      roots.forEach(el => {
+        if (el.getAttribute('data-words-ready')) return;
         const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
         let node;
         while ((node = walker.nextNode())) {
-          if (node.nodeValue && node.nodeValue.trim()) nodes.push({ node: node, orig: node.nodeValue });
+          if (node.nodeValue && /\S/.test(node.nodeValue)) textNodes.push(node);
         }
-        if (!nodes.length) return;
-        const start = performance.now();
-        const dur = 760;
-        const step = now => {
-          const t = Math.min(1, (now - start) / dur);
-          for (const item of nodes) {
-            const len = item.orig.length;
-            let out = '';
-            for (let i = 0; i < len; i++) {
-              const ch = item.orig[i];
-              if (/\s/.test(ch)) { out += ch; continue; }
-              const revealAt = (i / Math.max(1, len)) * 0.75;
-              if (t >= revealAt + 0.25) out += ch;
-              else if (t >= revealAt) out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-              else out += ch;
-            }
-            item.node.nodeValue = out;
+        let wi = 0;
+        for (const tn of textNodes) {
+          const parts = tn.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          for (const part of parts) {
+            if (!part) continue;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+            const sp = document.createElement('span');
+            sp.className = 'w';
+            sp.style.setProperty('--i', String(wi++));
+            sp.textContent = part;
+            frag.appendChild(sp);
           }
-          if (t < 1) requestAnimationFrame(step);
-          else nodes.forEach(n => { n.node.nodeValue = n.orig; });
-        };
-        requestAnimationFrame(step);
-      };
-      const io = new IntersectionObserver(entries => {
-        for (const en of entries) {
-          if (!en.isIntersecting) continue;
-          scramble(en.target);
-          io.unobserve(en.target);
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
         }
-      }, { threshold: 0.3 });
-      $$('[data-scramble]').forEach(el => io.observe(el));
+        if (wi > 0) el.setAttribute('data-words-ready', '1');
+      });
+      if ('IntersectionObserver' in window) {
+        const wio = new IntersectionObserver(entries => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            en.target.classList.add('in');
+            wio.unobserve(en.target);
+          }
+        }, { threshold: 0.15 });
+        $$('[data-words-ready]').forEach(el => wio.observe(el));
+      } else {
+        $$('[data-words-ready]').forEach(el => el.classList.add('in'));
+      }
     }
   } catch (e) { }
+
+  /* ── scramble heading reveal ────────────────────────────── */
+  const scrambleEl = el => {
+    if (!el || reduced || el.getAttribute('data-scrambling') === '1') return;
+    const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
+    const nodes = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.trim()) nodes.push({ node: node, orig: node.nodeValue });
+    }
+    if (!nodes.length) return;
+    el.setAttribute('data-scrambling', '1');
+    el.setAttribute('data-scrambled', '1');
+    const start = performance.now();
+    const dur = 760;
+    const step = now => {
+      const t = Math.min(1, (now - start) / dur);
+      for (const item of nodes) {
+        const len = item.orig.length;
+        let out = '';
+        for (let i = 0; i < len; i++) {
+          const ch = item.orig[i];
+          if (/\s/.test(ch)) { out += ch; continue; }
+          const revealAt = (i / Math.max(1, len)) * 0.75;
+          if (t >= revealAt + 0.25) out += ch;
+          else if (t >= revealAt) out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          else out += ch;
+        }
+        item.node.nodeValue = out;
+      }
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        nodes.forEach(n => { n.node.nodeValue = n.orig; });
+        el.removeAttribute('data-scrambling');
+      }
+    };
+    requestAnimationFrame(step);
+  };
+  try {
+    if (!reduced && 'IntersectionObserver' in window) {
+      const sio = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          scrambleEl(en.target);
+          sio.unobserve(en.target);
+        }
+      }, { threshold: 0.3 });
+      $$('[data-scramble]').forEach(el => sio.observe(el));
+    }
+  } catch (e) { }
+
+  /* ── console line typer ─────────────────────────────────── */
+  let termRun = 0;
+  const typeTerminal = (text, delay) => {
+    const el = $('#gate-term-text');
+    if (!el) return;
+    const my = ++termRun;
+    if (reduced) { el.textContent = text; return; }
+    el.textContent = '';
+    let i = 0;
+    const step = () => {
+      if (my !== termRun) return;
+      i++;
+      el.textContent = text.slice(0, i);
+      if (i < text.length) setTimeout(step, 15 + Math.random() * 18);
+    };
+    setTimeout(step, delay || 0);
+  };
 
   /* ── task state ─────────────────────────────────────────── */
   const done = { 1: false, 2: false, 3: false };
@@ -120,6 +191,12 @@
     });
   };
 
+  const TASK_LOGS = {
+    1: '[ok] task 1/3 · line rebuilt → local P = game:GetService("Players")',
+    2: '[ok] task 2/3 · 3 signal phases locked',
+    3: '[ok] task 3/3 · pulse sequence mirrored'
+  };
+
   const completeTask = (n, message) => {
     if (done[n]) return;
     done[n] = true;
@@ -129,171 +206,380 @@
     if (hint && message) { hint.textContent = message; hint.classList.add('ok'); }
     updateProgress();
     if (countDone() === 3) {
+      typeTerminal('[ok] access granted · generating private link…', 120);
       if (progressNote) progressNote.textContent = 'All tasks complete — generating your private link…';
-      setTimeout(showUnlocked, 520);
+      setTimeout(showUnlocked, 620);
+    } else {
+      typeTerminal(TASK_LOGS[n] || ('[ok] task ' + n + '/3 cleared'), 120);
     }
   };
 
-  /* ── task 1: patch the Luau script ──────────────────────── */
+  /* ── task 1: rebuild the Luau line ──────────────────────── */
   try {
-    const opts = $$('#task-1-opts .tok-opt');
+    const slotsEl = $('#token-slots');
+    const bankEl = $('#token-bank');
+    const checkBtn = $('#token-check');
+    const resetBtn = $('#token-reset');
     const hint = $('#task-1-hint');
-    const blank = $('#task-1-blank');
-    opts.forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (done[1]) return;
-        const val = btn.getAttribute('data-val');
-        if (val === 'local') {
-          btn.classList.add('correct');
-          opts.forEach(b => { b.disabled = true; });
-          if (blank) { blank.textContent = 'local'; blank.classList.add('filled'); }
-          completeTask(1, 'Correct — local declares the variable.');
+    const TOKENS = [
+      { id: 'local', label: 'local', cls: 'tok-k' },
+      { id: 'P', label: 'P', cls: '' },
+      { id: '=', label: '=', cls: 'tok-p' },
+      { id: 'game:GetService', label: 'game:GetService', cls: 'tok-f' },
+      { id: '("Players")', label: '("Players")', cls: 'tok-s' },
+      { id: 'return', label: 'return', cls: 'tok-k' },
+      { id: 'print', label: 'print', cls: 'tok-f' }
+    ];
+    const ANSWER = ['local', 'P', '=', 'game:GetService', '("Players")'];
+    const byId = {};
+    TOKENS.forEach(t => { byId[t.id] = t; });
+    const placed = []; // array of token ids, ordered
+    let locked = false;
+
+    const order = TOKENS.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+
+    const renderSpans = (el, tok) => {
+      el.textContent = '';
+      const sp = document.createElement('span');
+      if (tok.cls) sp.className = tok.cls;
+      sp.textContent = tok.label;
+      el.appendChild(sp);
+    };
+
+    const renderSlots = () => {
+      if (!slotsEl) return;
+      slotsEl.innerHTML = '';
+      for (let i = 0; i < ANSWER.length; i++) {
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.className = 'slot';
+        slot.setAttribute('data-slot', String(i));
+        if (locked) slot.disabled = true;
+        if (placed[i]) {
+          slot.classList.add('filled');
+          renderSpans(slot, byId[placed[i]]);
+          slot.title = 'Tap to remove';
+          slot.addEventListener('click', () => {
+            if (locked) return;
+            placed.splice(i, 1);
+            renderSlots(); renderBank();
+            if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
+          });
         } else {
-          btn.classList.remove('wrong');
-          void btn.offsetWidth;
-          btn.classList.add('wrong');
-          if (hint) {
-            hint.classList.remove('ok');
-            hint.textContent = 'Not quite — that keyword cannot declare a variable.';
-          }
-          setTimeout(() => btn.classList.remove('wrong'), 600);
+          slot.classList.add('empty');
+          const n = document.createElement('i');
+          n.textContent = String(i + 1);
+          slot.appendChild(n);
         }
-      });
-    });
-  } catch (e) { }
-
-  /* ── task 2: hold to charge ─────────────────────────────── */
-  try {
-    const btn = $('#hold-btn');
-    const ring = $('#hold-ring-fg');
-    const pctEl = $('#hold-pct');
-    const labelEl = $('#hold-label');
-    const hint = $('#task-2-hint');
-    const HOLD_MS = 2400;
-    const CIRC = 2 * Math.PI * 52;
-    if (ring) {
-      ring.style.strokeDasharray = CIRC.toFixed(2);
-      ring.style.strokeDashoffset = CIRC.toFixed(2);
-    }
-    let holding = false, startedAt = 0, raf = 0, finished = false;
-    const setPct = p => {
-      const pct = Math.max(0, Math.min(100, p));
-      if (pctEl) pctEl.textContent = Math.round(pct) + '%';
-      if (ring) ring.style.strokeDashoffset = (CIRC * (1 - pct / 100)).toFixed(2);
-    };
-    const stopLoop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
-    const tick = () => {
-      if (!holding) return;
-      const elapsed = performance.now() - startedAt;
-      const pct = Math.min(100, (elapsed / HOLD_MS) * 100);
-      setPct(pct);
-      if (pct >= 100) {
-        holding = false;
-        finished = true;
-        stopLoop();
-        if (btn) { btn.classList.remove('holding'); btn.classList.add('charged'); }
-        if (labelEl) labelEl.textContent = 'LOCKED';
-        completeTask(2, 'Stabilized — the link is fully charged.');
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    const startHold = e => {
-      if (finished || holding || done[2]) return;
-      if (e && e.type === 'pointerdown') { try { e.preventDefault(); } catch (err) { } }
-      holding = true;
-      startedAt = performance.now();
-      if (btn) btn.classList.add('holding');
-      if (labelEl) labelEl.textContent = 'CHARGING';
-      if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
-      raf = requestAnimationFrame(tick);
-    };
-    const endHold = () => {
-      if (!holding) return;
-      holding = false;
-      stopLoop();
-      if (btn) btn.classList.remove('holding');
-      if (!finished && !done[2]) {
-        const elapsed = performance.now() - startedAt;
-        setPct(0);
-        if (labelEl) labelEl.textContent = 'HOLD';
-        if (hint && elapsed > 160) hint.textContent = 'Released early — hold all the way to 100%.';
+        slotsEl.appendChild(slot);
       }
     };
-    if (btn) {
-      btn.addEventListener('pointerdown', startHold);
-      btn.addEventListener('pointerup', endHold);
-      btn.addEventListener('pointercancel', endHold);
-      btn.addEventListener('pointerleave', endHold);
-      btn.addEventListener('contextmenu', e => e.preventDefault());
-      btn.addEventListener('keydown', e => {
-        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); startHold(); }
-      });
-      btn.addEventListener('keyup', e => {
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); endHold(); }
-      });
-      window.addEventListener('blur', endHold);
-    }
-  } catch (e) { }
 
-  /* ── task 3: align key wheels ───────────────────────────── */
-  try {
-    const CHARS = ['K', 'R', 'Y', 'N', 'E', 'X', '2', '4', '7'];
-    const wheels = $$('#wheels .wheel');
-    const targetEl = $('#wheel-target');
-    const verifyBtn = $('#wheel-verify');
-    const hint = $('#task-3-hint');
-    const idx = wheels.map(() => Math.floor(Math.random() * CHARS.length));
-    const target = Array.from({ length: 3 }, () => CHARS[Math.floor(Math.random() * CHARS.length)]);
-    if (idx.every((v, i) => CHARS[v] === target[i])) idx[0] = (idx[0] + 1) % CHARS.length;
-
-    const current = () => idx.map(i => CHARS[i]);
-    const renderWheels = () => {
-      wheels.forEach((w, i) => {
-        const ch = w.querySelector('.wheel-char');
-        if (ch) { ch.textContent = CHARS[idx[i]]; }
-      });
-    };
-    if (targetEl) targetEl.textContent = target.join('-');
-    renderWheels();
-
-    wheels.forEach((w, wi) => {
-      w.querySelectorAll('button[data-dir]').forEach(b => {
+    const renderBank = () => {
+      if (!bankEl) return;
+      bankEl.innerHTML = '';
+      order.forEach(oi => {
+        const tok = TOKENS[oi];
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'token-btn';
+        b.setAttribute('data-token', tok.id);
+        renderSpans(b, tok);
+        const used = placed.includes(tok.id);
+        if (used) b.classList.add('used');
+        if (used || locked) b.disabled = true;
         b.addEventListener('click', () => {
-          if (done[3]) return;
-          const dir = Number(b.getAttribute('data-dir')) || 1;
-          idx[wi] = (idx[wi] + dir + CHARS.length) % CHARS.length;
-          const ch = w.querySelector('.wheel-char');
-          if (ch) {
-            ch.textContent = CHARS[idx[wi]];
-            ch.classList.remove('pop');
-            void ch.offsetWidth;
-            ch.classList.add('pop');
+          if (locked) return;
+          if (placed.length >= ANSWER.length) {
+            if (hint) { hint.textContent = 'All five slots are full — tap a slot to remove a token.'; hint.classList.remove('ok'); }
+            return;
           }
+          placed.push(tok.id);
+          renderSlots(); renderBank();
           if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
         });
+        bankEl.appendChild(b);
       });
-    });
+    };
 
-    if (verifyBtn) {
-      verifyBtn.addEventListener('click', () => {
-        if (done[3]) return;
-        if (current().join('') === target.join('')) {
-          wheels.forEach(w => { w.classList.add('locked'); w.querySelectorAll('button').forEach(b => { b.disabled = true; }); });
-          verifyBtn.disabled = true;
-          completeTask(3, 'Code aligned — unlock key accepted.');
-        } else {
-          if (hint) {
-            hint.classList.remove('ok');
-            hint.textContent = 'Not matching yet — adjust the wheels to the target code.';
+    if (slotsEl && bankEl) {
+      renderSlots();
+      renderBank();
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (locked) return;
+          placed.length = 0;
+          renderSlots(); renderBank();
+          if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
+        });
+      }
+
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => {
+          if (locked) return;
+          if (placed.length < ANSWER.length) {
+            if (hint) { hint.textContent = 'Fill all five slots first — ' + (ANSWER.length - placed.length) + ' left.'; hint.classList.remove('ok'); }
+            if (slotsEl) {
+              slotsEl.classList.remove('shake');
+              void slotsEl.offsetWidth;
+              slotsEl.classList.add('shake');
+              setTimeout(() => slotsEl.classList.remove('shake'), 420);
+            }
+            return;
           }
-          if (targetEl) {
-            targetEl.classList.remove('wobble');
-            void targetEl.offsetWidth;
-            targetEl.classList.add('wobble');
+          const good = placed.every((id, i) => id === ANSWER[i]);
+          if (good) {
+            locked = true;
+            if (slotsEl) slotsEl.classList.add('valid');
+            renderSlots();
+            renderBank();
+            if (checkBtn) checkBtn.disabled = true;
+            if (resetBtn) resetBtn.disabled = true;
+            completeTask(1, 'Valid Luau — the line grabs the Players service.');
+          } else {
+            if (hint) { hint.textContent = 'Not quite — that line would error in Luau. Reorder and try again.'; hint.classList.remove('ok'); }
+            if (slotsEl) {
+              slotsEl.classList.remove('shake');
+              void slotsEl.offsetWidth;
+              slotsEl.classList.add('shake');
+              setTimeout(() => slotsEl.classList.remove('shake'), 420);
+            }
           }
+        });
+      }
+    }
+  } catch (e) { }
+
+  /* ── task 2: lock 3 timing phases ───────────────────────── */
+  try {
+    const track = $('#timing-track');
+    const zoneEl = $('#timing-zone');
+    const needle = $('#timing-needle');
+    const btn = $('#timing-btn');
+    const hint = $('#task-2-hint');
+    const phaseEl = $('#timing-phase');
+    const hitsEl = $('#timing-hits');
+    const widthEl = $('#timing-width');
+    const PHASES = [
+      { period: 2.1, width: 22 },
+      { period: 1.8, width: 17 },
+      { period: 1.5, width: 13 }
+    ];
+    let phase = 0, hits = 0, finished = false, raf = 0, t0 = 0;
+    let zoneStart = 0, zoneWidth = PHASES[0].width;
+    let needlePos = 50;
+
+    const randZone = width => {
+      const min = 4;
+      const max = 96 - width;
+      return min + Math.random() * Math.max(0, max - min);
+    };
+    const paintZone = () => {
+      if (zoneEl) {
+        zoneEl.style.left = zoneStart.toFixed(2) + '%';
+        zoneEl.style.width = zoneWidth.toFixed(2) + '%';
+      }
+      if (widthEl) widthEl.textContent = String(zoneWidth);
+    };
+    const paintNeedle = pos => {
+      needlePos = pos;
+      if (needle) needle.style.left = pos.toFixed(2) + '%';
+    };
+    const paintMeta = () => {
+      if (phaseEl) phaseEl.textContent = String(Math.min(3, hits + 1));
+      if (hitsEl) hitsEl.textContent = String(hits);
+    };
+
+    const loop = now => {
+      if (finished) return;
+      if (reduced) { paintNeedle(50); return; }
+      const cfg = PHASES[phase];
+      const elapsed = (now - t0) / 1000;
+      const pos = (Math.sin(elapsed * (Math.PI * 2) / cfg.period) + 1) / 2 * 100;
+      paintNeedle(pos);
+      raf = requestAnimationFrame(loop);
+    };
+    const startPhase = () => {
+      const cfg = PHASES[phase];
+      zoneWidth = cfg.width;
+      zoneStart = reduced ? (50 - cfg.width / 2) : randZone(cfg.width);
+      paintZone();
+      paintMeta();
+      if (btn) btn.textContent = 'Lock phase ' + (phase + 1);
+      if (reduced) { paintNeedle(50); return; }
+      t0 = performance.now();
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(loop);
+    };
+    const flash = cls => {
+      if (!track) return;
+      track.classList.remove(cls);
+      void track.offsetWidth;
+      track.classList.add(cls);
+      setTimeout(() => track.classList.remove(cls), 380);
+    };
+
+    if (track && zoneEl && needle && btn) {
+      startPhase();
+      btn.addEventListener('click', () => {
+        if (finished) return;
+        const inside = needlePos >= zoneStart && needlePos <= zoneStart + zoneWidth;
+        if (!inside) {
+          flash('miss');
+          if (hint) { hint.textContent = 'Missed — press when the needle is inside the green zone.'; hint.classList.remove('ok'); }
+          return;
         }
+        flash('hit');
+        hits++;
+        if (hitsEl) hitsEl.textContent = String(hits);
+        if (hits >= 3) {
+          finished = true;
+          if (raf) cancelAnimationFrame(raf);
+          if (needle) needle.style.left = '50%';
+          if (btn) { btn.disabled = true; btn.textContent = 'All phases locked'; }
+          if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
+          completeTask(2, 'Signal locked — all three phases stabilized.');
+          return;
+        }
+        phase = hits;
+        if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
+        startPhase();
       });
+    }
+  } catch (e) { }
+
+  /* ── task 3: mirror the pulse sequence ──────────────────── */
+  try {
+    const grid = $('#pulse-grid');
+    const tiles = $$('#pulse-grid button');
+    const dots = $$('#pulse-dots i');
+    const stepEl = $('#pulse-step');
+    const statusEl = $('#pulse-status');
+    const replayBtn = $('#pulse-replay');
+    const hint = $('#task-3-hint');
+    const LEN = 5;
+    let seq = [];
+    let inputIndex = 0;
+    let playing = false;
+    let finished = false;
+    let timer = 0;
+    let started = false;
+    let armed = false;
+
+    const reshuffle = () => {
+      const pool = tiles.map((_, i) => i);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      seq = pool.slice(0, LEN);
+    };
+    const resetDots = () => {
+      dots.forEach(d => d.classList.remove('on'));
+      if (stepEl) stepEl.textContent = '0';
+    };
+    const setStatus = (text) => { if (statusEl) statusEl.textContent = text; };
+
+    const play = () => {
+      if (finished) return;
+      clearTimeout(timer);
+      playing = true;
+      armed = false;
+      inputIndex = 0;
+      resetDots();
+      if (grid) grid.classList.remove('shake');
+      if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
+      setStatus('Watch the sequence…');
+      let i = 0;
+      const next = () => {
+        if (finished) { playing = false; return; }
+        if (i >= seq.length) {
+          playing = false;
+          armed = true;
+          setStatus('Your turn — tap the order.');
+          return;
+        }
+        const tile = tiles[seq[i]];
+        tile.classList.add('lit');
+        timer = setTimeout(() => {
+          tile.classList.remove('lit');
+          i++;
+          timer = setTimeout(next, 130);
+        }, 430);
+      };
+      timer = setTimeout(next, 520);
+    };
+
+    if (tiles.length === 9 && grid) {
+      reshuffle();
+      tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          if (finished) return;
+          if (playing || !armed) {
+            if (hint) { hint.textContent = 'Wait for the sequence to finish playing.'; hint.classList.remove('ok'); }
+            return;
+          }
+          const idx = Number(tile.getAttribute('data-i'));
+          if (idx === seq[inputIndex]) {
+            tile.classList.add('hit');
+            setTimeout(() => tile.classList.remove('hit'), 240);
+            inputIndex++;
+            if (dots[inputIndex - 1]) dots[inputIndex - 1].classList.add('on');
+            if (stepEl) stepEl.textContent = String(inputIndex);
+            if (inputIndex >= seq.length) {
+              finished = true;
+              playing = false;
+              clearTimeout(timer);
+              tiles.forEach(t => t.classList.add('cleared'));
+              setStatus('Sequence matched.');
+              completeTask(3, 'Pulse mirrored — sequence accepted.');
+            }
+          } else {
+            inputIndex = 0;
+            resetDots();
+            tile.classList.add('wrong');
+            setTimeout(() => tile.classList.remove('wrong'), 460);
+            grid.classList.add('shake');
+            if (hint) { hint.textContent = 'Wrong tile — watch the sequence again.'; hint.classList.remove('ok'); }
+            setStatus('Wrong pulse — replaying…');
+            playing = true;
+            armed = false;
+            clearTimeout(timer);
+            timer = setTimeout(() => play(), 760);
+          }
+        });
+      });
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          if (finished) return;
+          play();
+        });
+      }
+
+      const startOnce = () => {
+        if (started || finished) return;
+        started = true;
+        setStatus('Get ready…');
+        play();
+      };
+      if ('IntersectionObserver' in window) {
+        const pio = new IntersectionObserver(entries => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            startOnce();
+            pio.disconnect();
+          }
+        }, { rootMargin: '-30% 0px -30% 0px', threshold: 0.45 });
+        pio.observe($$('#task-3')[0] || grid);
+      } else {
+        startOnce();
+      }
     }
   } catch (e) { }
 
@@ -322,6 +608,13 @@
         unlockedPanel.classList.remove('open');
         void unlockedPanel.offsetWidth;
         unlockedPanel.classList.add('open');
+        try {
+          revealWordsNow(unlockedPanel);
+          const h2 = unlockedPanel.querySelector('[data-scramble]');
+          if (h2 && !reduced) {
+            scrambleEl(h2);
+          }
+        } catch (e) { }
         try { unlockedPanel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } catch (e) { }
       }
       if (countEl) countEl.textContent = 'Opening your private download link in 5…';
@@ -368,4 +661,10 @@
       if (progressNote) progressNote.textContent = 'Could not generate the link: ' + (e && e.message ? e.message : e);
     }
   }
+
+  /* ── boot ───────────────────────────────────────────────── */
+  try {
+    updateProgress();
+    typeTerminal('awaiting operator · 3 tasks queued', 500);
+  } catch (e) { }
 })();
