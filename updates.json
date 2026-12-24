@@ -1,17 +1,18 @@
 {
     "schema":  1,
-    "version":  "2.3.2",
-    "name":  "KRYNEX V2.3.2",
-    "publishedAt":  "2026-12-23T23:56:48Z",
+    "version":  "2.3.3",
+    "name":  "KRYNEX V2.3.3",
+    "publishedAt":  "2026-12-24T17:50:28Z",
     "notes":  [
-                  "KRYNEX identity is now complete inside the native core: identifyexecutor() reports KRYNEX and the real build version, runtime warnings carry a KRYNEX prefix, and native logs are named krynexcore.log / krynexcore_crash.log",
-                  "Windows application manifests, diagnostics and the project icon are fully KRYNEX-branded",
-                  "Website polish: the Loader size is measured accurately from the Range response, narrow phones no longer overflow the header, and the menu button has a full 44px touch target",
-                  "Everything from V2.3.1 stays: animated splash-only startup with direct-open option, minimap-free editor, signed self-updates with What\u0027s New, and the single signed KrynexLoader.exe download"
+                  "Fixed the executor injection failing after 15 seconds: the native core now detects the real in-game environment from the place ID instead of the old env probe, pins the heartbeat thread to the private executor env every tick, and dispatches queued scripts reliably as soon as Roblox enters a game",
+                  "Added startup splash polish and tightened the live env logging so attaches, heartbeats and script dispatch can be verified from krynexcore.log",
+                  "Website refresh: richer Luau typing animation in the live studio with caret, token colors and staged console output",
+                  "Website refresh: cooler Loader access gate and download page with animated progress and clearer release facts",
+                  "Everything from V2.3.2 stays: KRYNEX identity in the core, signed self-updates with What\u0027s New, and one signed KrynexLoader.exe download"
               ],
     "site":  "https://prime-bit1.github.io/krynex/",
-    "download":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.2.exe?sha256=d1dd75e40e433cf2",
+    "download":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.3.exe?sha256=f757f1809920f906",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
-    "sha256":  "d1dd75e40e433cf20f74d0a4d30fd915341646865bb8aceb087a8cd07a4d7286",
-    "size":  8857088
+    "sha256":  "f757f1809920f906123a480101663cfde96c706e08a275068c496b45b502dbaa",
+    "size":  8858112
 }

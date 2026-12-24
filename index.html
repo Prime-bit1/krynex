@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://prime-bit1.github.io/krynex/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://prime-bit1.github.io/krynex/" />
-<link rel="stylesheet" href="styles.css?v=7" />
+<link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="page-home">
 
@@ -134,7 +134,7 @@
         <span class="fc-badge acc">AUTO UPDATE</span>
         <span class="fc-pct" id="fc-pct">100%</span>
       </div>
-      <b>KRYNEX <span id="fc-ver">V2.3.2</span> installed</b>
+      <b>KRYNEX <span id="fc-ver">V2.3.3</span> installed</b>
       <small>signed · verified · restarted</small>
       <div class="fc-progress"><i id="fc-bar"></i></div>
     </div>
@@ -183,7 +183,7 @@
           <span class="st-live"><b></b>live</span>
         </div>
         <div class="st-tabs" id="studio-tabs">
-          <span class="on">welcome.lua</span><span>blade-ball.lua</span><span>esp.lua</span><span class="st-plus">+</span>
+          <span class="on">welcome.lua</span><span>blade-ball.lua</span><span>esp.lua</span><span>loop.lua</span><span class="st-plus">+</span>
           <em id="studio-clock">00:00:00</em>
         </div>
         <div class="st-body">
@@ -202,7 +202,7 @@
         </div>
         <div class="st-foot">
           <span class="st-status" id="studio-status"><i></i><span>ready</span></span>
-          <span class="st-pos">Ln <b id="studio-ln">1</b>, Col <b id="studio-col">1</b> · Luau</span>
+          <span class="st-pos">Ln <b id="studio-ln">1</b>, Col <b id="studio-col">1</b> · Luau <span class="st-sep">·</span> <b id="studio-rate">0 ch/s</b></span>
           <span class="st-progress"><i id="studio-progress"></i></span>
         </div>
       </div>
@@ -312,7 +312,7 @@
     <div class="rp-head">
       <div>
         <div class="eyebrow">Current release</div>
-        <h3 id="rp-version">KRYNEX V2.3.2</h3>
+        <h3 id="rp-version">KRYNEX V2.3.3</h3>
       </div>
       <div class="rp-badges">
         <span class="chip" id="rp-state">Verified</span>
@@ -324,10 +324,10 @@
       <div>
         <div class="rp-label">What changed</div>
         <ul class="notes" id="rp-notes">
-          <li>Complete KRYNEX identity in the native core: identifyexecutor(), warnings and logs.</li>
-          <li>KRYNEX-branded Windows manifests, diagnostics and project icon.</li>
-          <li>Website polish: accurate Loader size, tidy narrow-phone header and 44px menu touch target.</li>
-          <li>All V2.3.1 features stay: splash-only startup, minimap-free editor, signed self-updates and one KrynexLoader.exe.</li>
+          <li>Executor fix: the native core now detects the real in-game environment from the place ID, pins the heartbeat thread to the executor env and dispatches scripts reliably after injection.</li>
+          <li>Tighter live env logging for attach, heartbeat and dispatch diagnostics in krynexcore.log.</li>
+          <li>Website refresh: richer Luau typing animation in the live studio with autocomplete, token pops and ch/s meter.</li>
+          <li>Cooler Loader access gate and download page with animated unlock progress, release verification log and a live download state.</li>
         </ul>
       </div>
       <div class="rp-facts">
@@ -416,6 +416,6 @@
   <p>Official KRYNEX website · signed releases published by the KRYNEX publisher · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
 </footer>
 
-<script src="site.js?v=7"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* KRYNEX website v7 — signed manifest, live studio typing and ambient motion. */
+/* KRYNEX website v8 — signed manifest, rich Luau typer, live studio and ambient motion. */
 (function () {
   'use strict';
 
@@ -187,25 +187,46 @@
     }
   }
 
-  /* ── typewriter helper ──────────────────────────────────── */
-  function makeTyper(el, phrases, opts) {
+  /* ── rich syntax-coloured typewriter ────────────────────── */
+  function makeRichTyper(el, phrases, opts) {
     if (!el) return;
     opts = opts || {};
     const typeMs = opts.type || 34, eraseMs = opts.erase || 16, holdMs = opts.hold || 1700, gapMs = opts.gap || 380;
-    let pi = 0, ci = 0, erasing = false, stopped = false;
+    const phraseLen = tokens => tokens.reduce((n, t) => n + t[1].length, 0);
+    const fullText = tokens => tokens.map(t => t[1]).join('');
+    const paint = (tokens, count) => {
+      el.textContent = '';
+      let left = count;
+      for (const [kind, text] of tokens) {
+        if (left <= 0) break;
+        const part = text.slice(0, left);
+        left -= part.length;
+        if (!part) continue;
+        if (kind) {
+          const sp = document.createElement('span');
+          sp.className = 'tok-' + kind;
+          sp.textContent = part;
+          el.appendChild(sp);
+        } else {
+          el.appendChild(document.createTextNode(part));
+        }
+      }
+    };
+    let pi = 0, ci = 0, erasing = false, stopped = false, timer = 0;
     const tick = () => {
       if (stopped) return;
-      const full = phrases[pi];
+      const tokens = phrases[pi];
+      const total = phraseLen(tokens);
       if (!erasing) {
         ci++;
-        el.textContent = full.slice(0, ci);
-        if (ci >= full.length) {
-          if (opts.onDone) { try { opts.onDone(full, pi); } catch (e) { } }
+        paint(tokens, ci);
+        if (ci >= total) {
+          if (opts.onDone) { try { opts.onDone(fullText(tokens), pi); } catch (e) { } }
           erasing = true;
-          setTimeout(tick, holdMs);
+          timer = setTimeout(tick, holdMs);
           return;
         }
-        setTimeout(tick, typeMs + Math.random() * 26);
+        timer = setTimeout(tick, typeMs + Math.random() * 24);
       } else {
         if (opts.onErase) { try { opts.onErase(); } catch (e) { } }
         ci -= 2;
@@ -215,47 +236,68 @@
           pi = (pi + 1) % phrases.length;
           el.textContent = '';
           if (opts.onNext) { try { opts.onNext(pi); } catch (e) { } }
-          setTimeout(tick, gapMs);
+          timer = setTimeout(tick, gapMs);
           return;
         }
-        el.textContent = full.slice(0, ci);
-        setTimeout(tick, eraseMs);
+        paint(tokens, ci);
+        timer = setTimeout(tick, eraseMs);
       }
     };
     el.textContent = '';
     if (reduced) {
-      el.textContent = phrases[0];
-      if (opts.onDone) { try { opts.onDone(phrases[0], 0); } catch (e) { } }
+      const tokens = phrases[0];
+      paint(tokens, phraseLen(tokens));
+      if (opts.onDone) { try { opts.onDone(fullText(tokens), 0); } catch (e) { } }
       return;
     }
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopped = true;
+      if (document.hidden) { stopped = true; clearTimeout(timer); }
       else if (stopped) {
         stopped = false;
-        erasing = false; ci = 0; el.textContent = '';
-        setTimeout(tick, 420);
+        erasing = false;
+        ci = 0;
+        el.textContent = '';
+        timer = setTimeout(tick, 420);
       }
     });
-    setTimeout(tick, 480);
+    timer = setTimeout(tick, 480);
   }
 
   try {
     const heroPhrases = [
-      'print("hello from KRYNEX")',
-      'execute("blade-ball.lua")',
-      'game:GetService("Players").LocalPlayer',
-      '-- Ctrl+Enter. Own the session.'
+      [['k', 'local'], ['', ' P = '], ['b', 'game'], ['p', ':'], ['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']],
+      [['f', 'print'], ['p', '('], ['s', '"hello from KRYNEX"'], ['p', ')']],
+      [['', 'P.'], ['f', 'LocalPlayer'], ['p', '.'], ['f', 'Character'], ['p', ':'], ['f', 'WaitForChild'], ['p', '('], ['s', '"Humanoid"'], ['p', ')']],
+      [['', 'task.'], ['f', 'spawn'], ['p', '('], ['k', 'function'], ['p', '() '], ['', 'task.'], ['f', 'wait'], ['p', '('], ['n', '0.1'], ['p', ') '], ['k', 'end'], ['p', ')']],
+      [['c', '-- Ctrl+Enter. Own the session.']]
     ];
-    makeTyper($('#hero-typer'), heroPhrases, { type: 38, erase: 17, hold: 1650, gap: 360 });
+    makeRichTyper($('#hero-typer'), heroPhrases, { type: 34, erase: 15, hold: 1450, gap: 340 });
 
     const mockLines = [
-      { text: 'print("hello from KRYNEX")', status: 'running script', console: 'hello from KRYNEX' },
-      { text: 'execute("blade-ball.lua")', status: 'executed · 0.41s', console: 'blade-ball.lua · 0 errors' },
-      { text: 'check_update()', status: () => 'KRYNEX ' + verShort + ' verified', console: 'signed release ready' }
+      {
+        tokens: [['f', 'print'], ['p', '('], ['s', '"hello from KRYNEX"'], ['p', ')']],
+        status: 'running script',
+        console: 'hello from KRYNEX'
+      },
+      {
+        tokens: [['f', 'execute'], ['p', '('], ['s', '"blade-ball.lua"'], ['p', ')']],
+        status: 'executed · 0.41s',
+        console: 'blade-ball.lua · 0 errors'
+      },
+      {
+        tokens: [['k', 'local'], ['', ' plr = '], ['b', 'game'], ['p', '.'], ['f', 'Players'], ['p', '.'], ['f', 'LocalPlayer']],
+        status: () => 'plr ready · KRYNEX ' + verShort,
+        console: 'LocalPlayer attached'
+      },
+      {
+        tokens: [['f', 'check_update'], ['p', '()']],
+        status: () => 'KRYNEX ' + verShort + ' verified',
+        console: 'signed release ready'
+      }
     ];
     const statusEl = $('#mock-status'), consoleEl = $('#mock-console'), typingLine = document.querySelector('.am-typing'), mockRun = $('#mock-run');
-    makeTyper($('#mock-typer'), mockLines.map(x => x.text), {
-      type: 46, erase: 14, hold: 1900, gap: 300,
+    makeRichTyper($('#mock-typer'), mockLines.map(x => x.tokens), {
+      type: 44, erase: 14, hold: 1700, gap: 280,
       onDone: (_, idx) => {
         const m = mockLines[idx];
         const st = typeof m.status === 'function' ? m.status() : m.status;
@@ -277,6 +319,7 @@
     const errsEl = $('#studio-errs');
     const lnEl = $('#studio-ln'), colEl = $('#studio-col');
     const runEl = $('#studio-run'), progEl = $('#studio-progress');
+    const rateEl = $('#studio-rate');
     const clockEl = $('#studio-clock');
 
     const setClock = () => {
@@ -293,8 +336,14 @@
           tab: 'welcome.lua',
           lines: [
             [['c', '-- welcome.lua · KRYNEX Studio']],
-            [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':'], ['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']],
-            [['k', 'local'], ['p', ' plr = P.'], ['f', 'LocalPlayer']],
+            {
+              t: [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':']],
+              g: [['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']]
+            },
+            {
+              t: [['k', 'local'], ['p', ' plr = P.']],
+              g: [['f', 'LocalPlayer']]
+            },
             [['k', 'if'], ['p', ' plr '], ['k', 'then']],
             [['p', '    '], ['f', 'print'], ['p', '('], ['s', '"hello from KRYNEX"'], ['p', ')']],
             [['k', 'end']]
@@ -310,7 +359,10 @@
           lines: [
             [['c', '-- blade-ball.lua']],
             [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':'], ['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']],
-            [['p', 'P.'], ['f', 'PlayerAdded'], ['p', ':'], ['f', 'Connect'], ['p', '('], ['k', 'function'], ['p', '(p)']],
+            {
+              t: [['', 'P.'], ['f', 'PlayerAdded'], ['p', ':']],
+              g: [['f', 'Connect'], ['p', '('], ['k', 'function'], ['p', '(p)']]
+            },
             [['p', '    '], ['f', 'print'], ['p', '('], ['s', '"welcome, "'], ['p', ' .. p.'], ['f', 'Name'], ['p', ')']],
             [['k', 'end'], ['p', ')']]
           ],
@@ -324,9 +376,15 @@
           tab: 'esp.lua',
           lines: [
             [['c', '-- esp.lua · live overlay']],
-            [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':'], ['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']],
-            [['k', 'for'], ['p', ' _, plr '], ['k', 'in'], ['p', ' P:'], ['f', 'GetPlayers'], ['p', '() '], ['k', 'do']],
-            [['p', '    '], ['f', 'print'], ['p', '(plr.'], ['f', 'Name'], ['p', ', '], ['s', '"tracked"'], ['p', ')']],
+            {
+              t: [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':']],
+              g: [['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']]
+            },
+            {
+              t: [['k', 'for'], ['p', ' _, plr '], ['k', 'in'], ['p', ' P:']],
+              g: [['f', 'GetPlayers'], ['p', '() '], ['k', 'do']]
+            },
+            [['p', '    '], ['f', 'print'], ['p', '('], ['f', 'plr.Name'], ['p', ', '], ['s', '"tracked"'], ['p', ')']],
             [['k', 'end']]
           ],
           output: [
@@ -334,10 +392,33 @@
             ['ok', 'esp.lua running · 0 errors · 60 fps'],
             ['dim', 'autosaved workspace · 3 tabs restored']
           ]
+        },
+        {
+          tab: 'loop.lua',
+          lines: [
+            [['c', '-- loop.lua · heartbeat']],
+            [['k', 'local'], ['p', ' n = '], ['n', '0']],
+            {
+              t: [['', 'task.']],
+              g: [['f', 'spawn'], ['p', '('], ['k', 'function'], ['p', '()']]
+            },
+            [['p', '    '], ['k', 'while'], ['p', ' '], ['b', 'true'], ['p', ' '], ['k', 'do']],
+            [['p', '        n = n + '], ['n', '1']],
+            [['p', '        task.'], ['f', 'wait'], ['p', '('], ['n', '0.1'], ['p', ')']],
+            [['p', '    '], ['k', 'end']],
+            [['k', 'end'], ['p', ')']]
+          ],
+          output: [
+            ['dim', 'attached · RobloxPlayerBeta · thread method'],
+            ['ok', 'loop.lua running · 3 beats · 0 errors'],
+            ['dim', 'heartbeat on · 60 fps']
+          ]
         }
       ];
 
-      const KINDS = { k: 'tok-k', s: 'tok-s', n: 'tok-n', f: 'tok-f', c: 'tok-c', b: 'tok-b' };
+      const KINDS = { k: 'tok-k', s: 'tok-s', n: 'tok-n', f: 'tok-f', c: 'tok-c', b: 'tok-b', p: 'tok-p' };
+      const asLine = line => Array.isArray(line) ? { typed: line, ghost: null } : { typed: line.t || [], ghost: line.g || null };
+      const lineLen = line => line.typed.reduce((n, t) => n + t[1].length, 0) + (line.ghost ? line.ghost.reduce((n, t) => n + t[1].length, 0) : 0);
       const tabEls = tabsEl ? Array.from(tabsEl.querySelectorAll('span')).filter(s => !s.classList.contains('st-plus')) : [];
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       let runId = 0;
@@ -350,9 +431,21 @@
         statusEl.classList.toggle('running', mode === 'running');
         statusEl.classList.toggle('ok', mode === 'ok');
       };
+      const appendTokens = (src, tokens, className) => {
+        for (const [kind, text] of tokens) {
+          if (KINDS[kind]) {
+            const sp = document.createElement('span');
+            sp.className = KINDS[kind] + (className ? ' ' + className : '');
+            sp.textContent = text;
+            src.appendChild(sp);
+          } else {
+            src.appendChild(document.createTextNode(text));
+          }
+        }
+      };
       const buildRows = script => {
         codeEl.innerHTML = '';
-        return script.lines.map((tokens, li) => {
+        return script.lines.map((line, li) => {
           const row = document.createElement('div');
           row.className = 'st-line';
           const num = document.createElement('span');
@@ -384,24 +477,18 @@
         setTab(idx);
         outEl.innerHTML = '';
         if (errsEl) errsEl.textContent = '0 errors';
+        const lines = script.lines.map(asLine);
         const rows = buildRows(script);
-        script.lines.forEach((tokens, li) => {
+        lines.forEach((line, li) => {
           const src = rows[li].src;
-          tokens.forEach(([kind, text]) => {
-            if (KINDS[kind]) {
-              const sp = document.createElement('span');
-              sp.className = KINDS[kind];
-              sp.textContent = text;
-              src.appendChild(sp);
-            } else {
-              src.appendChild(document.createTextNode(text));
-            }
-          });
+          appendTokens(src, line.typed, '');
+          if (line.ghost) appendTokens(src, line.ghost, 'st-ghost-done');
         });
         if (rows[rows.length - 1]) rows[rows.length - 1].row.classList.add('current');
         if (lnEl) lnEl.textContent = String(rows.length);
         if (colEl) colEl.textContent = '1';
         if (progEl) progEl.style.width = '100%';
+        if (rateEl) rateEl.textContent = '—';
         script.output.forEach(([kind, text]) => appendOut(kind, text));
         setStatus('ready · signed build', 'ok');
       };
@@ -413,16 +500,29 @@
         setTab(idx % scripts.length);
         outEl.innerHTML = '';
         if (errsEl) errsEl.textContent = '0 errors';
+        const lines = script.lines.map(asLine);
         const rows = buildRows(script);
         if (progEl) progEl.style.width = '0%';
+        if (rateEl) rateEl.textContent = '0 ch/s';
         setStatus('typing…', 'running');
         if (runEl) runEl.classList.remove('on');
 
-        const total = script.lines.reduce((sum, tokens) => sum + tokens.reduce((n, t) => n + t[1].length, 0), 0) || 1;
+        const total = lines.reduce((sum, line) => sum + lineLen(line), 0) || 1;
         let typed = 0;
+        const t0 = performance.now();
+        let rateAt = 0;
+        const updateRate = force => {
+          if (!rateEl) return;
+          const now = performance.now();
+          if (!force && now - rateAt < 280) return;
+          rateAt = now;
+          const secs = Math.max(0.05, (now - t0) / 1000);
+          rateEl.textContent = Math.round(typed / secs) + ' ch/s';
+        };
 
-        for (let li = 0; li < script.lines.length; li++) {
+        for (let li = 0; li < lines.length; li++) {
           if (!alive()) return;
+          const line = lines[li];
           const { row, src } = rows[li];
           rows.forEach(r => r.row.classList.remove('current'));
           row.classList.add('current');
@@ -430,8 +530,7 @@
           const caret = document.createElement('span');
           caret.className = 'st-caret';
           src.appendChild(caret);
-          const tokens = script.lines[li];
-          for (const [kind, text] of tokens) {
+          for (const [kind, text] of line.typed) {
             if (!alive()) return;
             let span = null;
             if (KINDS[kind]) {
@@ -447,13 +546,41 @@
               typed++;
               if (colEl) colEl.textContent = String(ci + 1);
               if (progEl) progEl.style.width = Math.min(92, (typed / total) * 92).toFixed(1) + '%';
-              await sleep(ch === ' ' ? 16 : 22 + Math.random() * 20);
+              updateRate(false);
+              await sleep(ch === ' ' ? 12 : 16 + Math.random() * 14);
+            }
+            if (span && text.length >= 2 && kind !== 'p' && kind !== 'c') {
+              span.classList.add('tok-pop');
+              setTimeout(() => { if (span) span.classList.remove('tok-pop'); }, 300);
             }
           }
-          await sleep(70);
+          if (line.ghost) {
+            await sleep(70);
+            if (!alive()) return;
+            const gWrap = document.createElement('span');
+            gWrap.className = 'st-autocomplete';
+            for (const [kind, gtext] of line.ghost) {
+              const gsp = document.createElement('span');
+              gsp.className = ((KINDS[kind] || '') + ' st-ghost').trim();
+              gsp.textContent = gtext;
+              gWrap.appendChild(gsp);
+            }
+            src.insertBefore(gWrap, caret);
+            typed += line.ghost.reduce((n, t) => n + t[1].length, 0);
+            if (progEl) progEl.style.width = Math.min(92, (typed / total) * 92).toFixed(1) + '%';
+            if (colEl) colEl.textContent = String(lineLen(line));
+            updateRate(false);
+            await sleep(170);
+            if (!alive()) return;
+            gWrap.classList.add('landed');
+            await sleep(150);
+            if (!alive()) return;
+          }
+          await sleep(55);
           if (caret.parentNode) caret.parentNode.removeChild(caret);
         }
         if (!alive()) return;
+        updateRate(true);
 
         if (runEl) {
           runEl.classList.add('on');
@@ -463,7 +590,7 @@
         }
         setStatus('running', 'running');
         if (progEl) progEl.style.width = '100%';
-        await sleep(360);
+        await sleep(320);
         if (!alive()) return;
 
         for (const [kind, text] of script.output) {
@@ -472,15 +599,15 @@
           for (let ci = 0; ci < text.length; ci++) {
             if (!alive()) return;
             span.textContent += text[ci];
-            await sleep(text[ci] === ' ' ? 7 : 11 + Math.random() * 8);
+            await sleep(text[ci] === ' ' ? 7 : 10 + Math.random() * 7);
           }
-          await sleep(170);
+          await sleep(140);
         }
         if (!alive()) return;
         if (colEl) colEl.textContent = '1';
         setStatus('done · 0 errors', 'ok');
         if (runEl) runEl.classList.remove('on');
-        await sleep(2100);
+        await sleep(2200);
         if (!alive()) return;
         playScript(idx + 1).catch(() => { });
       };
@@ -504,14 +631,15 @@
     }
   } catch (e) { }
 
-  /* ── ambient particle canvas ────────────────────────────── */
+  /* ── ambient particle canvas + drifting Luau glyphs ──────── */
   try {
     const canvas = $('#fx');
     const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
     if (canvas && ctx && !reduced) {
-      let W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1), nodes = [], raf = 0;
+      let W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1), nodes = [], glyphs = [], raf = 0;
       let pointer = { x: -9999, y: -9999 };
       const COUNT = () => Math.max(18, Math.min(44, Math.round((window.innerWidth * window.innerHeight) / 52000)));
+      const GLYPHS = ['local', 'function', 'end', 'task.wait(0.1)', 'game:GetService', 'print()', 'return', 'if plr then'];
       const resize = () => {
         W = window.innerWidth; H = window.innerHeight;
         canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
@@ -524,6 +652,13 @@
           vx: (Math.random() - .5) * .26, vy: (Math.random() - .5) * .26,
           r: .8 + Math.random() * 1.7, a: .25 + Math.random() * .5,
           hue: Math.random() < .7 ? '167,139,250' : '125,175,255'
+        }));
+        glyphs = Array.from({ length: 7 }, (_, i) => ({
+          text: GLYPHS[i % GLYPHS.length],
+          x: Math.random() * W, y: Math.random() * H,
+          vy: .12 + Math.random() * .16,
+          a: .035 + Math.random() * .055,
+          size: 10 + Math.floor(Math.random() * 4)
         }));
       };
       const frame = () => {
@@ -548,6 +683,14 @@
               ctx.strokeStyle = `rgba(157,143,255,${o})`; ctx.lineWidth = .7; ctx.stroke();
             }
           }
+        }
+        ctx.textBaseline = 'middle';
+        for (const g of glyphs) {
+          g.y -= g.vy;
+          if (g.y < -24) { g.y = H + 24; g.x = Math.random() * W; }
+          ctx.font = '500 ' + g.size + 'px Consolas, monospace';
+          ctx.fillStyle = `rgba(167,139,250,${g.a})`;
+          ctx.fillText(g.text, g.x, g.y);
         }
         raf = requestAnimationFrame(frame);
       };

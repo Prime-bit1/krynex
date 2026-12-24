@@ -10,7 +10,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css?v=7" />
+<link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="page-gate">
 
@@ -56,10 +56,12 @@
       <li data-step="2"><span>2</span><div><b>Complete the tasks</b><small>on the provider page</small></div></li>
       <li data-step="3"><span>3</span><div><b>Download page</b><small>signed KRYNEX Loader</small></div></li>
     </ol>
+    <div class="gate-progress" aria-hidden="true"><i id="gate-progress-fill"></i></div>
   </section>
 
   <section class="provider-grid" aria-label="Providers">
     <a class="provider-card" id="provider-boostellar" data-provider="boostellar" href="https://bstlar.com/" target="_blank" rel="noopener sponsored">
+      <div class="pc-glow" aria-hidden="true"></div>
       <div class="pc-top">
         <div class="pc-logo bs" aria-hidden="true">B</div>
         <div class="pc-title"><h2>BoostStellar</h2><p class="pc-tag">via Boostellar · bstlar.com</p></div>
@@ -78,6 +80,7 @@
     </a>
 
     <a class="provider-card" id="provider-lootlabs" data-provider="lootlabs" href="https://loot-link.com/" target="_blank" rel="noopener sponsored">
+      <div class="pc-glow" aria-hidden="true"></div>
       <div class="pc-top">
         <div class="pc-logo ll" aria-hidden="true">L</div>
         <div class="pc-title"><h2>LootLabs</h2><p class="pc-tag">via LootLabs · loot-link.com</p></div>
@@ -99,11 +102,18 @@
   <section class="gate-state" id="gate-state" hidden aria-live="polite">
     <div class="gs-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+      <i class="gs-ping"></i>
     </div>
     <div class="gs-copy">
-      <div class="eyebrow">Step 2 of 3 · Provider opened</div>
+      <div class="eyebrow">Step 2 of 3 · Provider opened <span class="dot-sep">·</span> <span id="gs-timer">0:00</span></div>
       <h2 id="gate-state-title">BoostStellar opened in a new tab</h2>
       <p id="gate-state-text">Complete the tasks in the provider tab. When it forwards you, you land on the KRYNEX download page automatically. If the tab did not open or you finished the tasks already, continue manually below.</p>
+      <div class="gs-progress" aria-hidden="true"><i id="gs-progress-fill"></i></div>
+      <div class="gs-log" id="gs-log" aria-live="polite">
+        <span data-log="1"><i></i>Provider tab launched</span>
+        <span data-log="2"><i></i>Waiting for task completion</span>
+        <span data-log="3"><i></i>Forward target: download.html</span>
+      </div>
       <div class="gs-actions">
         <a class="btn primary" id="gate-continue" href="download.html">Continue to download page</a>
         <button class="btn ghost" id="gate-reset" type="button">Pick another provider</button>
@@ -167,6 +177,6 @@
   <p>KRYNEX access gate · BoostStellar &amp; LootLabs tasks support development · <a href="index.html">home</a> · <a href="download.html">download page</a> · <a href="manifest.json">manifest.json</a></p>
 </footer>
 
-<script src="gate.js?v=1"></script>
+<script src="gate.js?v=8"></script>
 </body>
 </html>

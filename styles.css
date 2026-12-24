@@ -1,4 +1,4 @@
-/* KRYNEX — official website v7 */
+/* KRYNEX — official website v8 */
 :root {
   --bg: #08080d;
   --bg-2: #0f0f17;
@@ -454,6 +454,68 @@ button { font: inherit; color: inherit; }
 .dl-support p b { color: var(--txt); font-weight: 600; }
 
 /* ── keyframes ────────────────────────────────────────────── */
+/* v8: rich Luau typing + cooler gate/download */
+.tok-p { color: #9a9ab8; }
+.hero-type .tok-f { color: #93b4ff; }
+.hero-type .tok-c { color: #6e6e92; }
+.tok-pop { animation: tokPop .3s var(--ease); }
+.st-autocomplete { display: inline-flex; align-items: baseline; border-bottom: 1px dashed rgba(167, 139, 250, .55); background: rgba(139, 92, 246, .09); padding: 0 2px; border-radius: 3px; animation: ghostIn .2s ease both; }
+.st-autocomplete .st-ghost { opacity: .55; filter: grayscale(.35); }
+.st-autocomplete.landed { animation: ghostLand .3s ease both; }
+.st-autocomplete.landed .st-ghost { opacity: 1; filter: none; }
+.st-ghost-done { opacity: .85; }
+.st-tabs em { font-variant-numeric: tabular-nums; }
+#studio-rate { color: var(--acc-3); font-weight: 600; }
+.st-pos { display: inline-flex; align-items: center; gap: 4px; }
+.st-sep { opacity: .5; }
+
+.gate-progress { max-width: 800px; margin: 16px auto 0; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.gate-progress i { display: block; height: 100%; width: 12%; border-radius: inherit; background: linear-gradient(90deg, var(--acc), var(--acc-3), var(--blue)); transition: width .55s var(--ease); }
+.gate-state.open { animation: gateIn .45s var(--ease) both; }
+.gs-icon { position: relative; }
+.gs-ping { position: absolute; inset: -1px; border-radius: 13px; border: 1px solid rgba(52, 211, 153, .55); animation: pingRing 1.8s ease-out infinite; pointer-events: none; }
+#gs-timer { font-variant-numeric: tabular-nums; color: var(--acc-3); }
+.gs-progress { margin-top: 14px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.gs-progress i { display: block; height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, var(--acc), var(--acc-3), var(--ok)); transition: width .45s ease; }
+.gs-progress i.done { box-shadow: 0 0 14px rgba(52, 211, 153, .65); }
+.gs-log { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px; font: 500 10.5px var(--mono); color: var(--txt-3); }
+.gs-log span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .02); opacity: .4; transition: opacity .25s, border-color .25s, color .25s, background .25s; }
+.gs-log span i { width: 5px; height: 5px; border-radius: 50%; background: #4b4b66; display: block; transition: background .25s, box-shadow .25s; }
+.gs-log span.on { opacity: 1; color: var(--txt-2); border-color: rgba(52, 211, 153, .3); background: rgba(52, 211, 153, .06); }
+.gs-log span.on i { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+
+.dl-window-bar b { transition: color .25s, background .25s, border-color .25s; }
+.dl-download-btn { position: relative; overflow: hidden; }
+.dl-download-btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); transform: translateX(-120%); pointer-events: none; }
+.dl-download-btn.firing::after { animation: btnSheen .8s ease; }
+.dl-download-btn.firing { animation: runPop .38s var(--ease); }
+.dl-verify { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 13px; background: rgba(0, 0, 0, .22); }
+.dv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 9.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--txt-3); }
+.dv-head b { color: var(--acc-3); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 11px; }
+.dv-head b.ok { color: var(--ok); }
+.dv-bar { margin-top: 9px; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.dv-bar i { display: block; height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, var(--acc), var(--acc-3), var(--ok)); transition: width .4s ease; }
+.dv-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 14px; margin-top: 12px; }
+.dv-list li { display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); color: var(--txt-3); min-width: 0; transition: color .25s; }
+.dv-list li i { flex: 0 0 auto; position: relative; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .02); transition: background .25s, border-color .25s; }
+.dv-list li.done { color: var(--txt-2); }
+.dv-list li.done > i { background: rgba(52, 211, 153, .16); border-color: rgba(52, 211, 153, .55); }
+.dv-list li.done > i::after { content: ''; position: absolute; left: 4px; top: 1.5px; width: 4px; height: 7px; border-right: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(40deg); animation: tickIn .25s var(--ease) both; }
+
+@keyframes tokPop { 0% { filter: brightness(1.9); text-shadow: 0 0 10px rgba(167, 139, 250, .8); } 100% { filter: none; text-shadow: none; } }
+@keyframes ghostIn { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@keyframes ghostLand { 0% { background: rgba(139, 92, 246, .35); } 100% { background: rgba(139, 92, 246, .04); } }
+@keyframes gateIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes pingRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
+@keyframes btnSheen { to { transform: translateX(120%); } }
+@keyframes tickIn { from { opacity: 0; transform: rotate(40deg) scale(.5); } to { opacity: 1; transform: rotate(40deg) scale(1); } }
+@media (max-width: 680px) {
+  .dv-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .dl-verify { padding: 12px; }
+}
+
 @keyframes gradShift { to { background-position: 200% center; } }
 @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }

@@ -1,18 +1,19 @@
 {
     "schema":  2,
-    "version":  "2.3.2",
-    "name":  "KRYNEX V2.3.2",
-    "publishedAt":  "2026-12-23T23:56:48Z",
-    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.2.exe?sha256=d1dd75e40e433cf2",
-    "size":  8857088,
-    "sha256":  "d1dd75e40e433cf20f74d0a4d30fd915341646865bb8aceb087a8cd07a4d7286",
+    "version":  "2.3.3",
+    "name":  "KRYNEX V2.3.3",
+    "publishedAt":  "2026-12-24T17:50:28Z",
+    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.3.exe?sha256=f757f1809920f906",
+    "size":  8858112,
+    "sha256":  "f757f1809920f906123a480101663cfde96c706e08a275068c496b45b502dbaa",
     "notes":  [
-                  "KRYNEX identity is now complete inside the native core: identifyexecutor() reports KRYNEX and the real build version, runtime warnings carry a KRYNEX prefix, and native logs are named krynexcore.log / krynexcore_crash.log",
-                  "Windows application manifests, diagnostics and the project icon are fully KRYNEX-branded",
-                  "Website polish: the Loader size is measured accurately from the Range response, narrow phones no longer overflow the header, and the menu button has a full 44px touch target",
-                  "Everything from V2.3.1 stays: animated splash-only startup with direct-open option, minimap-free editor, signed self-updates with What\u0027s New, and the single signed KrynexLoader.exe download"
+                  "Fixed the executor injection failing after 15 seconds: the native core now detects the real in-game environment from the place ID instead of the old env probe, pins the heartbeat thread to the private executor env every tick, and dispatches queued scripts reliably as soon as Roblox enters a game",
+                  "Added startup splash polish and tightened the live env logging so attaches, heartbeats and script dispatch can be verified from krynexcore.log",
+                  "Website refresh: richer Luau typing animation in the live studio with caret, token colors and staged console output",
+                  "Website refresh: cooler Loader access gate and download page with animated progress and clearer release facts",
+                  "Everything from V2.3.2 stays: KRYNEX identity in the core, signed self-updates with What\u0027s New, and one signed KrynexLoader.exe download"
               ],
-    "signature":  "k+32DtGT4YGmr4x6cgYzFvQT7Mt4P4Xux+83ynwltjRdjJgfZla0K3X9Ql4SzPNsG9dPlsrxnN81ApZx5sc45W7yuxzmn11mdQlU91Vs8TV2ojqh3YcUCGTbQAPhszTR/+JSztNXGAKRz/Ko9Woazc/Mg8OE0yksresOtxT2GXPYGWMOTqxYlbKCtV5WeCcBmoGf1TLUwZnMHju+v2Iuloltq8zS9Z0h3oXSacTxGXiPs9sBAoRiaZzaA4jhAEJDxoXFtjmdGcP8NviyE0SBk8MQZZ0aP0jIt8J7TzH6LZqBOO3D3wxqMHJQGcF9JGRSbx7Fg1L96DTZGMiurPEOOJzi/Ttcv0PrYJzLD7wJDJP+1jeIcqFQFU/Gfy+Ux+pQ/qeaFCRS4RmJ7p4lImKL4jrPErFtLcAwrjPjLBnpYXe5IOdks9LRiF+hDVToS0oMdI/9R9Km42MSSYGo+6fxpPlwzpzWhsue91BwLO5so+v7xTFmpEtPgGCVpcj9Q9o/",
+    "signature":  "mk3LqXkEAdpgj15mmiyrHTzXQZPgAaR5soko1zCtx7mXWHOpBoXrhvb5YYT/biqivyvdIaiPFP/L+6i5Zr4+ahW+/yuu/AptflAXU2v1NSlTcOIHdSwUaAik1nfAIr5cMtqlPBWDo3go1nPmodEx9Q/sj2O6ItQnSeJihpeJei9YH69MChU67+944GZx6GiYguEsJQTd+tHoQUtukNw8H0Aq72OoGc83FXyuQNrOUcsRLj6c1WfyVmGblQml7ZDaqldpQaa4jt7/syWvyesezcqV1vOUDGRM++FjP6APb+6Zvljyh+KXdwNabIaWbhCLdp5+YmXfQKGJB5okj5J+0OphcyLiEsuDeET4ZrRTPPCZorg3sqTf2986AshNQz4Bpm/wzACRc/3pgq2yWvajC9Db0yenJn1zjoh1xVbQXw4+buQ+tNau/5otoXyBuDKT0DcBRHCSgW/2DpIG7U7TIAygFCl40eCBBqvilCXQSN/WT4Fw7jLfEgX9yLxn8MxC",
     "signer":  "KRYNEX Publisher",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
     "site":  "https://prime-bit1.github.io/krynex/"

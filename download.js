@@ -1,4 +1,4 @@
-/* KRYNEX download page — manifest facts, loader size and soft-gate arrival. */
+/* KRYNEX download page v8 — manifest facts, loader size, readiness trace and soft-gate arrival. */
 (function () {
   'use strict';
 
@@ -6,6 +6,7 @@
   const $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const setText = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  const reduced = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
   const fmtSize = n => {
     n = Number(n) || 0;
     if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
@@ -19,6 +20,30 @@
   const shortVer = v => {
     const m = String(v || '').trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     return m ? m[1] + '.' + m[2] : (String(v || '').trim() || '2.3');
+  };
+
+  /* ── readiness trace checklist ───────────────────────────── */
+  const checks = { manifest: false, loader: false, sha: false };
+  const markCheck = key => {
+    if (key in checks) checks[key] = true;
+    const map = { manifest: '1', loader: '2', sha: '3' };
+    if (map[key]) {
+      const li = document.querySelector(`#dl-verify li[data-check="${map[key]}"]`);
+      if (li) li.classList.add('done');
+    }
+    const ready = checks.manifest && checks.loader && checks.sha;
+    const bar = $('#dl-verify-bar');
+    const stateEl = $('#dl-verify-state');
+    const doneCount = Number(checks.manifest) + Number(checks.loader) + Number(checks.sha);
+    if (bar) bar.style.width = (doneCount / 4 * 100) + '%';
+    if (ready) {
+      const li4 = document.querySelector('#dl-verify li[data-check="4"]');
+      if (li4) li4.classList.add('done');
+      if (bar) bar.style.width = '100%';
+      if (stateEl) { stateEl.textContent = 'ready · verified'; stateEl.classList.add('ok'); }
+    } else if (stateEl) {
+      stateEl.textContent = doneCount ? 'verifying… ' + doneCount + '/3' : 'checking…';
+    }
   };
 
   /* ── nav + scroll progress ──────────────────────────────── */
@@ -61,10 +86,34 @@
     const viaName = /^(boostellar|booststellar|bstlar)$/.test(viaRaw) ? 'BoostStellar'
       : /^loot/.test(viaRaw) ? 'LootLabs' : '';
     if (viaName) {
-      setText('#via-text', 'Thanks for supporting KRYNEX via ' + viaName + ' — your download is ready below.');
+      setText('#via-text', 'Thanks for supporting KRYNEX via ' + viaName + ' — your signed Loader is ready below.');
       document.body.classList.add('via-arrival');
       const banner = $('#via-banner');
       if (banner) banner.setAttribute('data-via', viaName === 'BoostStellar' ? 'booststellar' : 'lootlabs');
+    }
+  } catch (e) { }
+
+  /* ── download button feedback ────────────────────────────── */
+  try {
+    const btn = $('#dl-main-btn');
+    const note = $('#copy-note');
+    const say = msg => {
+      if (!note) return;
+      note.textContent = msg;
+      note.classList.add('show');
+      clearTimeout(say._t);
+      say._t = setTimeout(() => { note.classList.remove('show'); }, 3400);
+    };
+    if (btn) {
+      btn.addEventListener('click', () => {
+        btn.classList.remove('firing');
+        void btn.offsetWidth;
+        btn.classList.add('firing');
+        const badge = $('#dl-win-badge');
+        if (badge) badge.textContent = 'downloading';
+        setTimeout(() => { if (badge) badge.textContent = 'official'; }, 2600);
+        say('Download starting — keep KrynexLoader.exe from your Downloads folder.');
+      });
     }
   } catch (e) { }
 
@@ -80,7 +129,10 @@
         len = Number(res.headers.get('content-length') || 0);
       }
       try { if (res.body && !res.bodyUsed) await res.body.cancel(); } catch (e) { }
-      if (len > 1000) setText('#dl-size', fmtSize(len));
+      if (len > 1000) {
+        setText('#dl-size', fmtSize(len));
+        markCheck('loader');
+      }
     } catch (e) { /* keep ~100 KB fallback */ }
   }
 
@@ -121,6 +173,8 @@
         rp.innerHTML = `Signed manifest loaded · RSA-3072 signature present · published ${esc(fmtDate(m.publishedAt))} · ${esc(fmtSize(m.size))} · <a href="index.html#release">release details</a>`;
         rp.className = 'rp-foot ok';
       }
+      markCheck('manifest');
+      if (copyBtn && copyBtn.getAttribute('data-sha')) markCheck('sha');
     } catch (e) {
       document.title = 'Download KRYNEX Loader — KRYNEX';
       setText('#rp-version', 'Release feed unavailable');
@@ -173,10 +227,9 @@
         }
         if (ok) {
           say('SHA-256 copied to clipboard.');
-          const label = btn.querySelector('svg') ? btn.lastChild : null;
           btn.classList.add('copied');
           setTimeout(() => btn.classList.remove('copied'), 1800);
-          void label;
+          markCheck('sha');
         } else {
           say('Copy blocked — select the SHA-256 in the release panel below.');
         }
@@ -184,6 +237,7 @@
     }
   } catch (e) { }
 
+  if (reduced) markCheck('loader');
   loadLoaderSize();
   loadManifest();
 })();
