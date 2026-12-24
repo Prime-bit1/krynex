@@ -2,7 +2,7 @@
     "schema":  2,
     "version":  "2.3.3",
     "name":  "KRYNEX V2.3.3",
-    "publishedAt":  "2026-12-24T17:50:28Z",
+    "publishedAt":  "2026-12-24T21:40:59Z",
     "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.3.exe?sha256=f757f1809920f906",
     "size":  8858112,
     "sha256":  "f757f1809920f906123a480101663cfde96c706e08a275068c496b45b502dbaa",
@@ -13,7 +13,7 @@
                   "Website refresh: cooler Loader access gate and download page with animated progress and clearer release facts",
                   "Everything from V2.3.2 stays: KRYNEX identity in the core, signed self-updates with What\u0027s New, and one signed KrynexLoader.exe download"
               ],
-    "signature":  "mk3LqXkEAdpgj15mmiyrHTzXQZPgAaR5soko1zCtx7mXWHOpBoXrhvb5YYT/biqivyvdIaiPFP/L+6i5Zr4+ahW+/yuu/AptflAXU2v1NSlTcOIHdSwUaAik1nfAIr5cMtqlPBWDo3go1nPmodEx9Q/sj2O6ItQnSeJihpeJei9YH69MChU67+944GZx6GiYguEsJQTd+tHoQUtukNw8H0Aq72OoGc83FXyuQNrOUcsRLj6c1WfyVmGblQml7ZDaqldpQaa4jt7/syWvyesezcqV1vOUDGRM++FjP6APb+6Zvljyh+KXdwNabIaWbhCLdp5+YmXfQKGJB5okj5J+0OphcyLiEsuDeET4ZrRTPPCZorg3sqTf2986AshNQz4Bpm/wzACRc/3pgq2yWvajC9Db0yenJn1zjoh1xVbQXw4+buQ+tNau/5otoXyBuDKT0DcBRHCSgW/2DpIG7U7TIAygFCl40eCBBqvilCXQSN/WT4Fw7jLfEgX9yLxn8MxC",
+    "signature":  "Ra+29z1vPa19AUz9YFZVFfu+0LjkkZ1Cfpz4ZLfy7wImAsbmEpWZGGbWDgT6lVCSD7He5PyRYVLVF9LrwU7i4ulShoMjN8Y9KCj2Lsw1HPoSqIhuV5RLHToeoFzBXSA1cP9DoXF2olNhP6yqyQYrPK7RaFQWv/7JZM3XY1iCM3hSbPkVMCXSW83X8bLHKWyPzpyPtSLzFzG6zOQRnWCnOJzjt1YJrnPYBWINGDZGH8WLH2/4Bsg/OK6jzl+kNotUx1qKWfQBcF+r6Sd5eAX+EtGj/l7ZhfCed22GieTfqLQ+UmestVSnkP+xGJkCg6q9NJSuXJWk6eFJo9+23tzYeULo55GtxHRJZ9676nNBhMc2I5WjW4UpvRUeUdRwRarsWk+kIHnxnKaZ3vWua/7Rh9ExJQ0xQL4llShXwzY0R4cQ368ouaVlM+SKcnCLeNt3z4rWDmSf/muhAIi1yOU24e9eFDKmwiSMwB7xyw+W5No5OnbcuERGAoy4F2rh31A3",
     "signer":  "KRYNEX Publisher",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
     "site":  "https://prime-bit1.github.io/krynex/"

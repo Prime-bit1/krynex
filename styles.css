@@ -131,7 +131,9 @@ button { font: inherit; color: inherit; }
 .hero .lead { margin-top: 20px; max-width: 560px; }
 .hero-type { margin-top: 22px; display: flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: linear-gradient(180deg, rgba(139, 92, 246, .07), rgba(139, 92, 246, .02)); font: 500 13px/1.4 var(--mono); color: var(--txt); max-width: 470px; min-height: 44px; overflow: hidden; }
 .hero-type .prompt { color: var(--acc-3); flex: 0 0 auto; }
-.typer-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.typer-text { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.am-code c { white-space: pre-wrap; overflow-wrap: anywhere; }
+.am-linein c { min-width: 0; }
 .type-caret { display: inline-block; width: 7px; height: 1.08em; background: var(--acc-3); border-radius: 1px; vertical-align: text-bottom; animation: caretBlink 1s steps(1) infinite; flex: 0 0 auto; }
 .type-caret.small { width: 6px; height: 1em; margin-left: 1px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
@@ -511,6 +513,9 @@ button { font: inherit; color: inherit; }
 @keyframes tickIn { from { opacity: 0; transform: rotate(40deg) scale(.5); } to { opacity: 1; transform: rotate(40deg) scale(1); } }
 @media (max-width: 680px) {
   .dv-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  #studio-tabs span:nth-child(4) { display: none; }
 }
 @media (max-width: 440px) {
   .dl-verify { padding: 12px; }
