@@ -1,11 +1,12 @@
-/* KRYNEX website v11 — signed manifest, rich Luau typer, live studio, text motion and ambient canvas. */
+/* KRYNEX website v12 — signed manifest, rich Luau typer, live studio, always-on text motion and ambient canvas. */
 (function () {
   'use strict';
 
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const reduced = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  /* Text motion, typewriters and reveals stay on for everyone — never disabled by an OS motion setting. */
+  const reduced = false;
   const fmtSize = n => {
     n = Number(n) || 0;
     if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
@@ -746,6 +747,28 @@
       requestAnimationFrame(step);
     };
 
+    /* kinetic text strip: every letter waves continuously on load */
+    $$('.kinetic-line').forEach(el => {
+      const txt = String(el.textContent || '').trim();
+      if (!txt) return;
+      el.textContent = '';
+      let ki = 0;
+      for (const ch of txt) {
+        if (/\s/.test(ch)) {
+          const sp = document.createElement('span');
+          sp.className = 'kt-space';
+          sp.textContent = ' ';
+          el.appendChild(sp);
+          continue;
+        }
+        const sp = document.createElement('span');
+        sp.className = 'kt';
+        sp.style.setProperty('--i', String(ki++ % 24));
+        sp.textContent = ch;
+        el.appendChild(sp);
+      }
+    });
+
     /* word-by-word reveal for lead paragraphs */
     const wrapWords = root => {
       if (!root || root.getAttribute('data-words-ready')) return 0;
@@ -793,7 +816,11 @@
         }
       }, { threshold: 0.18 });
       $$('[data-words][data-words-ready]').forEach(el => wio.observe(el));
+    } else {
+      $$('[data-words][data-words-ready]').forEach(el => el.classList.add('in'));
+    }
 
+    if (!reduced && 'IntersectionObserver' in window) {
       /* rotating gradient headline word with scramble transitions */
       const rot = $('[data-rotate]');
       if (rot) {
@@ -861,8 +888,8 @@
       [['f', 'probe'], ['p', '('], ['s', '"KrynexLoader.exe"'], ['p', ')']],
       [['', 'loader 109 KB · reachable']],
       [['f', 'await'], ['p', ' '], ['s', '"3 access tasks"'], ['p', ' …']],
-      [['ok', '✓'], ['', ' tokens · timing · pulse cleared']],
-      [['ok', '✓'], ['', ' private link generated']],
+      [['ok', '✓'], ['', ' tokens · charge core · pulse cleared']],
+      [['ok', '✓'], ['', ' private link + one-time code generated']],
       [['f', 'check'], ['p', '('], ['b', 'download'], ['p', ')']],
       [['', 'signed release ready for Windows x64']]
     ];

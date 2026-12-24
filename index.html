@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://prime-bit1.github.io/krynex/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://prime-bit1.github.io/krynex/" />
-<link rel="stylesheet" href="styles.css?v=11" />
+<link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body class="page-home">
 
@@ -61,6 +61,7 @@
   <div class="hero-copy">
     <div class="eyebrow hero-eyebrow"><span class="live-dot"></span> Signed releases only <span class="dot-sep">·</span> <span id="hero-version">KRYNEX is live</span></div>
     <h1 data-scramble>Run scripts.<br /><span class="grad" data-rotate="Own the session.|Hold the frame.|Run the grid.|Keep the edge.">Own the session.</span></h1>
+    <div class="kinetic-line" id="hero-kinetic" aria-hidden="true">LIVE LUAU · INSTANT EXECUTION · SIGNED UPDATES · ZERO SETUP</div>
     <p class="lead" data-words>KRYNEX is a fast Roblox Lua executor for Windows with a live Luau workspace, a built-in script hub and <b>signed, automatic updates</b>. One small loader gives you everything — no manual runtime hunting.</p>
 
     <div class="hero-type" aria-hidden="true">
@@ -253,7 +254,7 @@
   <div class="section-head center">
     <div class="eyebrow">One file. Three quick tasks to unlock it.</div>
     <h2 data-scramble>Unlock the <span class="grad">KRYNEX Loader</span></h2>
-    <p class="section-sub" data-words>There is no direct link on this site. Beat three quick challenges on the access page — rebuild the Luau line, lock three signal phases and mirror the pulse sequence — and your private link opens the signed Loader download page for 30 minutes.</p>
+    <p class="section-sub" data-words>There is no direct link on this site. Beat three quick challenges on the access page — rebuild the Luau line, tap-charge the link core and mirror the pulse sequence — to get your private download link and a one-time activation code (30 minutes).</p>
   </div>
 
   <div class="dl-hero">
@@ -293,15 +294,16 @@
     <aside class="dl-flow" aria-label="How access works">
       <div class="eyebrow">How access works</div>
       <ol class="flow">
-        <li><span>1</span><div><b>Complete three quick challenges</b><small>Rebuild the Luau line, lock three signal phases and mirror the pulse sequence.</small></div></li>
-        <li><span>2</span><div><b>Get your private link</b><small>A unique <code>download.html?key=…</code> link is generated right in the browser.</small></div></li>
+        <li><span>1</span><div><b>Complete three quick challenges</b><small>Rebuild the Luau line, tap-charge the link core and mirror the pulse sequence.</small></div></li>
+        <li><span>2</span><div><b>Get link + activation code</b><small>A unique <code>download.html?key=…&amp;code=…</code> link and a one-time activation code are generated in the browser.</small></div></li>
         <li><span>3</span><div><b>Open the download page</b><small>Only a valid, unexpired link unlocks the separate KRYNEX download page.</small></div></li>
-        <li><span>4</span><div><b>Run KrynexLoader.exe</b><small>It checks WebView2, verifies the release and installs KRYNEX per-user.</small></div></li>
+        <li><span>4</span><div><b>Activate KrynexLoader.exe</b><small>On first run it asks for your one-time code, spends it, verifies WebView2 and the signed release, then installs KRYNEX.</small></div></li>
       </ol>
       <div class="provider-row">
         <span class="provider-chip"><i></i>Rebuild line</span>
-        <span class="provider-chip"><i></i>Lock phases</span>
+        <span class="provider-chip"><i></i>Charge core</span>
         <span class="provider-chip"><i></i>Mirror pulse</span>
+        <span class="provider-chip"><i></i>One-time code</span>
       </div>
       <div class="flow-note">
         <span class="live-dot"></span>
@@ -378,11 +380,11 @@
   <div class="faq">
     <details open>
       <summary>How do I download KRYNEX Loader?</summary>
-      <p>Open the <a href="gate.html">access page</a> and beat the three quick challenges: rebuild the Luau line, lock three signal phases and mirror the pulse sequence. That generates a private <code>download.html?key=…</code> link which opens the separate <b>download page</b> where the signed <b>KrynexLoader.exe</b> is served with its SHA-256 and release facts. Unlock links stay valid for 30 minutes.</p>
+      <p>Open the <a href="gate.html">access page</a> and beat the three quick challenges: rebuild the Luau line, tap-charge the link core and mirror the pulse sequence. That generates a private <code>download.html?key=…&amp;code=…</code> link plus a one-time activation code, which opens the separate <b>download page</b>. On first run, <b>KrynexLoader.exe</b> asks for that code and marks it spent. Unlock links stay valid for 30 minutes.</p>
     </details>
     <details>
       <summary>Is the access gate copy protection or DRM?</summary>
-      <p>Correct. It is a <b>soft access gate</b>: the three quick tasks generate a private 30-minute unlock link in your browser. The signed release files and the RSA-3072 manifest are unchanged, and the download page is a normal page — it simply refuses to show the Loader without a valid unlock link.</p>
+      <p>Correct. It is a <b>soft access gate</b>: the three quick tasks generate a private 30-minute unlock link and a one-time activation code in your browser. On first run, KrynexLoader.exe validates the code, stores it as spent on that PC, and only then downloads and installs the signed release. The signed release files and RSA-3072 manifest are unchanged.</p>
     </details>
     <details>
       <summary>Why is there only one download now?</summary>
@@ -429,6 +431,6 @@
   <p>Official KRYNEX website · signed releases published by the KRYNEX publisher · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
 </footer>
 
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 </body>
 </html>

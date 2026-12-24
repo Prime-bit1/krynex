@@ -1,10 +1,11 @@
-/* KRYNEX access tasks v11 — token puzzle, timing lock, pulse memory and private download link. */
+/* KRYNEX access tasks v12 — token rebuild, tap-charge core, pulse memory, private link + one-time activation code. */
 (function () {
   'use strict';
 
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
-  const reduced = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  /* Text motion stays on for everyone — no OS motion setting disables the site typing/reveal effects. */
+  const reduced = false;
 
   /* ── nav + scroll progress ──────────────────────────────── */
   try {
@@ -40,6 +41,30 @@
     }
   } catch (e) { }
 
+  /* ── kinetic text strip: every letter waves continuously on load ── */
+  try {
+    $$('.kinetic-line').forEach(el => {
+      const txt = String(el.textContent || '').trim();
+      if (!txt) return;
+      el.textContent = '';
+      let ki = 0;
+      for (const ch of txt) {
+        if (/\s/.test(ch)) {
+          const sp = document.createElement('span');
+          sp.className = 'kt-space';
+          sp.textContent = ' ';
+          el.appendChild(sp);
+          continue;
+        }
+        const sp = document.createElement('span');
+        sp.className = 'kt';
+        sp.style.setProperty('--i', String(ki++ % 24));
+        sp.textContent = ch;
+        el.appendChild(sp);
+      }
+    });
+  } catch (e) { }
+
   /* ── word-by-word reveal ────────────────────────────────── */
   const revealWordsNow = el => {
     if (!el) return;
@@ -47,51 +72,49 @@
     if (el.querySelectorAll) el.querySelectorAll('[data-words]').forEach(n => n.classList.add('in'));
   };
   try {
-    if (!reduced) {
-      const roots = $$('[data-words]');
-      roots.forEach(el => {
-        if (el.getAttribute('data-words-ready')) return;
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-        const textNodes = [];
-        let node;
-        while ((node = walker.nextNode())) {
-          if (node.nodeValue && /\S/.test(node.nodeValue)) textNodes.push(node);
-        }
-        let wi = 0;
-        for (const tn of textNodes) {
-          const parts = tn.nodeValue.split(/(\s+)/);
-          const frag = document.createDocumentFragment();
-          for (const part of parts) {
-            if (!part) continue;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
-            const sp = document.createElement('span');
-            sp.className = 'w';
-            sp.style.setProperty('--i', String(wi++));
-            sp.textContent = part;
-            frag.appendChild(sp);
-          }
-          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
-        }
-        if (wi > 0) el.setAttribute('data-words-ready', '1');
-      });
-      if ('IntersectionObserver' in window) {
-        const wio = new IntersectionObserver(entries => {
-          for (const en of entries) {
-            if (!en.isIntersecting) continue;
-            en.target.classList.add('in');
-            wio.unobserve(en.target);
-          }
-        }, { threshold: 0.15 });
-        $$('[data-words-ready]').forEach(el => wio.observe(el));
-      } else {
-        $$('[data-words-ready]').forEach(el => el.classList.add('in'));
+    const roots = $$('[data-words]');
+    roots.forEach(el => {
+      if (el.getAttribute('data-words-ready')) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && /\S/.test(node.nodeValue)) textNodes.push(node);
       }
+      let wi = 0;
+      for (const tn of textNodes) {
+        const parts = tn.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+          const sp = document.createElement('span');
+          sp.className = 'w';
+          sp.style.setProperty('--i', String(wi++));
+          sp.textContent = part;
+          frag.appendChild(sp);
+        }
+        if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+      }
+      if (wi > 0) el.setAttribute('data-words-ready', '1');
+    });
+    if ('IntersectionObserver' in window) {
+      const wio = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          en.target.classList.add('in');
+          wio.unobserve(en.target);
+        }
+      }, { threshold: 0.12 });
+      $$('[data-words][data-words-ready]').forEach(el => wio.observe(el));
+    } else {
+      $$('[data-words][data-words-ready]').forEach(el => el.classList.add('in'));
     }
   } catch (e) { }
 
   /* ── scramble heading reveal ────────────────────────────── */
   const scrambleEl = el => {
-    if (!el || reduced || el.getAttribute('data-scrambling') === '1') return;
+    if (!el || el.getAttribute('data-scrambling') === '1') return;
     const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
     const nodes = [];
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
@@ -128,7 +151,7 @@
     requestAnimationFrame(step);
   };
   try {
-    if (!reduced && 'IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window) {
       const sio = new IntersectionObserver(entries => {
         for (const en of entries) {
           if (!en.isIntersecting) continue;
@@ -137,26 +160,80 @@
         }
       }, { threshold: 0.3 });
       $$('[data-scramble]').forEach(el => sio.observe(el));
+    } else {
+      $$('[data-scramble]').forEach(el => scrambleEl(el));
     }
   } catch (e) { }
 
-  /* ── console line typer ─────────────────────────────────── */
-  let termRun = 0;
-  const typeTerminal = (text, delay) => {
-    const el = $('#gate-term-text');
+  /* ── terminal: looping teases until a task logs a line, then resumes looping ── */
+  const TERM_LOOP = [
+    'awaiting operator · 3 tasks queued',
+    'task 01 · rebuild the Luau line',
+    'task 02 · charge the link core',
+    'task 03 · mirror the pulse sequence',
+    'rewards · private 30-min link + one-time activation code'
+  ];
+  let termSeq = 0;
+  let termTimer = 0;
+  const termEl = () => $('#gate-term-text');
+  function stopTerm() {
+    clearTimeout(termTimer);
+    termTimer = 0;
+    return ++termSeq;
+  }
+  function typeOnce(text, delay, resumeLoop) {
+    stopTerm();
+    const my = termSeq;
+    const el = termEl();
     if (!el) return;
-    const my = ++termRun;
-    if (reduced) { el.textContent = text; return; }
     el.textContent = '';
     let i = 0;
     const step = () => {
-      if (my !== termRun) return;
+      if (my !== termSeq) return;
       i++;
       el.textContent = text.slice(0, i);
-      if (i < text.length) setTimeout(step, 15 + Math.random() * 18);
+      if (i < text.length) termTimer = setTimeout(step, 13 + Math.random() * 14);
+      else if (resumeLoop) termTimer = setTimeout(() => { if (my === termSeq) startTermLoop(260); }, 6500);
     };
-    setTimeout(step, delay || 0);
-  };
+    termTimer = setTimeout(step, delay == null ? 120 : delay);
+  }
+  function startTermLoop(delay) {
+    stopTerm();
+    const my = termSeq;
+    const el = termEl();
+    if (!el) return;
+    let li = 0;
+    const nextLine = () => {
+      if (my !== termSeq) return;
+      const text = TERM_LOOP[li % TERM_LOOP.length];
+      el.textContent = '';
+      let i = 0;
+      const type = () => {
+        if (my !== termSeq) return;
+        i++;
+        el.textContent = text.slice(0, i);
+        if (i < text.length) termTimer = setTimeout(type, 20 + Math.random() * 20);
+        else termTimer = setTimeout(erase, 1700);
+      };
+      const erase = () => {
+        if (my !== termSeq) return;
+        let cur = text;
+        const step = () => {
+          if (my !== termSeq) return;
+          cur = cur.slice(0, -1);
+          el.textContent = cur;
+          if (cur.length) termTimer = setTimeout(step, 8);
+          else {
+            li++;
+            termTimer = setTimeout(nextLine, 240);
+          }
+        };
+        step();
+      };
+      termTimer = setTimeout(type, 200);
+    };
+    termTimer = setTimeout(nextLine, delay == null ? 320 : delay);
+  }
 
   /* ── task state ─────────────────────────────────────────── */
   const done = { 1: false, 2: false, 3: false };
@@ -177,8 +254,9 @@
     if (progressFill) progressFill.style.width = (n / 3 * 100) + '%';
     if (progressNote) {
       progressNote.textContent = n === 3
-        ? 'All tasks complete — your private link is ready.'
-        : n === 0 ? 'Complete every task to generate your link.' : 'Keep going — ' + (3 - n) + ' task' + (3 - n === 1 ? '' : 's') + ' left.';
+        ? 'All tasks complete — your private link and activation code are ready.'
+        : n === 0 ? 'Complete every task to generate your link and activation code.'
+          : 'Keep going — ' + (3 - n) + ' task' + (3 - n === 1 ? '' : 's') + ' left.';
     }
     let activeSet = false;
     stepItems.forEach(li => {
@@ -193,7 +271,7 @@
 
   const TASK_LOGS = {
     1: '[ok] task 1/3 · line rebuilt → local P = game:GetService("Players")',
-    2: '[ok] task 2/3 · 3 signal phases locked',
+    2: '[ok] task 2/3 · power core charged to 100%',
     3: '[ok] task 3/3 · pulse sequence mirrored'
   };
 
@@ -206,19 +284,19 @@
     if (hint && message) { hint.textContent = message; hint.classList.add('ok'); }
     updateProgress();
     if (countDone() === 3) {
-      typeTerminal('[ok] access granted · generating private link…', 120);
-      if (progressNote) progressNote.textContent = 'All tasks complete — generating your private link…';
+      typeOnce('[ok] access granted · generating private link + one-time code…', 120, false);
+      if (progressNote) progressNote.textContent = 'All tasks complete — generating your private link and activation code…';
       setTimeout(showUnlocked, 620);
     } else {
-      typeTerminal(TASK_LOGS[n] || ('[ok] task ' + n + '/3 cleared'), 120);
+      typeOnce(TASK_LOGS[n] || ('[ok] task ' + n + '/3 cleared'), 120, true);
     }
   };
 
-  /* ── task 1: rebuild the Luau line ──────────────────────── */
+  /* ── task 1: rebuild the Luau line (guided tap in reference order) ── */
   try {
     const slotsEl = $('#token-slots');
     const bankEl = $('#token-bank');
-    const checkBtn = $('#token-check');
+    const hintBtn = $('#token-hint');
     const resetBtn = $('#token-reset');
     const hint = $('#task-1-hint');
     const TOKENS = [
@@ -226,14 +304,13 @@
       { id: 'P', label: 'P', cls: '' },
       { id: '=', label: '=', cls: 'tok-p' },
       { id: 'game:GetService', label: 'game:GetService', cls: 'tok-f' },
-      { id: '("Players")', label: '("Players")', cls: 'tok-s' },
-      { id: 'return', label: 'return', cls: 'tok-k' },
-      { id: 'print', label: 'print', cls: 'tok-f' }
+      { id: '("Players")', label: '("Players")', cls: 'tok-s' }
     ];
-    const ANSWER = ['local', 'P', '=', 'game:GetService', '("Players")'];
+    const ANSWER = TOKENS.map(t => t.id);
+    const SLOT_HINTS = ['keyword', 'name', 'equals', 'service', 'call'];
     const byId = {};
     TOKENS.forEach(t => { byId[t.id] = t; });
-    const placed = []; // array of token ids, ordered
+    const placed = [];
     let locked = false;
 
     const order = TOKENS.map((_, i) => i);
@@ -258,22 +335,19 @@
         slot.type = 'button';
         slot.className = 'slot';
         slot.setAttribute('data-slot', String(i));
-        if (locked) slot.disabled = true;
+        slot.disabled = true;
         if (placed[i]) {
           slot.classList.add('filled');
           renderSpans(slot, byId[placed[i]]);
-          slot.title = 'Tap to remove';
-          slot.addEventListener('click', () => {
-            if (locked) return;
-            placed.splice(i, 1);
-            renderSlots(); renderBank();
-            if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
-          });
         } else {
           slot.classList.add('empty');
+          if (i === placed.length && !locked) slot.classList.add('next');
           const n = document.createElement('i');
           n.textContent = String(i + 1);
+          const em = document.createElement('em');
+          em.textContent = SLOT_HINTS[i];
           slot.appendChild(n);
+          slot.appendChild(em);
         }
         slotsEl.appendChild(slot);
       }
@@ -294,13 +368,35 @@
         if (used || locked) b.disabled = true;
         b.addEventListener('click', () => {
           if (locked) return;
-          if (placed.length >= ANSWER.length) {
-            if (hint) { hint.textContent = 'All five slots are full — tap a slot to remove a token.'; hint.classList.remove('ok'); }
+          const want = byId[ANSWER[placed.length]];
+          if (!want) return;
+          if (tok.id !== want.id) {
+            b.classList.remove('wrong');
+            void b.offsetWidth;
+            b.classList.add('wrong');
+            setTimeout(() => b.classList.remove('wrong'), 420);
+            if (hint) {
+              hint.textContent = 'Not that one yet — tap "' + want.label + '" next (follow the target line). The next slot is highlighted.';
+              hint.classList.remove('ok');
+            }
             return;
           }
           placed.push(tok.id);
-          renderSlots(); renderBank();
           if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
+          if (placed.length === ANSWER.length) {
+            locked = true;
+            if (slotsEl) slotsEl.classList.add('valid');
+            renderSlots();
+            renderBank();
+            if (hintBtn) hintBtn.disabled = true;
+            if (resetBtn) resetBtn.disabled = true;
+            completeTask(1, 'Valid Luau — the line grabs the Players service.');
+            return;
+          }
+          renderSlots();
+          renderBank();
+          const next = byId[ANSWER[placed.length]];
+          if (next && hint) hint.textContent = 'Nice — next tap "' + next.label + '".';
         });
         bankEl.appendChild(b);
       });
@@ -314,141 +410,77 @@
         resetBtn.addEventListener('click', () => {
           if (locked) return;
           placed.length = 0;
-          renderSlots(); renderBank();
+          if (bankEl) bankEl.querySelectorAll('.token-btn.hinted').forEach(b => b.classList.remove('hinted'));
+          renderSlots();
+          renderBank();
           if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
         });
       }
 
-      if (checkBtn) {
-        checkBtn.addEventListener('click', () => {
+      if (hintBtn) {
+        hintBtn.addEventListener('click', () => {
           if (locked) return;
-          if (placed.length < ANSWER.length) {
-            if (hint) { hint.textContent = 'Fill all five slots first — ' + (ANSWER.length - placed.length) + ' left.'; hint.classList.remove('ok'); }
-            if (slotsEl) {
-              slotsEl.classList.remove('shake');
-              void slotsEl.offsetWidth;
-              slotsEl.classList.add('shake');
-              setTimeout(() => slotsEl.classList.remove('shake'), 420);
-            }
-            return;
+          const next = byId[ANSWER[placed.length]];
+          if (!next) return;
+          const btn = bankEl.querySelector('.token-btn[data-token="' + CSS.escape(next.id) + '"]');
+          if (btn) {
+            bankEl.querySelectorAll('.token-btn.hinted').forEach(b => b.classList.remove('hinted'));
+            btn.classList.add('hinted');
+            setTimeout(() => btn.classList.remove('hinted'), 2400);
           }
-          const good = placed.every((id, i) => id === ANSWER[i]);
-          if (good) {
-            locked = true;
-            if (slotsEl) slotsEl.classList.add('valid');
-            renderSlots();
-            renderBank();
-            if (checkBtn) checkBtn.disabled = true;
-            if (resetBtn) resetBtn.disabled = true;
-            completeTask(1, 'Valid Luau — the line grabs the Players service.');
-          } else {
-            if (hint) { hint.textContent = 'Not quite — that line would error in Luau. Reorder and try again.'; hint.classList.remove('ok'); }
-            if (slotsEl) {
-              slotsEl.classList.remove('shake');
-              void slotsEl.offsetWidth;
-              slotsEl.classList.add('shake');
-              setTimeout(() => slotsEl.classList.remove('shake'), 420);
-            }
+          if (hint) {
+            hint.textContent = 'Next token: "' + next.label + '" — tap it to fill slot ' + (placed.length + 1) + '.';
+            hint.classList.remove('ok');
           }
         });
       }
     }
   } catch (e) { }
 
-  /* ── task 2: lock 3 timing phases ───────────────────────── */
+  /* ── task 2: charge the link core (10 steady taps, no timing) ── */
   try {
-    const track = $('#timing-track');
-    const zoneEl = $('#timing-zone');
-    const needle = $('#timing-needle');
-    const btn = $('#timing-btn');
+    const core = $('#charge-core');
+    const ring = $('#charge-ring-fg');
+    const pctEl = $('#charge-pct');
+    const labelEl = $('#charge-label');
+    const tapsEl = $('#charge-taps');
+    const barFill = $('#charge-bar-fill');
     const hint = $('#task-2-hint');
-    const phaseEl = $('#timing-phase');
-    const hitsEl = $('#timing-hits');
-    const widthEl = $('#timing-width');
-    const PHASES = [
-      { period: 2.1, width: 22 },
-      { period: 1.8, width: 17 },
-      { period: 1.5, width: 13 }
-    ];
-    let phase = 0, hits = 0, finished = false, raf = 0, t0 = 0;
-    let zoneStart = 0, zoneWidth = PHASES[0].width;
-    let needlePos = 50;
+    const CIRC = 2 * Math.PI * 52;
+    const PER_TAP = 10;
+    let charge = 0, taps = 0, finished = false;
 
-    const randZone = width => {
-      const min = 4;
-      const max = 96 - width;
-      return min + Math.random() * Math.max(0, max - min);
+    if (ring) {
+      ring.style.strokeDasharray = CIRC.toFixed(2);
+      ring.style.strokeDashoffset = CIRC.toFixed(2);
+    }
+    const paint = () => {
+      if (pctEl) pctEl.textContent = Math.floor(charge) + '%';
+      if (ring) ring.style.strokeDashoffset = (CIRC * (1 - charge / 100)).toFixed(2);
+      if (barFill) barFill.style.width = charge.toFixed(1) + '%';
+      if (tapsEl) tapsEl.textContent = String(taps);
     };
-    const paintZone = () => {
-      if (zoneEl) {
-        zoneEl.style.left = zoneStart.toFixed(2) + '%';
-        zoneEl.style.width = zoneWidth.toFixed(2) + '%';
-      }
-      if (widthEl) widthEl.textContent = String(zoneWidth);
-    };
-    const paintNeedle = pos => {
-      needlePos = pos;
-      if (needle) needle.style.left = pos.toFixed(2) + '%';
-    };
-    const paintMeta = () => {
-      if (phaseEl) phaseEl.textContent = String(Math.min(3, hits + 1));
-      if (hitsEl) hitsEl.textContent = String(hits);
-    };
+    paint();
 
-    const loop = now => {
-      if (finished) return;
-      if (reduced) { paintNeedle(50); return; }
-      const cfg = PHASES[phase];
-      const elapsed = (now - t0) / 1000;
-      const pos = (Math.sin(elapsed * (Math.PI * 2) / cfg.period) + 1) / 2 * 100;
-      paintNeedle(pos);
-      raf = requestAnimationFrame(loop);
-    };
-    const startPhase = () => {
-      const cfg = PHASES[phase];
-      zoneWidth = cfg.width;
-      zoneStart = reduced ? (50 - cfg.width / 2) : randZone(cfg.width);
-      paintZone();
-      paintMeta();
-      if (btn) btn.textContent = 'Lock phase ' + (phase + 1);
-      if (reduced) { paintNeedle(50); return; }
-      t0 = performance.now();
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(loop);
-    };
-    const flash = cls => {
-      if (!track) return;
-      track.classList.remove(cls);
-      void track.offsetWidth;
-      track.classList.add(cls);
-      setTimeout(() => track.classList.remove(cls), 380);
-    };
-
-    if (track && zoneEl && needle && btn) {
-      startPhase();
-      btn.addEventListener('click', () => {
+    if (core) {
+      core.addEventListener('click', () => {
         if (finished) return;
-        const inside = needlePos >= zoneStart && needlePos <= zoneStart + zoneWidth;
-        if (!inside) {
-          flash('miss');
-          if (hint) { hint.textContent = 'Missed — press when the needle is inside the green zone.'; hint.classList.remove('ok'); }
-          return;
-        }
-        flash('hit');
-        hits++;
-        if (hitsEl) hitsEl.textContent = String(hits);
-        if (hits >= 3) {
-          finished = true;
-          if (raf) cancelAnimationFrame(raf);
-          if (needle) needle.style.left = '50%';
-          if (btn) { btn.disabled = true; btn.textContent = 'All phases locked'; }
-          if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
-          completeTask(2, 'Signal locked — all three phases stabilized.');
-          return;
-        }
-        phase = hits;
+        taps++;
+        charge = Math.min(100, charge + PER_TAP);
+        paint();
+        core.classList.remove('tap');
+        void core.offsetWidth;
+        core.classList.add('tap');
         if (hint) { hint.textContent = ''; hint.classList.remove('ok'); }
-        startPhase();
+        if (charge >= 100) {
+          finished = true;
+          charge = 100;
+          paint();
+          core.classList.add('charged');
+          core.disabled = true;
+          if (labelEl) labelEl.textContent = 'CHARGED';
+          completeTask(2, 'Fully charged — the download link is energized.');
+        }
       });
     }
   } catch (e) { }
@@ -483,7 +515,7 @@
       dots.forEach(d => d.classList.remove('on'));
       if (stepEl) stepEl.textContent = '0';
     };
-    const setStatus = (text) => { if (statusEl) statusEl.textContent = text; };
+    const setStatus = text => { if (statusEl) statusEl.textContent = text; };
 
     const play = () => {
       if (finished) return;
@@ -534,6 +566,7 @@
             if (inputIndex >= seq.length) {
               finished = true;
               playing = false;
+              armed = false;
               clearTimeout(timer);
               tiles.forEach(t => t.classList.add('cleared'));
               setStatus('Sequence matched.');
@@ -583,26 +616,55 @@
     }
   } catch (e) { }
 
-  /* ── unlock reveal + private link + countdown ───────────── */
+  /* ── unlock reveal + private link + one-time activation code + countdown ── */
   let countdownTimer = 0;
   let unlockUrl = '';
+  let activationCode = '';
   function pauseCountdown(message) {
     if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = 0; }
     const countEl = $('#unlock-count');
     if (countEl && message) countEl.textContent = message;
   }
-  function showUnlocked() {
+  async function copyText(text, fallbackInput) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { }
+    try {
+      if (fallbackInput) {
+        fallbackInput.focus();
+        fallbackInput.select();
+        return document.execCommand('copy');
+      }
+    } catch (e) { }
+    return false;
+  }
+  async function showUnlocked() {
     try {
       if (!window.KrynexUnlock) throw new Error('unlock helper missing');
       const key = window.KrynexUnlock.makeKey();
-      unlockUrl = window.KrynexUnlock.makeUrl(key);
+      const codeInput = $('#activation-code');
+      let code = '';
+      try {
+        code = await window.KrynexUnlock.makeCode();
+        activationCode = code;
+      } catch (e) {
+        if (codeInput) codeInput.value = 'Code generation failed';
+        if (progressNote) progressNote.textContent = 'Activation code could not be generated: ' + (e && e.message ? e.message : e);
+      }
+      if (code && codeInput) codeInput.value = code;
+      unlockUrl = window.KrynexUnlock.makeUrl(key, code);
       const input = $('#unlock-link');
       const open = $('#open-unlock-link');
       const copyBtn = $('#copy-unlock-link');
+      const copyCodeBtn = $('#copy-activation-code');
       const countEl = $('#unlock-count');
       if (input) input.value = unlockUrl;
       if (open) open.setAttribute('href', unlockUrl);
       if (copyBtn) copyBtn.disabled = false;
+      if (copyCodeBtn) copyCodeBtn.disabled = !code;
       if (unlockedPanel) {
         unlockedPanel.hidden = false;
         unlockedPanel.classList.remove('open');
@@ -611,44 +673,44 @@
         try {
           revealWordsNow(unlockedPanel);
           const h2 = unlockedPanel.querySelector('[data-scramble]');
-          if (h2 && !reduced) {
-            scrambleEl(h2);
-          }
+          if (h2) scrambleEl(h2);
         } catch (e) { }
-        try { unlockedPanel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } catch (e) { }
+        try { unlockedPanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
       }
       if (countEl) countEl.textContent = 'Opening your private download link in 5…';
       let secs = 5;
       if (countdownTimer) clearInterval(countdownTimer);
-      if (!reduced) {
-        countdownTimer = setInterval(() => {
-          secs--;
-          if (secs <= 0) {
-            clearInterval(countdownTimer);
-            countdownTimer = 0;
-            if (countEl) countEl.textContent = 'Opening your private download link…';
-            window.location.assign(unlockUrl);
-            return;
-          }
-          if (countEl) countEl.textContent = 'Opening your private download link in ' + secs + '…';
-        }, 1000);
-      } else if (countEl) {
-        countEl.textContent = 'Link ready — open it whenever you are.';
-      }
+      countdownTimer = setInterval(() => {
+        secs--;
+        if (secs <= 0) {
+          clearInterval(countdownTimer);
+          countdownTimer = 0;
+          if (countEl) countEl.textContent = 'Opening your private download link…';
+          window.location.assign(unlockUrl);
+          return;
+        }
+        if (countEl) countEl.textContent = 'Opening your private download link in ' + secs + '…';
+      }, 1000);
 
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
-          let ok = false;
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(unlockUrl); ok = true; }
-          } catch (e) { ok = false; }
-          if (!ok && input) {
-            try { input.focus(); input.select(); ok = document.execCommand('copy'); } catch (e) { ok = false; }
-          }
+          const ok = await copyText(unlockUrl, input);
           copyBtn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
           copyBtn.classList.toggle('copied', ok);
           setTimeout(() => { copyBtn.textContent = 'Copy link'; copyBtn.classList.remove('copied'); }, 2000);
           pauseCountdown(ok ? 'Link copied — auto-open paused. Open it whenever you are ready.' : 'Link selected — copy it with Ctrl+C.');
+        });
+      }
+      if (copyCodeBtn) {
+        copyCodeBtn.addEventListener('click', async () => {
+          if (!activationCode) return;
+          const ok = await copyText(activationCode, codeInput);
+          copyCodeBtn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+          copyCodeBtn.classList.toggle('copied', ok);
+          setTimeout(() => { copyCodeBtn.textContent = 'Copy code'; copyCodeBtn.classList.remove('copied'); }, 2000);
+          pauseCountdown(ok
+            ? 'Activation code copied — auto-open paused. Keep the code safe; it works once.'
+            : 'Activation code selected — copy it with Ctrl+C.');
         });
       }
       const stay = $('#pause-unlock');
@@ -665,6 +727,6 @@
   /* ── boot ───────────────────────────────────────────────── */
   try {
     updateProgress();
-    typeTerminal('awaiting operator · 3 tasks queued', 500);
+    startTermLoop(420);
   } catch (e) { }
 })();

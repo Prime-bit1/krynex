@@ -1,4 +1,4 @@
-/* KRYNEX download page v11 — unlock-link gate, manifest facts, readiness trace and loader actions. */
+/* KRYNEX download page v12 — unlock-link gate, one-time activation code, manifest facts, readiness trace and loader actions. */
 (function () {
   'use strict';
 
@@ -6,7 +6,8 @@
   const $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const setText = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
-  const reduced = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  /* Text motion, typewriters and reveals stay on for everyone — never disabled by an OS motion setting. */
+  const reduced = false;
   const fmtSize = n => {
     n = Number(n) || 0;
     if (n >= 1048576) return (n / 1048576).toFixed(2) + ' MB';
@@ -21,11 +22,36 @@
     const m = String(v || '').trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     return m ? m[1] + '.' + m[2] : (String(v || '').trim() || '2.3');
   };
+  const showNote = msg => {
+    const note = $('#copy-note');
+    if (!note) return;
+    note.textContent = msg;
+    note.classList.add('show');
+    clearTimeout(showNote._t);
+    showNote._t = setTimeout(() => { note.classList.remove('show'); }, 3400);
+  };
+  async function copyText(text, input) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { }
+    try {
+      if (input) {
+        input.focus();
+        input.select();
+        return document.execCommand('copy');
+      }
+    } catch (e) { }
+    return false;
+  }
 
-  /* ── unlock link validation (before anything else renders as usable) ── */
+  /* ── unlock link + activation code validation (before anything else renders as usable) ── */
+  const params = new URLSearchParams(window.location.search);
   let unlocked = false;
   try {
-    const key = new URLSearchParams(window.location.search).get('key') || '';
+    const key = params.get('key') || '';
     const result = window.KrynexUnlock ? window.KrynexUnlock.verifyKey(key) : { ok: false, reason: 'missing' };
     unlocked = !!(result && result.ok);
     const lockedPanel = $('#dl-locked');
@@ -51,9 +77,77 @@
     }
   } catch (e) { unlocked = false; }
 
+  /* ── activation code box: validates the signed code from the link and makes it copyable ── */
+  let activationCode = '';
+  let activationNote = '';
+  async function loadActivationCode() {
+    if (!unlocked) return;
+    const raw = params.get('code') || '';
+    const input = $('#dl-act-code');
+    const state = $('#dl-act-state');
+    const copyBtn = $('#dl-copy-act-code');
+    const box = $('#dl-activation-box');
+    const setState = (text, cls) => {
+      if (!state) return;
+      state.textContent = text;
+      state.className = cls || '';
+      if (box) {
+        box.classList.remove('ok', 'missing');
+        if (cls === 'ok') box.classList.add('ok');
+        if (cls === 'missing') box.classList.add('missing');
+      }
+    };
+    const setCode = (text, disabled) => {
+      if (input) input.value = text;
+      if (copyBtn) copyBtn.disabled = !!disabled;
+    };
+    if (!raw) {
+      setState('missing', 'missing');
+      setCode('No code in this link', true);
+      activationNote = 'This link has no activation code — complete the three access tasks again for a fresh link + code.';
+      setText('#via-text', 'Unlock link verified, but no activation code was included. Generate a fresh link + code from the access tasks.');
+      return;
+    }
+    if (!window.KrynexUnlock || !window.KrynexUnlock.verifyCode) {
+      setState('error', 'missing');
+      setCode(raw, true);
+      activationNote = 'Code checker unavailable.';
+      return;
+    }
+    const res = await window.KrynexUnlock.verifyCode(raw);
+    if (res && res.ok) {
+      activationCode = res.formatted;
+      setState('valid · single-use', 'ok');
+      setCode(activationCode, false);
+      activationNote = 'Activation code ready. Paste it into KrynexLoader.exe on first run — once activated it is spent.';
+      setText('#via-text', 'Unlock link + activation code verified — signed Loader ready. Copy your code before first run; each code works once.');
+    } else {
+      setState('invalid code', 'missing');
+      setCode('Invalid activation code', true);
+      activationNote = 'The activation code in this link is invalid — complete the three access tasks again for a fresh link + code.';
+      setText('#via-text', 'Unlock link verified, but its activation code is invalid. Generate a fresh link + code from the access tasks.');
+    }
+  }
+  if (unlocked) {
+    loadActivationCode().catch(() => { setText('#dl-act-state', 'error'); });
+    try {
+      const copyAct = $('#dl-copy-act-code');
+      if (copyAct) {
+        copyAct.addEventListener('click', async () => {
+          if (!activationCode) return;
+          const ok = await copyText(activationCode, $('#dl-act-code'));
+          copyAct.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+          copyAct.classList.toggle('copied', ok);
+          setTimeout(() => { copyAct.textContent = 'Copy code'; copyAct.classList.remove('copied'); }, 1900);
+          showNote(ok ? 'Activation code copied — paste it into KrynexLoader.exe on first run.' : 'Select the code and copy it with Ctrl+C.');
+        });
+      }
+    } catch (e) { }
+  }
+
   /* ── scramble heading reveal (visible unlocked headings) ── */
   try {
-    if (unlocked && !reduced && 'IntersectionObserver' in window) {
+    if (unlocked && 'IntersectionObserver' in window) {
       const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
       const scramble = el => {
         if (el.getAttribute('data-scrambled')) return;
@@ -98,49 +192,71 @@
     }
   } catch (e) { }
 
+  /* ── kinetic text strip: every letter waves continuously on load ── */
+  try {
+    $$('.kinetic-line').forEach(el => {
+      const txt = String(el.textContent || '').trim();
+      if (!txt) return;
+      el.textContent = '';
+      let ki = 0;
+      for (const ch of txt) {
+        if (/\s/.test(ch)) {
+          const sp = document.createElement('span');
+          sp.className = 'kt-space';
+          sp.textContent = ' ';
+          el.appendChild(sp);
+          continue;
+        }
+        const sp = document.createElement('span');
+        sp.className = 'kt';
+        sp.style.setProperty('--i', String(ki++ % 24));
+        sp.textContent = ch;
+        el.appendChild(sp);
+      }
+    });
+  } catch (e) { }
+
   /* ── word-by-word reveal for visible lead copy ───────────── */
   try {
-    if (!reduced) {
-      const wrapWords = root => {
-        if (!root || root.getAttribute('data-words-ready') || root.closest('[hidden]')) return;
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-        const textNodes = [];
-        let node;
-        while ((node = walker.nextNode())) {
-          if (node.nodeValue && /\S/.test(node.nodeValue)) textNodes.push(node);
-        }
-        let wi = 0;
-        for (const tn of textNodes) {
-          const parts = tn.nodeValue.split(/(\s+)/);
-          const frag = document.createDocumentFragment();
-          for (const part of parts) {
-            if (!part) continue;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
-            const sp = document.createElement('span');
-            sp.className = 'w';
-            sp.style.setProperty('--i', String(wi++));
-            sp.textContent = part;
-            frag.appendChild(sp);
-          }
-          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
-        }
-        if (wi > 0) root.setAttribute('data-words-ready', '1');
-      };
-      const roots = $$('[data-words]');
-      roots.forEach(wrapWords);
-      const wrapped = roots.filter(el => el.getAttribute('data-words-ready'));
-      if ('IntersectionObserver' in window) {
-        const wio = new IntersectionObserver(entries => {
-          for (const en of entries) {
-            if (!en.isIntersecting) continue;
-            en.target.classList.add('in');
-            wio.unobserve(en.target);
-          }
-        }, { threshold: 0.18 });
-        wrapped.forEach(el => wio.observe(el));
-      } else {
-        wrapped.forEach(el => el.classList.add('in'));
+    const wrapWords = root => {
+      if (!root || root.getAttribute('data-words-ready') || root.closest('[hidden]')) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && /\S/.test(node.nodeValue)) textNodes.push(node);
       }
+      let wi = 0;
+      for (const tn of textNodes) {
+        const parts = tn.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        for (const part of parts) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+          const sp = document.createElement('span');
+          sp.className = 'w';
+          sp.style.setProperty('--i', String(wi++));
+          sp.textContent = part;
+          frag.appendChild(sp);
+        }
+        if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+      }
+      if (wi > 0) root.setAttribute('data-words-ready', '1');
+    };
+    const roots = $$('[data-words]');
+    roots.forEach(wrapWords);
+    const wrapped = roots.filter(el => el.getAttribute('data-words-ready'));
+    if ('IntersectionObserver' in window) {
+      const wio = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          en.target.classList.add('in');
+          wio.unobserve(en.target);
+        }
+      }, { threshold: 0.18 });
+      wrapped.forEach(el => wio.observe(el));
+    } else {
+      wrapped.forEach(el => el.classList.add('in'));
     }
   } catch (e) { }
 
@@ -205,14 +321,6 @@
   /* ── download button feedback ────────────────────────────── */
   try {
     const btn = $('#dl-main-btn');
-    const note = $('#copy-note');
-    const say = msg => {
-      if (!note) return;
-      note.textContent = msg;
-      note.classList.add('show');
-      clearTimeout(say._t);
-      say._t = setTimeout(() => { note.classList.remove('show'); }, 3400);
-    };
     if (btn) {
       btn.addEventListener('click', () => {
         btn.classList.remove('firing');
@@ -221,7 +329,7 @@
         const badge = $('#dl-win-badge');
         if (badge) badge.textContent = 'downloading';
         setTimeout(() => { if (badge) badge.textContent = 'official'; }, 2600);
-        say('Download starting — keep KrynexLoader.exe from your Downloads folder.');
+        showNote('Download starting — keep KrynexLoader.exe from your Downloads folder. Its first run asks for your activation code.');
       });
     }
   } catch (e) { }
@@ -302,18 +410,10 @@
   /* ── copy SHA-256 ───────────────────────────────────────── */
   try {
     const btn = $('#copy-sha-btn');
-    const note = $('#copy-note');
-    const say = msg => {
-      if (!note) return;
-      note.textContent = msg;
-      note.classList.add('show');
-      clearTimeout(say._t);
-      say._t = setTimeout(() => { note.classList.remove('show'); }, 3200);
-    };
     if (btn) {
       btn.addEventListener('click', async () => {
         const sha = String(btn.getAttribute('data-sha') || '').trim();
-        if (!/^[0-9a-f]{64}$/i.test(sha)) { say('SHA-256 is still loading — see the release panel below.'); return; }
+        if (!/^[0-9a-f]{64}$/i.test(sha)) { showNote('SHA-256 is still loading — see the release panel below.'); return; }
         let ok = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -335,19 +435,18 @@
           } catch (e) { ok = false; }
         }
         if (ok) {
-          say('SHA-256 copied to clipboard.');
+          showNote('SHA-256 copied to clipboard.');
           btn.classList.add('copied');
           setTimeout(() => btn.classList.remove('copied'), 1800);
           markCheck('sha');
         } else {
-          say('Copy blocked — select the SHA-256 in the release panel below.');
+          showNote('Copy blocked — select the SHA-256 in the release panel below.');
         }
       });
     }
   } catch (e) { }
 
   if (unlocked) {
-    if (reduced) markCheck('loader');
     loadLoaderSize();
     loadManifest();
   }

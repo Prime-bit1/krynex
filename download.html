@@ -10,7 +10,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css?v=11" />
+<link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body class="page-download locked">
 
@@ -65,7 +65,7 @@
     </div>
     <ol class="lock-steps">
       <li><span>1</span>Rebuild the Luau line</li>
-      <li><span>2</span>Lock 3 signal phases</li>
+      <li><span>2</span>Charge the link core</li>
       <li><span>3</span>Mirror the pulse sequence</li>
     </ol>
   </section>
@@ -74,7 +74,8 @@
     <section class="dl-hero-head">
       <div class="eyebrow"><span class="live-dot"></span> Download unlocked <span class="dot-sep">·</span> <span id="dl-hero-version">Signed KRYNEX V2.3.3</span></div>
       <h1 data-scramble>Download the <span class="grad">KRYNEX Loader</span>.</h1>
-      <p class="lead" data-words>Your private unlock link was accepted. <b>KrynexLoader.exe</b> is the single file you need — it verifies the signed release and installs the newest KRYNEX build for you.</p>
+    <div class="kinetic-line" id="dl-kinetic" aria-hidden="true">ONE FILE · ONE-TIME ACTIVATION CODE · SIGNED RELEASE · AUTO UPDATES</div>
+      <p class="lead" data-words>Your private unlock link was accepted. <b>KrynexLoader.exe</b> is the single file you need — on first run it asks for your one-time activation code, then verifies the signed release and installs the newest KRYNEX build for you.</p>
     </section>
 
     <div class="via-banner" id="via-banner" role="status">
@@ -105,6 +106,14 @@
             <li>Live speed, size, stage and progress for every download</li>
             <li>Re-running it later updates KRYNEX to the newest signed build</li>
           </ul>
+          <div class="activation-box dl-activation" id="dl-activation-box">
+            <div class="ab-label">Your one-time activation code <span id="dl-act-state">checking…</span></div>
+            <div class="activation-row">
+              <input type="text" id="dl-act-code" readonly spellcheck="false" aria-label="One-time activation code" value="—" />
+              <button type="button" class="btn ghost sm" id="dl-copy-act-code">Copy code</button>
+            </div>
+            <p class="activation-note">First time you run <b>KrynexLoader.exe</b>, it asks for this code. It is valid for one activation only — once spent on a PC it cannot be used again. Keep it private.</p>
+          </div>
           <div class="dl-actions">
             <a class="btn primary big dl-download-btn" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe" id="dl-main-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
@@ -130,14 +139,14 @@
               <li data-check="4"><i></i>Ready for Windows x64</li>
             </ul>
           </div>
-          <p class="dl-fine">If Windows SmartScreen appears for the Loader, choose <b>More info → Run anyway</b>. Only run a Loader downloaded from this page. <span id="copy-note" class="copy-note" aria-live="polite"></span></p>
+          <p class="dl-fine">If Windows SmartScreen appears for the Loader, choose <b>More info → Run anyway</b>. Only run a Loader downloaded from this page. Activation codes are single-use and stored locally by the Loader. <span id="copy-note" class="copy-note" aria-live="polite"></span></p>
         </div>
       </div>
 
       <aside class="dl-flow" aria-label="What happens next">
         <div class="eyebrow">What happens next</div>
         <ol class="flow">
-          <li><span>1</span><div><b>Run KrynexLoader.exe</b><small>No installer wizard. It opens a compact live progress window.</small></div></li>
+          <li><span>1</span><div><b>Run KrynexLoader.exe + enter code</b><small>On first run it asks for your one-time activation code. A valid unused code is stored as spent on this PC.</small></div></li>
           <li><span>2</span><div><b>Runtime check</b><small>If WebView2 is missing, it asks once and downloads Microsoft's official installer.</small></div></li>
           <li><span>3</span><div><b>Signed release check</b><small>Fetches manifest.json, verifies the owner signature and checks the installed version.</small></div></li>
           <li><span>4</span><div><b>Verified install</b><small>Downloads only when changed, verifies SHA-256, installs per-user and launches KRYNEX.</small></div></li>
@@ -211,7 +220,7 @@
   <p>KRYNEX download page · access requires a valid unlock link · <a href="index.html">home</a> · <a href="gate.html">access tasks</a> · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
 </footer>
 
-<script src="unlock.js?v=11"></script>
-<script src="download.js?v=11"></script>
+<script src="unlock.js?v=12"></script>
+<script src="download.js?v=12"></script>
 </body>
 </html>

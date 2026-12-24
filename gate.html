@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Unlock KRYNEX Loader — Access Tasks</title>
-<meta name="description" content="Complete three quick tasks to generate your private KRYNEX Loader download link, then download the signed Loader." />
+<meta name="description" content="Complete three short tasks to generate your private KRYNEX Loader download link and one-time activation code, then download the signed Loader." />
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#0b0b10" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css?v=11" />
+<link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body class="page-gate">
 
@@ -47,8 +47,8 @@
 
 <div class="marquee slim" aria-hidden="true">
   <div class="marquee-track rev">
-    <span>ACCESS TASKS</span><i>✦</i><span>REBUILD THE LINE</span><i>✦</i><span>LOCK 3 PHASES</span><i>✦</i><span>MIRROR THE PULSE</span><i>✦</i><span>PRIVATE LINK 30 MIN</span><i>✦</i><span>SIGNED LOADER</span><i>✦</i>
-    <span>ACCESS TASKS</span><i>✦</i><span>REBUILD THE LINE</span><i>✦</i><span>LOCK 3 PHASES</span><i>✦</i><span>MIRROR THE PULSE</span><i>✦</i><span>PRIVATE LINK 30 MIN</span><i>✦</i><span>SIGNED LOADER</span><i>✦</i>
+    <span>ACCESS TASKS</span><i>✦</i><span>REBUILD THE LINE</span><i>✦</i><span>CHARGE THE CORE</span><i>✦</i><span>MIRROR THE PULSE</span><i>✦</i><span>ONE-TIME ACTIVATION CODE</span><i>✦</i><span>PRIVATE LINK 30 MIN</span><i>✦</i><span>SIGNED LOADER</span><i>✦</i>
+    <span>ACCESS TASKS</span><i>✦</i><span>REBUILD THE LINE</span><i>✦</i><span>CHARGE THE CORE</span><i>✦</i><span>MIRROR THE PULSE</span><i>✦</i><span>ONE-TIME ACTIVATION CODE</span><i>✦</i><span>PRIVATE LINK 30 MIN</span><i>✦</i><span>SIGNED LOADER</span><i>✦</i>
   </div>
 </div>
 
@@ -56,7 +56,8 @@
   <section class="gate-hero">
     <div class="eyebrow"><span class="live-dot"></span> Access tasks <span class="dot-sep">·</span> <span id="task-eyebrow">0 of 3 tasks complete</span></div>
     <h1 data-scramble>Unlock the <span class="grad">KRYNEX Loader</span> download.</h1>
-    <p class="lead" data-words>There is no direct link on the site. Beat the three short challenges below — rebuild the Luau line, lock three signal phases and mirror the pulse sequence — to generate a <b>private unlock link</b> that opens the signed Loader download page for 30 minutes.</p>
+    <div class="kinetic-line" id="gate-kinetic" aria-hidden="true">TAP FAST · CHARGE THE CORE · MIRROR THE PULSE · GET YOUR CODE</div>
+    <p class="lead" data-words>There is no direct link on the site. Beat the three quick challenges below — tap the tokens in order to rebuild the Luau line, tap the core 10 times to charge it and mirror the pulse sequence — to generate a <b>private download link</b> plus your <b>one-time activation code</b>.</p>
 
     <div class="gate-term" aria-hidden="true">
       <span class="gt-prompt">operator@krynex:~$</span>
@@ -64,8 +65,8 @@
     </div>
 
     <ol class="gate-steps" id="gate-steps" aria-label="Access steps">
-      <li class="on" data-step="1"><span>1</span><div><b>Rebuild the line</b><small>order the Luau tokens</small></div></li>
-      <li data-step="2"><span>2</span><div><b>Lock 3 phases</b><small>hit the green zone</small></div></li>
+      <li class="on" data-step="1"><span>1</span><div><b>Rebuild the line</b><small>tap the tokens in order</small></div></li>
+      <li data-step="2"><span>2</span><div><b>Charge the core</b><small>tap it 10 times to 100%</small></div></li>
       <li data-step="3"><span>3</span><div><b>Mirror the pulse</b><small>repeat the 5-step sequence</small></div></li>
     </ol>
     <div class="gate-progress" aria-hidden="true"><i id="gate-progress-fill"></i></div>
@@ -74,19 +75,23 @@
   <section class="task-board" id="task-board" aria-label="Unlock tasks">
     <div class="task-progress-row">
       <span>UNLOCK TASKS <b id="task-count">0</b> / 3</span>
-      <span class="task-progress-note" id="task-progress-note">Complete every task to generate your link.</span>
+      <span class="task-progress-note" id="task-progress-note">Complete every task to generate your link and activation code.</span>
     </div>
 
     <article class="task-card" id="task-1" data-task="1">
       <header class="task-head">
         <span class="task-num">01</span>
-        <div><h2>Rebuild the Luau line</h2><p>Tap the tokens in the right order to build a valid line that grabs the Players service.</p></div>
+        <div><h2>Rebuild the Luau line</h2><p>Tap the five tokens in the same order as the reference line. Wrong taps never lock you out — clear if you want to start over.</p></div>
         <span class="task-state" id="task-1-state">pending</span>
       </header>
+      <div class="line-ref" aria-label="Reference Luau line">
+        <span class="lr-tag">target line</span>
+        <code><span class="tok-k">local</span> <span>P</span> <span class="tok-p">=</span> <span class="tok-f">game:GetService</span><span class="tok-s">("Players")</span></code>
+      </div>
       <div class="slot-row" id="token-slots" aria-label="Your Luau line"></div>
       <div class="token-bank" id="token-bank" role="group" aria-label="Luau tokens"></div>
       <div class="task-actions">
-        <button type="button" class="btn primary sm task-verify" id="token-check">Check line</button>
+        <button type="button" class="btn ghost sm" id="token-hint">Hint</button>
         <button type="button" class="btn ghost sm" id="token-reset">Clear</button>
       </div>
       <p class="task-hint" id="task-1-hint" aria-live="polite"></p>
@@ -95,21 +100,24 @@
     <article class="task-card" id="task-2" data-task="2">
       <header class="task-head">
         <span class="task-num">02</span>
-        <div><h2>Lock 3 signal phases</h2><p>Press the button when the needle is inside the green zone. Each phase gets faster and the zone narrows.</p></div>
+        <div><h2>Charge the link core</h2><p>Tap the link core 10 times to charge it to 100%. Each tap adds +10% — simple, fast, no timing.</p></div>
         <span class="task-state" id="task-2-state">pending</span>
       </header>
-      <div class="timing" id="timing">
-        <div class="timing-track" id="timing-track">
-          <div class="timing-zone" id="timing-zone"></div>
-          <div class="timing-needle" id="timing-needle"></div>
-          <div class="timing-ticks" aria-hidden="true"></div>
+      <div class="charge-wrap">
+        <button type="button" class="charge-core" id="charge-core" aria-label="Tap to charge the link core">
+          <svg class="charge-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="charge-ring-bg"></circle>
+            <circle cx="60" cy="60" r="52" class="charge-ring-fg" id="charge-ring-fg"></circle>
+          </svg>
+          <span class="charge-face"><b id="charge-pct">0%</b><small id="charge-label">TAP</small></span>
+          <i class="charge-ripple" id="charge-ripple"></i>
+        </button>
+        <div class="charge-meta">
+          <span>TAPS <b id="charge-taps">0</b></span>
+          <span>PER TAP <b>+10%</b></span>
+          <span>GOAL <b>10 TAPS</b></span>
         </div>
-        <div class="timing-meta">
-          <span>PHASE <b id="timing-phase">1</b> / 3</span>
-          <span>HITS <b id="timing-hits">0</b> / 3</span>
-          <span>ZONE <b id="timing-width">18</b>%</span>
-        </div>
-        <button type="button" class="btn primary sm" id="timing-btn">Lock phase 1</button>
+        <div class="charge-bar" aria-hidden="true"><i id="charge-bar-fill"></i></div>
       </div>
       <p class="task-hint" id="task-2-hint" aria-live="polite"></p>
     </article>
@@ -153,7 +161,15 @@
     </div>
     <div class="eyebrow">All 3 tasks complete</div>
     <h2 data-scramble>Access <span class="grad">unlocked.</span></h2>
-    <p class="gu-text" data-words>Your private download link is ready. It opens the signed Loader download page and stays valid for <b>30 minutes</b>.</p>
+    <p class="gu-text" data-words>Your private download link and your <b>one-time activation code</b> are ready. The link opens the signed Loader download page for <b>30 minutes</b>.</p>
+    <div class="activation-box" id="gate-activation-box">
+      <div class="ab-label">One-time activation code</div>
+      <div class="activation-row">
+        <input type="text" id="activation-code" readonly spellcheck="false" aria-label="One-time activation code" value="Generating…" />
+        <button type="button" class="btn ghost sm" id="copy-activation-code">Copy code</button>
+      </div>
+      <p class="activation-note">Paste this into <b>KrynexLoader.exe</b> on first run. Each code is single-use — once activated, it is permanently spent. Copy it before leaving this page.</p>
+    </div>
     <div class="unlock-link-row">
       <input type="text" id="unlock-link" readonly spellcheck="false" aria-label="Private unlock link" />
       <button type="button" class="btn ghost sm" id="copy-unlock-link">Copy link</button>
@@ -174,21 +190,21 @@
       <article class="gate-card">
         <div class="eyebrow">From tasks to Loader</div>
         <ol class="flow">
-          <li><span>1</span><div><b>Complete all three challenges</b><small>Rebuild the Luau line, lock three signal phases and mirror the pulse sequence.</small></div></li>
-          <li><span>2</span><div><b>Receive your private link</b><small>A unique <code>download.html?key=…</code> link is generated right here.</small></div></li>
-          <li><span>3</span><div><b>Open the download page</b><small>Only a valid, unexpired link unlocks the signed Loader page.</small></div></li>
-          <li><span>4</span><div><b>Run KrynexLoader.exe</b><small>It checks WebView2, verifies the release and installs KRYNEX per-user.</small></div></li>
+          <li><span>1</span><div><b>Complete all three challenges</b><small>Rebuild the Luau line, tap-charge the link core and mirror the pulse sequence.</small></div></li>
+          <li><span>2</span><div><b>Receive link + activation code</b><small>A private <code>download.html?key=…&amp;code=…</code> link and a one-time activation code are generated right here.</small></div></li>
+          <li><span>3</span><div><b>Open the download page</b><small>Only a valid, unexpired link unlocks the signed Loader page. The activation code is shown there too.</small></div></li>
+          <li><span>4</span><div><b>Run KrynexLoader.exe</b><small>On first run it asks for your activation code, spends it once, then verifies and installs KRYNEX.</small></div></li>
         </ol>
       </article>
 
       <article class="gate-card gate-honest">
         <div class="eyebrow">Why the tasks?</div>
-        <h3>Soft access gate, not DRM.</h3>
-        <p>The tasks exist so visitors do not just grab a raw file link in one click. No account, no payment and no personal data — just three quick challenges that take about a minute.</p>
+        <h3>Soft access gate, one-time activation.</h3>
+        <p>The tasks gate the download link on the website. On first run, KrynexLoader.exe asks for the one-time activation code generated with your link and stores it locally as spent after a successful activation.</p>
         <ul class="ticks">
           <li>Free to complete — never enter payment details anywhere</li>
-          <li>The private link lasts 30 minutes and works for that session</li>
-          <li>The signed release and <code>manifest.json</code> are unchanged files</li>
+          <li>The private link lasts 30 minutes; the activation code works once on one installation</li>
+          <li>Keep your code private — whoever redeems it first spends it</li>
           <li>Only run <code>KrynexLoader.exe</code> from the KRYNEX download page</li>
         </ul>
       </article>
@@ -196,15 +212,15 @@
     <div class="faq">
       <details open>
         <summary>What if my unlock link expires?</summary>
-        <p>Unlock links stay valid for 30 minutes. If it expires, come back to this page and complete the three tasks again — it takes under a minute.</p>
+        <p>Unlock links stay valid for 30 minutes. If it expires, come back to this page and complete the three challenges again — it takes under a minute. Your previously generated activation code stays single-use either way.</p>
       </details>
       <details>
-        <summary>Can I share my unlock link?</summary>
-        <p>It is meant as your private link for this session. Every visitor can generate their own in under a minute, so there is no need to share it.</p>
+        <summary>Can I share my unlock link or activation code?</summary>
+        <p>No need — every visitor can generate their own in under a minute. The activation code is single-use: once someone redeems it in KrynexLoader.exe, it cannot be used again.</p>
       </details>
       <details>
-        <summary>Is the download different because I completed tasks?</summary>
-        <p>No. The unlock link only opens the KRYNEX download page. The page serves the same signed <code>KrynexLoader.exe</code> and reads the same owner-signed <code>manifest.json</code> as every KRYNEX release.</p>
+        <summary>What happens after I enter the activation code?</summary>
+        <p>KrynexLoader.exe validates the code signature, records that this code is spent on the current PC, checks WebView2 and the signed release manifest, then installs and launches KRYNEX. Re-running the Loader later does not ask again for the same installation.</p>
       </details>
     </div>
   </section>
@@ -215,10 +231,10 @@
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.6v6.1L15.2 4h5.5l-7 8 7.6 8h-5.7l-4.5-5.2L9.1 16v4H4.5z" fill="currentColor"/></svg>
     <span>KRYNEX</span>
   </div>
-  <p>KRYNEX access tasks · three quick tasks unlock the signed Loader download page · <a href="index.html">home</a> · <a href="manifest.json">manifest.json</a></p>
+  <p>KRYNEX access tasks · three quick tasks unlock the signed Loader download page and one-time activation code · <a href="index.html">home</a> · <a href="manifest.json">manifest.json</a></p>
 </footer>
 
-<script src="unlock.js?v=11"></script>
-<script src="gate.js?v=11"></script>
+<script src="unlock.js?v=12"></script>
+<script src="gate.js?v=12"></script>
 </body>
 </html>
