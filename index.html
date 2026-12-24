@@ -4,25 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>KRYNEX — Roblox Lua Executor &amp; Script Workspace</title>
-<meta name="description" content="KRYNEX is a fast Roblox Lua executor for Windows with a live Luau editor, ScriptBlox / RScripts / WeAreDevs hub, one signed loader and automatic updates." />
+<meta name="description" content="KRYNEX is a fast Roblox Lua executor for Windows with a live Luau workspace, ScriptBlox / RScripts / WeAreDevs hub, one signed loader and automatic updates." />
 <meta name="theme-color" content="#0b0b10" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta property="og:title" content="KRYNEX — Roblox Lua Executor" />
-<meta property="og:description" content="A fast Roblox Lua executor with a live editor, script hub and signed automatic updates. One download: KrynexLoader.exe." />
+<meta property="og:description" content="A fast Roblox Lua executor with a live Luau workspace, script hub and signed automatic updates. One download: KrynexLoader.exe." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://prime-bit1.github.io/krynex/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://prime-bit1.github.io/krynex/" />
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
-<body>
+<body class="page-home">
 
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
 <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
 <div class="bg-beam" aria-hidden="true"></div>
 <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+<div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>
 
 <a class="skip" href="#top">Skip to content</a>
 
@@ -37,14 +38,13 @@
   </a>
   <nav class="nav-links" id="nav-links" aria-label="Primary">
     <a href="#features">Features</a>
-    <a href="#download">Download</a>
+    <a href="#download">Access</a>
     <a href="#release">Release</a>
-    <a href="#bots">Discord bots</a>
     <a href="#faq">FAQ</a>
   </nav>
   <div class="nav-cta">
-    <a class="nav-ghost" href="#bots">Discord</a>
-    <a class="btn primary sm" href="#download">
+    <a class="nav-ghost" href="gate.html">Access gate</a>
+    <a class="btn primary sm" href="gate.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
       Get KRYNEX
     </a>
@@ -56,7 +56,7 @@
 
 <main id="top">
 
-<!-- ── hero ─────────────────────────────────────────────── -->
+<!-- hero -->
 <section class="hero">
   <div class="hero-copy">
     <div class="eyebrow hero-eyebrow"><span class="live-dot"></span> Signed releases only <span class="dot-sep">·</span> <span id="hero-version">KRYNEX is live</span></div>
@@ -69,13 +69,13 @@
     </div>
 
     <div class="cta-row">
-      <a class="btn primary big" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe" id="hero-download">
+      <a class="btn primary big" href="gate.html" id="hero-download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-        Download KRYNEX Loader
+        Unlock KRYNEX Loader
       </a>
-      <a class="btn ghost big" href="#bots">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-5.1 0-9 3.4-9 7.7 0 2.4 1.2 4.5 3.2 5.9-.2 1.3-.8 2.4-1.6 3.2 1.9-.1 3.5-.7 4.8-1.7 0.8.2 1.7.3 2.6.3 5.1 0 9-3.4 9-7.7S17.1 3.5 12 3.5z"/><path d="M8.2 11.4h.01M12 11.4h.01M15.8 11.4h.01" /></svg>
-        Meet the Discord bots
+      <a class="btn ghost big" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        See how access works
       </a>
     </div>
 
@@ -101,20 +101,21 @@
         <div class="am-main">
           <div class="am-tabs"><span class="on">welcome.lua</span><span>blade-ball.lua</span><span>+</span></div>
           <div class="am-code" id="am-code">
-            <div><em>1</em><c>-- Welcome to KRYNEX</c></div>
-            <div><em>2</em><c>-- Live Luau workspace with instant execution</c></div>
-            <div><em>3</em>&nbsp;</div>
-            <div><em>4</em><k>local</k> Players = <b>game</b>:<b>GetService</b>(<s>"Players"</s>)</div>
-            <div><em>5</em><k>local</k> player = Players.LocalPlayer</div>
-            <div><em>6</em><k>if</k> player <k>then</k></div>
-            <div><em>7</em>&nbsp;&nbsp;&nbsp;&nbsp;<b>print</b>(<s>"hello from KRYNEX"</s>)</div>
-            <div><em>8</em><k>end</k></div>
+            <div class="am-linein"><em>1</em><c>-- Welcome to KRYNEX</c></div>
+            <div class="am-linein"><em>2</em><c>-- Live Luau workspace with instant execution</c></div>
+            <div class="am-linein"><em>3</em>&nbsp;</div>
+            <div class="am-linein"><em>4</em><k>local</k> P = <b>game</b>:<b>GetService</b>(<s>"Players"</s>)</div>
+            <div class="am-linein"><em>5</em><k>local</k> plr = P.LocalPlayer</div>
+            <div class="am-linein"><em>6</em><k>if</k> plr <k>then</k></div>
+            <div class="am-linein"><em>7</em>&nbsp;&nbsp;&nbsp;&nbsp;<b>print</b>(<s>"hello from KRYNEX"</s>)</div>
+            <div class="am-linein"><em>8</em><k>end</k></div>
             <div class="am-typing"><em>9</em><span id="mock-typer"></span><span class="type-caret small"></span></div>
+            <div class="am-scan"></div>
           </div>
           <div class="am-status">
             <span><i class="am-dot"></i><span id="mock-status">ready</span></span>
             <span>Ln 8, Col 4 · Luau</span>
-            <span class="am-run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg> Execute</span>
+            <span class="am-run" id="mock-run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg> Execute</span>
           </div>
         </div>
         <div class="am-console">
@@ -142,10 +143,14 @@
       <b>RobloxPlayerBeta</b>
       <small>thread method · beats 60 fps</small>
     </div>
+    <div class="float-card fc-c">
+      <div class="fc-key"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd></div>
+      <small>run every attached client</small>
+    </div>
   </div>
 </section>
 
-<!-- ── live strip ───────────────────────────────────────── -->
+<!-- live strip -->
 <div class="strip-wrap">
   <div class="strip">
     <div><b>3</b><span>script sources built in</span></div>
@@ -155,7 +160,7 @@
   </div>
 </div>
 
-<!-- ── live terminal + features ─────────────────────────── -->
+<!-- live workspace + features -->
 <section class="section" id="features">
   <div class="section-head">
     <div class="eyebrow">Built for real sessions</div>
@@ -170,9 +175,36 @@
       </div>
       <h3>A live Luau workspace</h3>
       <p>Multi-tab Monaco editor with <b>syntax highlighting, snippets, problem markers and drag-to-reorder tabs</b>. Your tabs restore between launches, and <b>Ctrl+Enter</b> executes against every attached client at once — with a live console right beside it.</p>
-      <div class="mini-terminal" aria-hidden="true">
-        <div class="mt-head"><i></i><i></i><i></i><span>KRYNEX · Run Console</span><b id="mt-clock">live</b></div>
-        <div class="mt-body" id="mt-body"></div>
+
+      <div class="studio" id="studio" aria-hidden="true">
+        <div class="st-bar">
+          <i></i><i></i><i></i>
+          <span class="st-name">KRYNEX Studio <em>workspace.lua</em></span>
+          <span class="st-live"><b></b>live</span>
+        </div>
+        <div class="st-tabs" id="studio-tabs">
+          <span class="on">welcome.lua</span><span>blade-ball.lua</span><span>esp.lua</span><span class="st-plus">+</span>
+          <em id="studio-clock">00:00:00</em>
+        </div>
+        <div class="st-body">
+          <div class="st-editor">
+            <div class="st-code" id="studio-code"></div>
+            <div class="st-scan"></div>
+          </div>
+          <div class="st-console">
+            <div class="st-console-head"><span>RUN CONSOLE</span><b id="studio-errs">0 errors</b></div>
+            <div class="st-out" id="studio-output"></div>
+            <div class="st-run">
+              <span class="st-run-pill" id="studio-run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg> Run</span>
+              <span class="st-kbd">Ctrl+Enter</span>
+            </div>
+          </div>
+        </div>
+        <div class="st-foot">
+          <span class="st-status" id="studio-status"><i></i><span>ready</span></span>
+          <span class="st-pos">Ln <b id="studio-ln">1</b>, Col <b id="studio-col">1</b> · Luau</span>
+          <span class="st-progress"><i id="studio-progress"></i></span>
+        </div>
       </div>
     </article>
 
@@ -208,12 +240,12 @@
   </div>
 </section>
 
-<!-- ── download (single file) ───────────────────────────── -->
+<!-- access / gated download -->
 <section class="section" id="download">
   <div class="section-head center">
-    <div class="eyebrow">One file. Everything handled.</div>
-    <h2>Download the <span class="grad">KRYNEX Loader</span></h2>
-    <p class="section-sub">The Loader is the only download you need. It checks your PC, installs anything missing with your permission, verifies the latest signed release and starts KRYNEX.</p>
+    <div class="eyebrow">One file. Three steps to unlock it.</div>
+    <h2>Unlock the <span class="grad">KRYNEX Loader</span></h2>
+    <p class="section-sub">Pick BoostStellar or LootLabs, complete the short tasks on the provider page, and you land on the separate download page with the signed Loader.</p>
   </div>
 
   <div class="dl-hero">
@@ -240,33 +272,37 @@
           <li>Re-running it later simply updates KRYNEX to the newest signed build</li>
         </ul>
         <div class="dl-actions">
-          <a class="btn primary big" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe" id="dl-main-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-            Download KrynexLoader.exe
+          <a class="btn primary big" href="gate.html" id="dl-main-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14v2.5"/></svg>
+            Choose access method
           </a>
           <a class="btn ghost big" href="#release">See what's new</a>
         </div>
-        <p class="dl-fine">Krynex is installed automatically after the Loader verifies the signed release. If Windows SmartScreen appears for a fresh unsigned build, choose <b>More info → Run anyway</b>.</p>
+        <p class="dl-fine">Soft access gate, not DRM: the BoostStellar / LootLabs tasks support KRYNEX's development. The signed binaries and manifest stay unchanged — <a href="gate.html">open the access page</a>.</p>
       </div>
     </div>
 
-    <aside class="dl-flow" aria-label="How the loader works">
-      <div class="eyebrow">What happens next</div>
+    <aside class="dl-flow" aria-label="How access works">
+      <div class="eyebrow">How access works</div>
       <ol class="flow">
-        <li><span>1</span><div><b>Run KrynexLoader.exe</b><small>No installer wizard. It opens a compact live progress window.</small></div></li>
-        <li><span>2</span><div><b>Runtime check</b><small>If WebView2 is missing, it asks once and downloads Microsoft's official installer.</small></div></li>
-        <li><span>3</span><div><b>Signed release check</b><small>Fetches manifest.json, verifies the owner signature and checks the installed version.</small></div></li>
-        <li><span>4</span><div><b>Verified install</b><small>Downloads only when changed, verifies SHA-256, installs per-user and launches KRYNEX.</small></div></li>
+        <li><span>1</span><div><b>Choose a provider</b><small>Open the access page and pick BoostStellar or LootLabs.</small></div></li>
+        <li><span>2</span><div><b>Complete the tasks</b><small>Finish the short ad / offer steps on the provider page, then hit continue.</small></div></li>
+        <li><span>3</span><div><b>Land on the download page</b><small>The provider sends you to a separate KRYNEX page with the signed Loader.</small></div></li>
+        <li><span>4</span><div><b>Run KrynexLoader.exe</b><small>It checks WebView2, verifies the release and installs KRYNEX per-user.</small></div></li>
       </ol>
+      <div class="provider-row">
+        <span class="provider-chip"><i></i>BoostStellar</span>
+        <span class="provider-chip"><i></i>LootLabs</span>
+      </div>
       <div class="flow-note">
         <span class="live-dot"></span>
-        <p>After the first install, KRYNEX updates itself. When a new release is published, it shows a live update screen and restarts into the new version — then shows <b>What's New?</b>.</p>
+        <p>The gate is a <b>monetization step, not copy protection</b> — the download page is its own page, and the files it serves are the same owner-signed release.</p>
       </div>
     </aside>
   </div>
 </section>
 
-<!-- ── release panel ────────────────────────────────────── -->
+<!-- release panel -->
 <section class="section" id="release">
   <div class="section-head">
     <div class="eyebrow">Signed release channel</div>
@@ -305,96 +341,7 @@
   </div>
 </section>
 
-<!-- ── Discord bots ─────────────────────────────────────── -->
-<section class="section" id="bots">
-  <div class="section-head center">
-    <div class="eyebrow">KRYNEX on Discord</div>
-    <h2>Three bots. <span class="grad">One command away.</span></h2>
-    <p class="section-sub">The <code>discord-bots</code> folder ships three independent Node.js bots that keep your community set up, informed about KRYNEX releases and first to know when Roblox updates.</p>
-  </div>
-
-  <div class="bot-grid">
-    <article class="bot-card reveal">
-      <div class="bot-top">
-        <div class="bot-ava a1">S</div>
-        <div><h3>KRYNEX Setup</h3><p class="bot-tag">/setup · server builder</p></div>
-        <span class="bot-online"><i></i>bot</span>
-      </div>
-      <p class="bot-desc">Run <code>/setup</code> to build your whole server in one go. The bot previews every change first and waits for your <b>Confirm</b> button — nothing is changed without approval.</p>
-      <ul class="bot-list">
-        <li>Categories, text/voice channels and clean channel topics</li>
-        <li>Roles with colors, hierarchy, permissions and bot roles</li>
-        <li>Channel permission overwrites and optional extra bot invites</li>
-        <li>Detailed summary + safe two-click confirmation</li>
-      </ul>
-      <div class="discord-embed">
-        <div class="de-bar"></div>
-        <div class="de-body">
-          <b>KRYNEX Setup Plan</b>
-          <small>Category: Updates · #krynex-updates · #roblox-updates</small>
-          <small>Roles: Member, Updates, Roblox · Bots: Update Feed, Roblox Watch</small>
-          <div class="de-btns"><span class="ok">Confirm</span><span>Cancel</span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="bot-card reveal">
-      <div class="bot-top">
-        <div class="bot-ava a2">U</div>
-        <div><h3>Update Feed</h3><p class="bot-tag">automatic release posts</p></div>
-        <span class="bot-online"><i></i>bot</span>
-      </div>
-      <p class="bot-desc">Watches the signed release channel and posts a rich Discord message in your chosen channel the moment a new KRYNEX version is published — with version, changelog, website link and download button.</p>
-      <ul class="bot-list">
-        <li>Reads <code>manifest.json</code> and verifies the publisher signature</li>
-        <li>Posts only on new versions, with retry and deduplication</li>
-        <li>Optional variant check for staging / preview feeds</li>
-        <li><code>/check-update</code> slash command for instant manual posts</li>
-      </ul>
-      <div class="discord-embed accent">
-        <div class="de-bar"></div>
-        <div class="de-body">
-          <b>KRYNEX 2.3.2 is live</b>
-          <small>Native core identity · website polish · Loader is still the single download</small>
-          <div class="de-btns"><span class="ok">Open website</span><span>Update notes</span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="bot-card reveal">
-      <div class="bot-top">
-        <div class="bot-ava a3">R</div>
-        <div><h3>Roblox Watch</h3><p class="bot-tag">Roblox release tracker</p></div>
-        <span class="bot-online"><i></i>bot</span>
-      </div>
-      <p class="bot-desc">Polls Roblox's live Windows client deployment and announces each new Roblox version in Discord, so your members know when the client has updated.</p>
-      <ul class="bot-list">
-        <li>Tracks version, deployment hash and UTC detection time</li>
-        <li>One clean embed per Roblox update, persisted across restarts</li>
-        <li>Configurable polling interval and channel</li>
-        <li><code>/roblox-version</code> slash command to check on demand</li>
-      </ul>
-      <div class="discord-embed blue">
-        <div class="de-bar"></div>
-        <div class="de-body">
-          <b>Roblox update detected</b>
-          <small>WindowsPlayer 0.751.0.7511602 · version-c1f9d027352b4852</small>
-          <div class="de-btns"><span class="ok">Roblox version history</span></div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="bots-note reveal">
-    <div>
-      <b>Ready to run</b>
-      <span>Node.js 18+ · discord.js v14 · <code>npm install</code> · <code>npm run setup-bot</code>, <code>npm run update-bot</code>, <code>npm run roblox-bot</code></span>
-    </div>
-    <a class="btn ghost sm" href="https://github.com/Prime-bit1/krynex" target="_blank" rel="noopener">View project on GitHub</a>
-  </div>
-</section>
-
-<!-- ── install / trust ──────────────────────────────────── -->
+<!-- install / trust -->
 <section class="section" id="trust">
   <div class="section-head center">
     <div class="eyebrow">Security model</div>
@@ -409,7 +356,7 @@
   </div>
 </section>
 
-<!-- ── FAQ ──────────────────────────────────────────────── -->
+<!-- FAQ -->
 <section class="section" id="faq">
   <div class="section-head center">
     <div class="eyebrow">Questions, answered</div>
@@ -417,6 +364,14 @@
   </div>
   <div class="faq">
     <details open>
+      <summary>How do I download KRYNEX Loader?</summary>
+      <p>Open the <a href="gate.html">access page</a>, choose <b>BoostStellar</b> or <b>LootLabs</b>, and complete the short tasks on the provider page. When you continue, you land on the separate <b>download page</b> where the signed <b>KrynexLoader.exe</b> is served with its SHA-256 and release facts.</p>
+    </details>
+    <details>
+      <summary>Is the access gate copy protection or DRM?</summary>
+      <p>No. It is a <b>soft monetization gate</b>: the tasks on BoostStellar or LootLabs support KRYNEX's development. The signed release files and the RSA-3072 manifest are unchanged, and the download page is a normal public page — it simply is not linked directly from the main CTAs.</p>
+    </details>
+    <details>
       <summary>Why is there only one download now?</summary>
       <p>Three names for the same product was confusing. <b>KrynexLoader.exe</b> is the single official download: it chooses, verifies and installs the newest signed KRYNEX build for you, so you never have to pick a different file after an update.</p>
     </details>
@@ -429,31 +384,23 @@
       <p>At startup KRYNEX fetches the signed manifest. When a newer version is published, a live update screen locks the app, shows progress, downloads the release package, verifies its SHA-256, stages the replacement and restarts into the new version. A <b>What's New?</b> dialog then shows the changelog.</p>
     </details>
     <details>
-      <summary>What do the three Discord bots do?</summary>
-      <p><b>KRYNEX Setup</b> builds your server after a preview and confirmation. <b>Update Feed</b> posts KRYNEX releases with the website and changelog. <b>Roblox Watch</b> announces new Roblox Windows deployments. Each runs from its own bot token and can be deployed independently.</p>
-    </details>
-    <details>
-      <summary>How is the website protected?</summary>
-      <p>The site is served over HTTPS from GitHub Pages with a strict Content Security Policy, referrer and permissions meta rules, and cache-busted static assets. An optional Cloudflare edge Worker configuration is included in <code>cloudflare/</code> for extra header, scanner-blocking and caching protection, and the page loads only its own static assets.</p>
-    </details>
-    <details>
       <summary>Which script sources are built in?</summary>
       <p>ScriptBlox, RScripts and WeAreDevs are available in the Script Hub, plus a Saved tab for scripts in your workspace folder. Each script card opens a detail view with real thumbnails where the source provides them, plus one-click open, run, save and copy actions.</p>
     </details>
   </div>
 </section>
 
-<!-- ── final CTA ────────────────────────────────────────── -->
+<!-- final CTA -->
 <section class="final-cta reveal">
   <div>
     <div class="eyebrow">Ready when you are</div>
     <h2>Your next session starts with <span class="grad">one file.</span></h2>
-    <p>Download the KRYNEX Loader. It checks your PC, verifies the signed build and launches the workspace.</p>
+    <p>Choose BoostStellar or LootLabs on the access page, finish the tasks, and download the signed KRYNEX Loader.</p>
   </div>
   <div class="cta-row">
-    <a class="btn primary big" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe">
+    <a class="btn primary big" href="gate.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-      Download KRYNEX
+      Unlock KRYNEX Loader
     </a>
     <a class="btn ghost big" href="#release">Read release notes</a>
   </div>
@@ -469,6 +416,6 @@
   <p>Official KRYNEX website · signed releases published by the KRYNEX publisher · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
 </footer>
 
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 </body>
 </html>

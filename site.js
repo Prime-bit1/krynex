@@ -1,4 +1,4 @@
-/* KRYNEX website v3 — signed manifest, live demos and ambient motion. */
+/* KRYNEX website v7 — signed manifest, live studio typing and ambient motion. */
 (function () {
   'use strict';
 
@@ -21,11 +21,21 @@
     const m = String(v || '').trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     return m ? m[1] + '.' + m[2] : (String(v || '').trim() || '2.3');
   };
+  let verShort = '2.3';
 
-  /* ── nav scroll state + scrollspy ───────────────────────── */
+  /* ── nav scroll state + scroll progress + scrollspy ─────── */
   const nav = $('#site-nav');
-  const onScroll = () => { if (nav) nav.classList.toggle('scrolled', window.scrollY > 12); };
+  const progBar = $('#scroll-progress-bar');
+  const onScroll = () => {
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 12);
+    if (progBar) {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      progBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)) + ')';
+    }
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
   try {
@@ -92,7 +102,7 @@
     if (pctEl && barEl) {
       if (reduced) {
         pctEl.textContent = '100%';
-        barEl.classList.add('go');
+        barEl.style.width = '100%';
       } else {
         const stages = ['12%', '34%', '58%', '81%', '100%'];
         let si = 0;
@@ -101,14 +111,14 @@
           barEl.style.width = stages[si];
           si++;
           if (si < stages.length) setTimeout(step, 380 + Math.random() * 260);
+          else setTimeout(() => { si = 0; barEl.style.width = '0%'; setTimeout(step, 900); }, 5200);
         };
         setTimeout(step, 900);
       }
     }
   } catch (e) { }
 
-  /* ── loader file size (read the real decoded size via a 1-byte Range probe;
-        CDN gzip makes Content-Length report the compressed wire size) ── */
+  /* ── loader file size (1-byte Range probe for the decoded size) ── */
   async function loadLoaderSize() {
     try {
       const res = await fetch('downloads/KrynexLoader.exe', { headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
@@ -139,6 +149,7 @@
       const notes = Array.isArray(m.notes) ? m.notes.filter(Boolean) : [];
       const vLabel = String(m.version || '').trim().replace(/^v/i, '');
       const vShort = 'V' + shortVer(m.version);
+      verShort = shortVer(m.version);
       document.title = `KRYNEX V${vLabel} — Roblox Lua Executor & Script Workspace`;
       setText('#hero-version', `KRYNEX V${vLabel} is live`);
       setText('#nav-version', vShort);
@@ -158,12 +169,12 @@
       }
       const rp = $('#rp-status');
       if (rp) {
-        rp.innerHTML = `Signed manifest loaded · RSA-3072 signature present · published ${esc(fmtDate(m.publishedAt))} · ${esc(fmtSize(m.size))} · <a href="downloads/KrynexLoader.exe" download="KrynexLoader.exe">get it through KRYNEX Loader</a>`;
+        rp.innerHTML = `Signed manifest loaded · RSA-3072 signature present · published ${esc(fmtDate(m.publishedAt))} · ${esc(fmtSize(m.size))} · <a href="gate.html">unlock through the access page</a>`;
         rp.className = 'rp-foot ok';
       }
       try { localStorage.setItem('krynex.latestManifest', JSON.stringify({ version: m.version, at: Date.now() })); } catch (e) { }
     } catch (e) {
-      setText('#hero-version', 'Direct download available below');
+      setText('#hero-version', 'Signed release — see access page');
       setText('#rp-version', 'Release feed unavailable');
       setText('#rp-state', 'Offline');
       const list = $('#rp-notes');
@@ -176,7 +187,7 @@
     }
   }
 
-  /* ── typewriter loops ───────────────────────────────────── */
+  /* ── typewriter helper ──────────────────────────────────── */
   function makeTyper(el, phrases, opts) {
     if (!el) return;
     opts = opts || {};
@@ -212,7 +223,19 @@
       }
     };
     el.textContent = '';
-    if (reduced) { el.textContent = phrases[0]; if (opts.onDone) { try { opts.onDone(phrases[0], 0); } catch (e) { } } return; }
+    if (reduced) {
+      el.textContent = phrases[0];
+      if (opts.onDone) { try { opts.onDone(phrases[0], 0); } catch (e) { } }
+      return;
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopped = true;
+      else if (stopped) {
+        stopped = false;
+        erasing = false; ci = 0; el.textContent = '';
+        setTimeout(tick, 420);
+      }
+    });
     setTimeout(tick, 480);
   }
 
@@ -228,75 +251,255 @@
     const mockLines = [
       { text: 'print("hello from KRYNEX")', status: 'running script', console: 'hello from KRYNEX' },
       { text: 'execute("blade-ball.lua")', status: 'executed · 0.41s', console: 'blade-ball.lua · 0 errors' },
-      { text: 'check_update()', status: 'KRYNEX 2.3.0 verified', console: 'signed release ready' }
+      { text: 'check_update()', status: () => 'KRYNEX ' + verShort + ' verified', console: 'signed release ready' }
     ];
-    const statusEl = $('#mock-status'), consoleEl = $('#mock-console'), typingLine = document.querySelector('.am-typing');
+    const statusEl = $('#mock-status'), consoleEl = $('#mock-console'), typingLine = document.querySelector('.am-typing'), mockRun = $('#mock-run');
     makeTyper($('#mock-typer'), mockLines.map(x => x.text), {
       type: 46, erase: 14, hold: 1900, gap: 300,
       onDone: (_, idx) => {
         const m = mockLines[idx];
-        if (statusEl) statusEl.textContent = m.status;
+        const st = typeof m.status === 'function' ? m.status() : m.status;
+        if (statusEl) statusEl.textContent = st;
         if (consoleEl) consoleEl.textContent = m.console;
         if (typingLine) { typingLine.classList.remove('pulse'); void typingLine.offsetWidth; typingLine.classList.add('pulse'); }
+        if (mockRun) { mockRun.classList.remove('firing'); void mockRun.offsetWidth; mockRun.classList.add('firing'); }
       },
       onErase: () => { if (statusEl) statusEl.textContent = 'ready'; }
     });
+  } catch (e) { }
 
-    // Mini terminal inside the "live workspace" feature card.
-    const mt = $('#mt-body');
-    if (mt) {
-      const script = [
-        ['cmd', 'print("hello from KRYNEX")'],
-        ['ok', 'hello from KRYNEX'],
-        ['dim', 'attached to RobloxPlayerBeta · thread method'],
-        ['cmd', 'execute("blade-ball.lua")'],
-        ['dim', 'compiling Luau to bytecode…'],
-        ['ok', 'blade-ball.lua finished in 0.41s · 0 errors'],
-        ['cmd', 'check_update()'],
-        ['ok', 'KRYNEX 2.3.0 · signed build verified'],
-        ['dim', 'client heartbeat · 60 fps · latency 12 ms'],
-        ['cmd', 'print("gg")'],
-        ['ok', 'gg'],
-        ['dim', 'autosaved workspace · 3 tabs restored']
+  /* ── live Luau workspace studio (feature card) ──────────── */
+  try {
+    const codeEl = $('#studio-code');
+    const outEl = $('#studio-output');
+    const tabsEl = $('#studio-tabs');
+    const statusEl = $('#studio-status');
+    const errsEl = $('#studio-errs');
+    const lnEl = $('#studio-ln'), colEl = $('#studio-col');
+    const runEl = $('#studio-run'), progEl = $('#studio-progress');
+    const clockEl = $('#studio-clock');
+
+    const setClock = () => {
+      if (!clockEl) return;
+      const t = new Date().toTimeString();
+      clockEl.textContent = t.slice(0, 8);
+    };
+    setClock();
+    setInterval(setClock, 1000);
+
+    if (codeEl && outEl) {
+      const scripts = [
+        {
+          tab: 'welcome.lua',
+          lines: [
+            [['c', '-- welcome.lua · KRYNEX Studio']],
+            [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':'], ['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']],
+            [['k', 'local'], ['p', ' plr = P.'], ['f', 'LocalPlayer']],
+            [['k', 'if'], ['p', ' plr '], ['k', 'then']],
+            [['p', '    '], ['f', 'print'], ['p', '('], ['s', '"hello from KRYNEX"'], ['p', ')']],
+            [['k', 'end']]
+          ],
+          output: [
+            ['dim', 'attached to RobloxPlayerBeta · thread method'],
+            ['ok', 'hello from KRYNEX'],
+            ['dim', 'autosaved workspace · 3 tabs restored']
+          ]
+        },
+        {
+          tab: 'blade-ball.lua',
+          lines: [
+            [['c', '-- blade-ball.lua']],
+            [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':'], ['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']],
+            [['p', 'P.'], ['f', 'PlayerAdded'], ['p', ':'], ['f', 'Connect'], ['p', '('], ['k', 'function'], ['p', '(p)']],
+            [['p', '    '], ['f', 'print'], ['p', '('], ['s', '"welcome, "'], ['p', ' .. p.'], ['f', 'Name'], ['p', ')']],
+            [['k', 'end'], ['p', ')']]
+          ],
+          output: [
+            ['cmd', 'execute("blade-ball.lua")'],
+            ['dim', 'compiling Luau → bytecode…'],
+            ['ok', 'blade-ball.lua finished in 0.41s · 0 errors']
+          ]
+        },
+        {
+          tab: 'esp.lua',
+          lines: [
+            [['c', '-- esp.lua · live overlay']],
+            [['k', 'local'], ['p', ' P = '], ['b', 'game'], ['p', ':'], ['f', 'GetService'], ['p', '('], ['s', '"Players"'], ['p', ')']],
+            [['k', 'for'], ['p', ' _, plr '], ['k', 'in'], ['p', ' P:'], ['f', 'GetPlayers'], ['p', '() '], ['k', 'do']],
+            [['p', '    '], ['f', 'print'], ['p', '(plr.'], ['f', 'Name'], ['p', ', '], ['s', '"tracked"'], ['p', ')']],
+            [['k', 'end']]
+          ],
+          output: [
+            ['dim', 'attached · Players: 18'],
+            ['ok', 'esp.lua running · 0 errors · 60 fps'],
+            ['dim', 'autosaved workspace · 3 tabs restored']
+          ]
+        }
       ];
-      let pos = 0, clock = 41;
-      const stamp = () => {
-        clock += 1 + Math.floor(Math.random() * 3);
-        const mm = 22, ss = String(clock % 60).padStart(2, '0');
-        return `${mm}:${ss}`;
+
+      const KINDS = { k: 'tok-k', s: 'tok-s', n: 'tok-n', f: 'tok-f', c: 'tok-c', b: 'tok-b' };
+      const tabEls = tabsEl ? Array.from(tabsEl.querySelectorAll('span')).filter(s => !s.classList.contains('st-plus')) : [];
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      let runId = 0;
+
+      const setTab = idx => tabEls.forEach((t, i) => t.classList.toggle('on', i === idx));
+      const setStatus = (text, mode) => {
+        if (!statusEl) return;
+        const sp = statusEl.querySelector('span');
+        if (sp) sp.textContent = text;
+        statusEl.classList.toggle('running', mode === 'running');
+        statusEl.classList.toggle('ok', mode === 'ok');
       };
-      const addLine = (kind, text, caret) => {
-        const row = document.createElement('div');
-        row.className = 'mt-line ' + kind;
-        row.innerHTML = `<span class="mt-p">${kind === 'cmd' ? '&gt;' : kind === 'ok' ? '✓' : '·'}</span><span>${esc(text)}</span>${caret ? '<span class="mt-caret"></span>' : ''}<span class="mt-time">${stamp()}</span>`;
-        mt.appendChild(row);
-        while (mt.children.length > 10) mt.removeChild(mt.firstElementChild);
+      const buildRows = script => {
+        codeEl.innerHTML = '';
+        return script.lines.map((tokens, li) => {
+          const row = document.createElement('div');
+          row.className = 'st-line';
+          const num = document.createElement('span');
+          num.className = 'st-ln';
+          num.textContent = String(li + 1);
+          const src = document.createElement('span');
+          src.className = 'st-src';
+          row.appendChild(num);
+          row.appendChild(src);
+          codeEl.appendChild(row);
+          return { row, src };
+        });
       };
-      const seed = () => { mt.innerHTML = ''; for (let i = 0; i < 8; i++) { const s = script[pos++ % script.length]; addLine(s[0], s[1]); } };
-      seed();
-      if (!reduced) {
-        let running = true;
-        const pump = () => {
-          if (!running) return;
-          const s = script[pos++ % script.length];
-          addLine(s[0], s[1], true);
-          const last = mt.lastElementChild;
-          const textSpan = last && last.querySelectorAll('span')[1];
-          if (textSpan && s[0] === 'cmd') {
-            const full = s[1]; textSpan.textContent = '';
-            let i = 0;
-            const t = setInterval(() => {
-              i++; textSpan.textContent = full.slice(0, i);
-              if (i >= full.length) { clearInterval(t); const c = last.querySelector('.mt-caret'); if (c) c.remove(); }
-            }, 34);
-          } else {
-            const c = last && last.querySelector('.mt-caret');
-            if (c) setTimeout(() => { try { c.remove(); } catch (e) { } }, 220);
+      const appendOut = (kind, text) => {
+        const line = document.createElement('div');
+        line.className = 'st-out-line ' + kind;
+        const mark = document.createElement('i');
+        mark.textContent = kind === 'ok' ? '✓' : kind === 'cmd' ? '›' : kind === 'dim' ? '·' : '!';
+        const span = document.createElement('span');
+        span.textContent = text;
+        line.appendChild(mark);
+        line.appendChild(span);
+        outEl.appendChild(line);
+        return span;
+      };
+
+      const renderStatic = idx => {
+        const script = scripts[idx];
+        setTab(idx);
+        outEl.innerHTML = '';
+        if (errsEl) errsEl.textContent = '0 errors';
+        const rows = buildRows(script);
+        script.lines.forEach((tokens, li) => {
+          const src = rows[li].src;
+          tokens.forEach(([kind, text]) => {
+            if (KINDS[kind]) {
+              const sp = document.createElement('span');
+              sp.className = KINDS[kind];
+              sp.textContent = text;
+              src.appendChild(sp);
+            } else {
+              src.appendChild(document.createTextNode(text));
+            }
+          });
+        });
+        if (rows[rows.length - 1]) rows[rows.length - 1].row.classList.add('current');
+        if (lnEl) lnEl.textContent = String(rows.length);
+        if (colEl) colEl.textContent = '1';
+        if (progEl) progEl.style.width = '100%';
+        script.output.forEach(([kind, text]) => appendOut(kind, text));
+        setStatus('ready · signed build', 'ok');
+      };
+
+      const playScript = async idx => {
+        const my = ++runId;
+        const alive = () => my === runId;
+        const script = scripts[idx % scripts.length];
+        setTab(idx % scripts.length);
+        outEl.innerHTML = '';
+        if (errsEl) errsEl.textContent = '0 errors';
+        const rows = buildRows(script);
+        if (progEl) progEl.style.width = '0%';
+        setStatus('typing…', 'running');
+        if (runEl) runEl.classList.remove('on');
+
+        const total = script.lines.reduce((sum, tokens) => sum + tokens.reduce((n, t) => n + t[1].length, 0), 0) || 1;
+        let typed = 0;
+
+        for (let li = 0; li < script.lines.length; li++) {
+          if (!alive()) return;
+          const { row, src } = rows[li];
+          rows.forEach(r => r.row.classList.remove('current'));
+          row.classList.add('current');
+          if (lnEl) lnEl.textContent = String(li + 1);
+          const caret = document.createElement('span');
+          caret.className = 'st-caret';
+          src.appendChild(caret);
+          const tokens = script.lines[li];
+          for (const [kind, text] of tokens) {
+            if (!alive()) return;
+            let span = null;
+            if (KINDS[kind]) {
+              span = document.createElement('span');
+              span.className = KINDS[kind];
+              src.insertBefore(span, caret);
+            }
+            for (let ci = 0; ci < text.length; ci++) {
+              if (!alive()) return;
+              const ch = text[ci];
+              if (span) span.textContent += ch;
+              else src.insertBefore(document.createTextNode(ch), caret);
+              typed++;
+              if (colEl) colEl.textContent = String(ci + 1);
+              if (progEl) progEl.style.width = Math.min(92, (typed / total) * 92).toFixed(1) + '%';
+              await sleep(ch === ' ' ? 16 : 22 + Math.random() * 20);
+            }
           }
-          setTimeout(pump, s[0] === 'cmd' ? 1500 : 1300);
-        };
-        setTimeout(pump, 1200);
-        document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) pump(); });
+          await sleep(70);
+          if (caret.parentNode) caret.parentNode.removeChild(caret);
+        }
+        if (!alive()) return;
+
+        if (runEl) {
+          runEl.classList.add('on');
+          runEl.classList.remove('firing');
+          void runEl.offsetWidth;
+          runEl.classList.add('firing');
+        }
+        setStatus('running', 'running');
+        if (progEl) progEl.style.width = '100%';
+        await sleep(360);
+        if (!alive()) return;
+
+        for (const [kind, text] of script.output) {
+          if (!alive()) return;
+          const span = appendOut(kind, '');
+          for (let ci = 0; ci < text.length; ci++) {
+            if (!alive()) return;
+            span.textContent += text[ci];
+            await sleep(text[ci] === ' ' ? 7 : 11 + Math.random() * 8);
+          }
+          await sleep(170);
+        }
+        if (!alive()) return;
+        if (colEl) colEl.textContent = '1';
+        setStatus('done · 0 errors', 'ok');
+        if (runEl) runEl.classList.remove('on');
+        await sleep(2100);
+        if (!alive()) return;
+        playScript(idx + 1).catch(() => { });
+      };
+
+      if (reduced) {
+        renderStatic(0);
+      } else {
+        playScript(0).catch(() => { });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            runId++;
+            if (runEl) runEl.classList.remove('on');
+            if (progEl) progEl.style.width = '0%';
+          } else {
+            setTimeout(() => {
+              if (!document.hidden) playScript(0).catch(() => { });
+            }, 500);
+          }
+        });
       }
     }
   } catch (e) { }
