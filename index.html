@@ -434,7 +434,7 @@
     </details>
     <details>
       <summary>How is the website protected?</summary>
-      <p>The site is served from GitHub Pages behind Cloudflare with HTTPS, managed security headers, caching rules and bot / rate-limit rules. A Cloudflare Worker proxy configuration is included in <code>cloudflare/</code> for turnstile-free edge protection, and the page loads only its own static assets.</p>
+      <p>The site is served over HTTPS from GitHub Pages with a strict Content Security Policy, referrer and permissions meta rules, and cache-busted static assets. An optional Cloudflare edge Worker configuration is included in <code>cloudflare/</code> for extra header, scanner-blocking and caching protection, and the page loads only its own static assets.</p>
     </details>
     <details>
       <summary>Which script sources are built in?</summary>
