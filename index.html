@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://prime-bit1.github.io/krynex/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://prime-bit1.github.io/krynex/" />
-<link rel="stylesheet" href="styles.css?v=9" />
+<link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body class="page-home">
 
@@ -43,7 +43,7 @@
     <a href="#faq">FAQ</a>
   </nav>
   <div class="nav-cta">
-    <a class="nav-ghost" href="gate.html">Access gate</a>
+    <a class="nav-ghost" href="gate.html">Access tasks</a>
     <a class="btn primary sm" href="gate.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
       Get KRYNEX
@@ -60,7 +60,7 @@
 <section class="hero">
   <div class="hero-copy">
     <div class="eyebrow hero-eyebrow"><span class="live-dot"></span> Signed releases only <span class="dot-sep">·</span> <span id="hero-version">KRYNEX is live</span></div>
-    <h1>Run scripts.<br /><span class="grad">Own the session.</span></h1>
+    <h1 data-scramble>Run scripts.<br /><span class="grad" data-rotate="Own the session.|Hold the frame.|Run the grid.|Keep the edge.">Own the session.</span></h1>
     <p class="lead">KRYNEX is a fast Roblox Lua executor for Windows with a live Luau workspace, a built-in script hub and <b>signed, automatic updates</b>. One small loader gives you everything — no manual runtime hunting.</p>
 
     <div class="hero-type" aria-hidden="true">
@@ -153,10 +153,18 @@
 <!-- live strip -->
 <div class="strip-wrap">
   <div class="strip">
-    <div><b>3</b><span>script sources built in</span></div>
+    <div><b data-count="3">3</b><span>script sources built in</span></div>
     <div><b>RSA-3072</b><span>owner-signed manifests</span></div>
-    <div><b>1</b><span>download — the KRYNEX Loader</span></div>
+    <div><b data-count="1">1</b><span>download — the KRYNEX Loader</span></div>
     <div><b id="loader-size">~100 KB</b><span>loader size, zero dependencies</span></div>
+  </div>
+</div>
+
+<!-- kinetic ticker -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>LUAU WORKSPACE</span><i>✦</i><span>SIGNED SELF-UPDATES</span><i>✦</i><span>RSA-3072 MANIFESTS</span><i>✦</i><span>SCRIPTBLOX · RSCRIPTS · WEAREDEVS</span><i>✦</i><span>WEBVIEW2 READY</span><i>✦</i><span>ONE LOADER</span><i>✦</i><span>OWN THE SESSION</span><i>✦</i>
+    <span>LUAU WORKSPACE</span><i>✦</i><span>SIGNED SELF-UPDATES</span><i>✦</i><span>RSA-3072 MANIFESTS</span><i>✦</i><span>SCRIPTBLOX · RSCRIPTS · WEAREDEVS</span><i>✦</i><span>WEBVIEW2 READY</span><i>✦</i><span>ONE LOADER</span><i>✦</i><span>OWN THE SESSION</span><i>✦</i>
   </div>
 </div>
 
@@ -164,7 +172,7 @@
 <section class="section" id="features">
   <div class="section-head">
     <div class="eyebrow">Built for real sessions</div>
-    <h2>Everything you need,<br /><span class="grad">nothing in your way.</span></h2>
+    <h2 data-scramble>Everything you need,<br /><span class="grad">nothing in your way.</span></h2>
     <p class="section-sub">From the first attach to the hundredth saved script, KRYNEX keeps the workspace fast, clean and always on the newest signed build.</p>
   </div>
 
@@ -243,9 +251,9 @@
 <!-- access / gated download -->
 <section class="section" id="download">
   <div class="section-head center">
-    <div class="eyebrow">One file. Three steps to unlock it.</div>
-    <h2>Unlock the <span class="grad">KRYNEX Loader</span></h2>
-    <p class="section-sub">Pick BoostStellar or LootLabs, complete the short tasks on the provider page, and you land on the separate download page with the signed Loader.</p>
+    <div class="eyebrow">One file. Three quick tasks to unlock it.</div>
+    <h2 data-scramble>Unlock the <span class="grad">KRYNEX Loader</span></h2>
+    <p class="section-sub">There is no direct link on this site. Complete three short tasks on the access page — patch the Luau line, charge the link and align the key wheels — and your private link opens the signed Loader download page for 30 minutes.</p>
   </div>
 
   <div class="dl-hero">
@@ -274,29 +282,34 @@
         <div class="dl-actions">
           <a class="btn primary big" href="gate.html" id="dl-main-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14v2.5"/></svg>
-            Choose access method
+            Start the 3 access tasks
           </a>
           <a class="btn ghost big" href="#release">See what's new</a>
         </div>
-        <p class="dl-fine">Soft access gate, not DRM: the BoostStellar / LootLabs tasks support KRYNEX's development. The signed binaries and manifest stay unchanged — <a href="gate.html">open the access page</a>.</p>
+        <p class="dl-fine">Soft access gate, not DRM: the three quick tasks unlock a private 30-minute download link. The signed binaries and manifest stay unchanged — <a href="gate.html">start the access tasks</a>.</p>
       </div>
     </div>
 
     <aside class="dl-flow" aria-label="How access works">
       <div class="eyebrow">How access works</div>
       <ol class="flow">
-        <li><span>1</span><div><b>Choose a provider</b><small>Open the access page and pick BoostStellar or LootLabs.</small></div></li>
-        <li><span>2</span><div><b>Complete the tasks</b><small>Finish the short ad / offer steps on the provider page, then hit continue.</small></div></li>
-        <li><span>3</span><div><b>Land on the download page</b><small>The provider sends you to a separate KRYNEX page with the signed Loader.</small></div></li>
+        <li><span>1</span><div><b>Complete three quick tasks</b><small>Patch the Luau line, hold to charge the link and align the key wheels.</small></div></li>
+        <li><span>2</span><div><b>Get your private link</b><small>A unique <code>download.html?key=…</code> link is generated right in the browser.</small></div></li>
+        <li><span>3</span><div><b>Open the download page</b><small>Only a valid, unexpired link unlocks the separate KRYNEX download page.</small></div></li>
         <li><span>4</span><div><b>Run KrynexLoader.exe</b><small>It checks WebView2, verifies the release and installs KRYNEX per-user.</small></div></li>
       </ol>
       <div class="provider-row">
-        <span class="provider-chip"><i></i>BoostStellar</span>
-        <span class="provider-chip"><i></i>LootLabs</span>
+        <span class="provider-chip"><i></i>Patch script</span>
+        <span class="provider-chip"><i></i>Charge link</span>
+        <span class="provider-chip"><i></i>Align key</span>
       </div>
       <div class="flow-note">
         <span class="live-dot"></span>
-        <p>The gate is a <b>monetization step, not copy protection</b> — the download page is its own page, and the files it serves are the same owner-signed release.</p>
+        <p>The tasks are a <b>soft access gate, not copy protection</b> — the download page opens only through a valid unlock link, and the files it serves are the same owner-signed release.</p>
+      </div>
+      <div class="type-feed" aria-hidden="true">
+        <span class="tf-prompt">krx&gt;</span>
+        <span id="feed-typer" class="typer-text"></span><span class="type-caret small"></span>
       </div>
     </aside>
   </div>
@@ -306,7 +319,7 @@
 <section class="section" id="release">
   <div class="section-head">
     <div class="eyebrow">Signed release channel</div>
-    <h2>Always on the newest <span class="grad">signed build.</span></h2>
+    <h2 data-scramble>Always on the newest <span class="grad">signed build.</span></h2>
   </div>
   <div class="release-panel">
     <div class="rp-head">
@@ -345,7 +358,7 @@
 <section class="section" id="trust">
   <div class="section-head center">
     <div class="eyebrow">Security model</div>
-    <h2>Open delivery. <span class="grad">Owner-signed updates.</span></h2>
+    <h2 data-scramble>Open delivery. <span class="grad">Owner-signed updates.</span></h2>
     <p class="section-sub">Only the holder of the private signing key can publish an update that KRYNEX accepts. Everyone else can verify exactly what they run.</p>
   </div>
   <div class="trust-grid">
@@ -360,16 +373,16 @@
 <section class="section" id="faq">
   <div class="section-head center">
     <div class="eyebrow">Questions, answered</div>
-    <h2>Good to know</h2>
+    <h2 data-scramble>Good to know</h2>
   </div>
   <div class="faq">
     <details open>
       <summary>How do I download KRYNEX Loader?</summary>
-      <p>Open the <a href="gate.html">access page</a>, choose <b>BoostStellar</b> or <b>LootLabs</b>, and complete the short tasks on the provider page. When you continue, you land on the separate <b>download page</b> where the signed <b>KrynexLoader.exe</b> is served with its SHA-256 and release facts.</p>
+      <p>Open the <a href="gate.html">access page</a> and complete the three quick tasks: patch the Luau line, hold to charge the link and align the key wheels. That generates a private <code>download.html?key=…</code> link which opens the separate <b>download page</b> where the signed <b>KrynexLoader.exe</b> is served with its SHA-256 and release facts. Unlock links stay valid for 30 minutes.</p>
     </details>
     <details>
       <summary>Is the access gate copy protection or DRM?</summary>
-      <p>No. It is a <b>soft monetization gate</b>: the tasks on BoostStellar or LootLabs support KRYNEX's development. The signed release files and the RSA-3072 manifest are unchanged, and the download page is a normal public page — it simply is not linked directly from the main CTAs.</p>
+      <p>Correct. It is a <b>soft access gate</b>: the three quick tasks generate a private 30-minute unlock link in your browser. The signed release files and the RSA-3072 manifest are unchanged, and the download page is a normal page — it simply refuses to show the Loader without a valid unlock link.</p>
     </details>
     <details>
       <summary>Why is there only one download now?</summary>
@@ -394,8 +407,8 @@
 <section class="final-cta reveal">
   <div>
     <div class="eyebrow">Ready when you are</div>
-    <h2>Your next session starts with <span class="grad">one file.</span></h2>
-    <p>Choose BoostStellar or LootLabs on the access page, finish the tasks, and download the signed KRYNEX Loader.</p>
+    <h2 data-scramble>Your next session starts with <span class="grad">one file.</span></h2>
+    <p>Open the access page, finish the three quick tasks, and download the signed KRYNEX Loader through your private link.</p>
   </div>
   <div class="cta-row">
     <a class="btn primary big" href="gate.html">
@@ -416,6 +429,6 @@
   <p>Official KRYNEX website · signed releases published by the KRYNEX publisher · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
 </footer>
 
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 </body>
 </html>

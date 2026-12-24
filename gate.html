@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Unlock KRYNEX Loader — Access Gate</title>
-<meta name="description" content="Choose BoostStellar or LootLabs to unlock the KRYNEX Loader download page. Complete the tasks, then download the signed Loader." />
+<title>Unlock KRYNEX Loader — Access Tasks</title>
+<meta name="description" content="Complete three short tasks to generate your private KRYNEX Loader download link, then download the signed Loader." />
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#0b0b10" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css?v=9" />
+<link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body class="page-gate">
 
@@ -47,123 +47,146 @@
 
 <main id="gate-main" class="sub-main">
   <section class="gate-hero">
-    <div class="eyebrow"><span class="live-dot"></span> Step 1 of 3 <span class="dot-sep">·</span> Choose your access method</div>
-    <h1>Unlock the <span class="grad">KRYNEX Loader</span> download.</h1>
-    <p class="lead">Pick <b>BoostStellar</b> or <b>LootLabs</b>, finish the short tasks on the provider page, and you land on the separate KRYNEX download page. One provider is all it takes.</p>
+    <div class="eyebrow"><span class="live-dot"></span> Access tasks <span class="dot-sep">·</span> <span id="task-eyebrow">0 of 3 tasks complete</span></div>
+    <h1 data-scramble>Unlock the <span class="grad">KRYNEX Loader</span> download.</h1>
+    <p class="lead">There is no direct link on the site. Finish the three short tasks below — patch a Luau line, charge the link and align the key — to generate a <b>private unlock link</b> that opens the signed Loader download page for 30 minutes.</p>
 
     <ol class="gate-steps" id="gate-steps" aria-label="Access steps">
-      <li class="on" data-step="1"><span>1</span><div><b>Choose provider</b><small>BoostStellar or LootLabs</small></div></li>
-      <li data-step="2"><span>2</span><div><b>Complete the tasks</b><small>on the provider page</small></div></li>
-      <li data-step="3"><span>3</span><div><b>Download page</b><small>signed KRYNEX Loader</small></div></li>
+      <li class="on" data-step="1"><span>1</span><div><b>Patch the script</b><small>pick the right Luau keyword</small></div></li>
+      <li data-step="2"><span>2</span><div><b>Charge the link</b><small>hold until 100%</small></div></li>
+      <li data-step="3"><span>3</span><div><b>Align the key</b><small>match the code, lock it in</small></div></li>
     </ol>
     <div class="gate-progress" aria-hidden="true"><i id="gate-progress-fill"></i></div>
   </section>
 
-  <section class="provider-grid" aria-label="Providers">
-    <a class="provider-card" id="provider-boostellar" data-provider="boostellar" href="https://bstlar.com/" target="_blank" rel="noopener sponsored">
-      <div class="pc-glow" aria-hidden="true"></div>
-      <div class="pc-top">
-        <div class="pc-logo bs" aria-hidden="true">B</div>
-        <div class="pc-title"><h2>BoostStellar</h2><p class="pc-tag">via Boostellar · bstlar.com</p></div>
-        <span class="pc-badge">Link locker</span>
-      </div>
-      <p class="pc-desc">A short BoostStellar link with a few quick ad steps before it forwards you to the KRYNEX download page.</p>
-      <ul class="pc-list">
-        <li>Opens the BoostStellar link in a new tab</li>
-        <li>Complete the short steps shown there</li>
-        <li>Continue to the KRYNEX download page</li>
-      </ul>
-      <span class="btn primary block pc-btn">
-        Continue with BoostStellar
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-      </span>
-    </a>
-
-    <a class="provider-card" id="provider-lootlabs" data-provider="lootlabs" href="https://loot-link.com/" target="_blank" rel="noopener sponsored">
-      <div class="pc-glow" aria-hidden="true"></div>
-      <div class="pc-top">
-        <div class="pc-logo ll" aria-hidden="true">L</div>
-        <div class="pc-title"><h2>LootLabs</h2><p class="pc-tag">via LootLabs · loot-link.com</p></div>
-        <span class="pc-badge">Content locker</span>
-      </div>
-      <p class="pc-desc">A LootLabs content locker with a handful of tasks. Finish them and the locker redirects you straight to the KRYNEX download page.</p>
-      <ul class="pc-list">
-        <li>Opens the LootLabs locker in a new tab</li>
-        <li>Complete the listed tasks or offers</li>
-        <li>Continue to the KRYNEX download page</li>
-      </ul>
-      <span class="btn primary block pc-btn">
-        Continue with LootLabs
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-      </span>
-    </a>
-  </section>
-
-  <section class="gate-state" id="gate-state" hidden aria-live="polite">
-    <div class="gs-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
-      <i class="gs-ping"></i>
+  <section class="task-board" id="task-board" aria-label="Unlock tasks">
+    <div class="task-progress-row">
+      <span>UNLOCK TASKS <b id="task-count">0</b> / 3</span>
+      <span class="task-progress-note" id="task-progress-note">Complete every task to generate your link.</span>
     </div>
-    <div class="gs-copy">
-      <div class="eyebrow">Step 2 of 3 · Provider opened <span class="dot-sep">·</span> <span id="gs-timer">0:00</span></div>
-      <h2 id="gate-state-title">BoostStellar opened in a new tab</h2>
-      <p id="gate-state-text">Complete the tasks in the provider tab. When it forwards you, you land on the KRYNEX download page automatically. If the tab did not open or you finished the tasks already, continue manually below.</p>
-      <div class="gs-progress" aria-hidden="true"><i id="gs-progress-fill"></i></div>
-      <div class="gs-log" id="gs-log" aria-live="polite">
-        <span data-log="1"><i></i>Provider tab launched</span>
-        <span data-log="2"><i></i>Waiting for task completion</span>
-        <span data-log="3"><i></i>Forward target: download.html</span>
-      </div>
-      <div class="gs-actions">
-        <a class="btn primary" id="gate-continue" href="download.html">Continue to download page</a>
-        <button class="btn ghost" id="gate-reset" type="button">Pick another provider</button>
-      </div>
-    </div>
-  </section>
 
-  <p class="gate-direct">Already finished the tasks? <a href="download.html">Continue to the download page</a></p>
-
-  <section class="gate-info">
-    <article class="gate-card">
-      <div class="eyebrow">What happens on the provider page</div>
-      <ol class="flow">
-        <li><span>1</span><div><b>The provider opens in a new tab</b><small>BoostStellar or LootLabs serves its own task page — KRYNEX never sees your input there.</small></div></li>
-        <li><span>2</span><div><b>Complete the short tasks</b><small>Ads, offers or follow steps from the provider. Free to complete, no purchase needed.</small></div></li>
-        <li><span>3</span><div><b>The provider forwards you</b><small>Once unlocked, it redirects to <code>download.html</code> on the KRYNEX site.</small></div></li>
-        <li><span>4</span><div><b>Download the signed Loader</b><small>The download page serves <code>KrynexLoader.exe</code> with its live version and SHA-256.</small></div></li>
-      </ol>
+    <article class="task-card" id="task-1" data-task="1">
+      <header class="task-head">
+        <span class="task-num">01</span>
+        <div><h2>Patch the script</h2><p>Pick the missing keyword so this Luau line runs.</p></div>
+        <span class="task-state" id="task-1-state">pending</span>
+      </header>
+      <pre class="task-code" aria-label="Luau code with a missing keyword"><code><span class="task-blank" id="task-1-blank">?</span> p = <span class="tok-b">game</span>:<span class="tok-f">GetService</span>(<span class="tok-s">"Players"</span>)</code></pre>
+      <div class="task-opts" id="task-1-opts">
+        <button type="button" class="tok-opt" data-val="for"><span class="tok-k">for</span></button>
+        <button type="button" class="tok-opt" data-val="local"><span class="tok-k">local</span></button>
+        <button type="button" class="tok-opt" data-val="return"><span class="tok-k">return</span></button>
+        <button type="button" class="tok-opt" data-val="until"><span class="tok-k">until</span></button>
+      </div>
+      <p class="task-hint" id="task-1-hint" aria-live="polite"></p>
     </article>
 
-    <article class="gate-card gate-honest">
-      <div class="eyebrow">Why is there a gate?</div>
-      <h3>Soft access gate, not DRM.</h3>
-      <p>The BoostStellar and LootLabs step supports KRYNEX's development. It is a <b>monetization / access gate</b> — not copy protection and not bundled into the binary. The signed release and the <code>manifest.json</code> are exactly the same files as before.</p>
-      <ul class="ticks">
-        <li>Provider tasks are optional support — never pay for the Loader</li>
-        <li>The download page is its own page, not linked from the main CTAs</li>
-        <li>Never enter account passwords or payment details on a locker page</li>
-        <li>Only run <code>KrynexLoader.exe</code> from the KRYNEX download page</li>
-      </ul>
+    <article class="task-card" id="task-2" data-task="2">
+      <header class="task-head">
+        <span class="task-num">02</span>
+        <div><h2>Charge the link</h2><p>Press and hold the ring until the stabilizer hits 100%.</p></div>
+        <span class="task-state" id="task-2-state">pending</span>
+      </header>
+      <div class="hold-wrap">
+        <button type="button" class="hold-btn" id="hold-btn" aria-label="Press and hold to charge the unlock link">
+          <svg class="hold-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="hold-ring-bg"></circle>
+            <circle cx="60" cy="60" r="52" class="hold-ring-fg" id="hold-ring-fg"></circle>
+          </svg>
+          <span class="hold-face"><b id="hold-pct">0%</b><small id="hold-label">HOLD</small></span>
+        </button>
+      </div>
+      <p class="task-hint" id="task-2-hint" aria-live="polite"></p>
     </article>
+
+    <article class="task-card" id="task-3" data-task="3">
+      <header class="task-head">
+        <span class="task-num">03</span>
+        <div><h2>Align the unlock key</h2><p>Rotate the three wheels to match the target code, then lock it in.</p></div>
+        <span class="task-state" id="task-3-state">pending</span>
+      </header>
+      <div class="wheel-target">TARGET <code id="wheel-target">K-7-X</code></div>
+      <div class="wheels" id="wheels" role="group" aria-label="Unlock key wheels">
+        <div class="wheel" data-wheel="0">
+          <button type="button" data-dir="-1" aria-label="Previous character">&#9650;</button>
+          <b class="wheel-char">K</b>
+          <button type="button" data-dir="1" aria-label="Next character">&#9660;</button>
+        </div>
+        <div class="wheel" data-wheel="1">
+          <button type="button" data-dir="-1" aria-label="Previous character">&#9650;</button>
+          <b class="wheel-char">K</b>
+          <button type="button" data-dir="1" aria-label="Next character">&#9660;</button>
+        </div>
+        <div class="wheel" data-wheel="2">
+          <button type="button" data-dir="-1" aria-label="Previous character">&#9650;</button>
+          <b class="wheel-char">K</b>
+          <button type="button" data-dir="1" aria-label="Next character">&#9660;</button>
+        </div>
+      </div>
+      <button type="button" class="btn primary sm task-verify" id="wheel-verify">Lock in code</button>
+      <p class="task-hint" id="task-3-hint" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <section class="gate-unlocked" id="gate-unlocked" hidden aria-live="polite">
+    <div class="gu-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 17 19 7"/></svg>
+      <i class="gu-ping"></i>
+    </div>
+    <div class="eyebrow">All 3 tasks complete</div>
+    <h2>Access <span class="grad">unlocked.</span></h2>
+    <p class="gu-text">Your private download link is ready. It opens the signed Loader download page and stays valid for <b>30 minutes</b>.</p>
+    <div class="unlock-link-row">
+      <input type="text" id="unlock-link" readonly spellcheck="false" aria-label="Private unlock link" />
+      <button type="button" class="btn ghost sm" id="copy-unlock-link">Copy link</button>
+    </div>
+    <div class="unlock-actions">
+      <a class="btn primary big" id="open-unlock-link" href="download.html">Open download page</a>
+      <button type="button" class="btn ghost" id="pause-unlock">Stay here</button>
+    </div>
+    <p class="unlock-count" id="unlock-count">Opening your private download link in 5…</p>
   </section>
 
   <section class="section gate-faq" id="gate-faq">
     <div class="section-head center">
-      <div class="eyebrow">Gate questions</div>
-      <h2>Before you pick a provider</h2>
+      <div class="eyebrow">Access questions</div>
+      <h2>How the unlock works</h2>
+    </div>
+    <div class="gate-info">
+      <article class="gate-card">
+        <div class="eyebrow">From tasks to Loader</div>
+        <ol class="flow">
+          <li><span>1</span><div><b>Complete all three tasks</b><small>Fix the Luau line, charge the link and align the key wheels.</small></div></li>
+          <li><span>2</span><div><b>Receive your private link</b><small>A unique <code>download.html?key=…</code> link is generated right here.</small></div></li>
+          <li><span>3</span><div><b>Open the download page</b><small>Only a valid, unexpired link unlocks the signed Loader page.</small></div></li>
+          <li><span>4</span><div><b>Run KrynexLoader.exe</b><small>It checks WebView2, verifies the release and installs KRYNEX per-user.</small></div></li>
+        </ol>
+      </article>
+
+      <article class="gate-card gate-honest">
+        <div class="eyebrow">Why the tasks?</div>
+        <h3>Soft access gate, not DRM.</h3>
+        <p>The tasks exist so visitors do not just grab a raw file link in one click. No account, no payment and no personal data — just three quick checks that take under a minute.</p>
+        <ul class="ticks">
+          <li>Free to complete — never enter payment details anywhere</li>
+          <li>The private link lasts 30 minutes and works for that session</li>
+          <li>The signed release and <code>manifest.json</code> are unchanged files</li>
+          <li>Only run <code>KrynexLoader.exe</code> from the KRYNEX download page</li>
+        </ul>
+      </article>
     </div>
     <div class="faq">
       <details open>
-        <summary>Do I have to pay to unlock the download?</summary>
-        <p>No. Both providers offer free task paths. Watch for offers that ask for a purchase — skip them, close any pop-up asking for payment details, and pick a free task. Never enter KRYNEX credentials or passwords on a provider page.</p>
+        <summary>What if my unlock link expires?</summary>
+        <p>Unlock links stay valid for 30 minutes. If it expires, come back to this page and complete the three tasks again — it takes under a minute.</p>
       </details>
       <details>
-        <summary>What if the provider page does not redirect back?</summary>
-        <p>Finish every task shown on the provider page and press its continue button. If it still does not forward you, use <b>Continue to the download page</b> above. The <a href="download.html">download page</a> is a separate page on this site.</p>
+        <summary>Can I share my unlock link?</summary>
+        <p>It is meant as your private link for this session. Every visitor can generate their own in under a minute, so there is no need to share it.</p>
       </details>
       <details>
-        <summary>Is the Loader different because I came through a provider?</summary>
-        <p>No. The provider only points your browser at the download page. The page serves the same signed <code>KrynexLoader.exe</code> and reads the same owner-signed <code>manifest.json</code> as every KRYNEX release.</p>
+        <summary>Is the download different because I completed tasks?</summary>
+        <p>No. The unlock link only opens the KRYNEX download page. The page serves the same signed <code>KrynexLoader.exe</code> and reads the same owner-signed <code>manifest.json</code> as every KRYNEX release.</p>
       </details>
     </div>
   </section>
@@ -174,9 +197,10 @@
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.6v6.1L15.2 4h5.5l-7 8 7.6 8h-5.7l-4.5-5.2L9.1 16v4H4.5z" fill="currentColor"/></svg>
     <span>KRYNEX</span>
   </div>
-  <p>KRYNEX access gate · BoostStellar &amp; LootLabs tasks support development · <a href="index.html">home</a> · <a href="download.html">download page</a> · <a href="manifest.json">manifest.json</a></p>
+  <p>KRYNEX access tasks · three quick tasks unlock the signed Loader download page · <a href="index.html">home</a> · <a href="manifest.json">manifest.json</a></p>
 </footer>
 
-<script src="gate.js?v=9"></script>
+<script src="unlock.js?v=10"></script>
+<script src="gate.js?v=10"></script>
 </body>
 </html>

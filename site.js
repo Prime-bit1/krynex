@@ -1,4 +1,4 @@
-/* KRYNEX website v8 — signed manifest, rich Luau typer, live studio and ambient motion. */
+/* KRYNEX website v10 — signed manifest, rich Luau typer, live studio, text motion and ambient canvas. */
 (function () {
   'use strict';
 
@@ -704,6 +704,129 @@
         else if (!raf) frame();
       });
     }
+  } catch (e) { }
+
+  /* ── text motion: scramble headings, rotating headline, count-up stats, feed typer ── */
+  try {
+    const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
+    const scrambleEl = (el, duration) => {
+      if (!el || reduced || el.getAttribute('data-scrambling') === '1') return;
+      const nodes = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.trim()) nodes.push({ node: node, orig: node.nodeValue });
+      }
+      if (!nodes.length) return;
+      el.setAttribute('data-scrambling', '1');
+      const dur = duration || 720;
+      const start = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - start) / dur);
+        for (const item of nodes) {
+          const len = item.orig.length;
+          let out = '';
+          for (let i = 0; i < len; i++) {
+            const ch = item.orig[i];
+            if (/\s/.test(ch)) { out += ch; continue; }
+            const revealAt = (i / Math.max(1, len)) * 0.72;
+            if (t >= revealAt + 0.28) out += ch;
+            else if (t >= revealAt) out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            else out += ch;
+          }
+          item.node.nodeValue = out;
+        }
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          nodes.forEach(n => { n.node.nodeValue = n.orig; });
+          el.removeAttribute('data-scrambling');
+          el.setAttribute('data-scrambled', '1');
+        }
+      };
+      requestAnimationFrame(step);
+    };
+    if (!reduced && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          scrambleEl(en.target, 720);
+          io.unobserve(en.target);
+        }
+      }, { threshold: 0.35 });
+      $$('[data-scramble]').forEach(el => io.observe(el));
+
+      /* rotating gradient headline word with scramble transitions */
+      const rot = $('[data-rotate]');
+      if (rot) {
+        const words = String(rot.getAttribute('data-rotate') || '').split('|').map(s => s.trim()).filter(Boolean);
+        if (words.length > 1) {
+          let ri = 0, busy = false;
+          const show = (text) => {
+            rot.textContent = text;
+            busy = true;
+            const nodes = [{ node: rot.firstChild, orig: text }];
+            if (!nodes[0].node) { busy = false; return; }
+            const dur = 520, start = performance.now();
+            const step = now => {
+              const t = Math.min(1, (now - start) / dur);
+              let out = '';
+              for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (ch === ' ') { out += ch; continue; }
+                out += t >= (i / Math.max(1, text.length)) * 0.7 + 0.3 ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+              }
+              rot.textContent = out;
+              if (t < 1) requestAnimationFrame(step);
+              else { rot.textContent = text; busy = false; }
+            };
+            requestAnimationFrame(step);
+          };
+          setInterval(() => {
+            if (document.hidden || busy) return;
+            ri = (ri + 1) % words.length;
+            show(words[ri]);
+          }, 3400);
+        }
+      }
+
+      /* count-up stats */
+      const counters = $$('[data-count]');
+      if (counters.length) {
+        const cio = new IntersectionObserver(entries => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            const el = en.target;
+            cio.unobserve(el);
+            const target = Number(el.getAttribute('data-count')) || 0;
+            const suffix = el.getAttribute('data-suffix') || '';
+            const start = performance.now(), dur = 900;
+            const step = now => {
+              const t = Math.min(1, (now - start) / dur);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = String(Math.round(target * eased)) + suffix;
+              if (t < 1) requestAnimationFrame(step);
+              else el.textContent = String(target) + suffix;
+            };
+            el.textContent = '0' + suffix;
+            requestAnimationFrame(step);
+          }
+        }, { threshold: 0.4 });
+        counters.forEach(el => cio.observe(el));
+      }
+    }
+
+    /* download-toast style feed typer in the access aside */
+    const feedLines = [
+      [['f', 'verify'], ['p', '('], ['s', '"manifest.json"'], ['p', ')']],
+      [['ok', '✓'], ['', ' RSA-3072 signature valid']],
+      [['f', 'probe'], ['p', '('], ['s', '"KrynexLoader.exe"'], ['p', ')']],
+      [['', 'loader 109 KB · reachable']],
+      [['f', 'await'], ['p', ' '], ['s', '"3 access tasks"'], ['p', ' …']],
+      [['ok', '✓'], ['', ' private link generated']],
+      [['f', 'check'], ['p', '('], ['b', 'download'], ['p', ')']],
+      [['', 'signed release ready for Windows x64']]
+    ];
+    makeRichTyper($('#feed-typer'), feedLines, { type: 30, erase: 12, hold: 1500, gap: 260 });
   } catch (e) { }
 
   loadLoaderSize();

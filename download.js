@@ -1,4 +1,4 @@
-/* KRYNEX download page v8 — manifest facts, loader size, readiness trace and soft-gate arrival. */
+/* KRYNEX download page v10 — unlock-link gate, manifest facts, readiness trace and loader actions. */
 (function () {
   'use strict';
 
@@ -21,6 +21,82 @@
     const m = String(v || '').trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     return m ? m[1] + '.' + m[2] : (String(v || '').trim() || '2.3');
   };
+
+  /* ── unlock link validation (before anything else renders as usable) ── */
+  let unlocked = false;
+  try {
+    const key = new URLSearchParams(window.location.search).get('key') || '';
+    const result = window.KrynexUnlock ? window.KrynexUnlock.verifyKey(key) : { ok: false, reason: 'missing' };
+    unlocked = !!(result && result.ok);
+    const lockedPanel = $('#dl-locked');
+    const content = $('#dl-content');
+    const reasonEl = $('#dl-lock-reason');
+    if (unlocked) {
+      document.body.classList.remove('locked');
+      if (lockedPanel) lockedPanel.hidden = true;
+      if (content) content.hidden = false;
+      const mins = Math.max(1, Math.round((window.KrynexUnlock.ttlMs - result.age) / 60000));
+      setText('#via-text', 'Unlock link verified — signed Loader ready. Your link stays valid for about ' + mins + ' more minute' + (mins === 1 ? '' : 's') + '.');
+    } else {
+      document.body.classList.add('locked');
+      if (lockedPanel) lockedPanel.hidden = false;
+      if (content) content.hidden = true;
+      if (reasonEl) {
+        reasonEl.textContent = result && result.reason === 'expired'
+          ? 'That unlock link expired — links stay valid for 30 minutes. Complete the three access tasks again for a fresh link.'
+          : result && result.reason === 'invalid'
+            ? 'That unlock link is not valid — complete the three access tasks to generate your own private link.'
+            : 'No unlock link found — complete the three access tasks to generate your private link.';
+      }
+    }
+  } catch (e) { unlocked = false; }
+
+  /* ── scramble heading reveal (visible unlocked headings) ── */
+  try {
+    if (unlocked && !reduced && 'IntersectionObserver' in window) {
+      const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
+      const scramble = el => {
+        if (el.getAttribute('data-scrambled')) return;
+        el.setAttribute('data-scrambled', '1');
+        const nodes = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && node.nodeValue.trim()) nodes.push({ node: node, orig: node.nodeValue });
+        }
+        if (!nodes.length) return;
+        const start = performance.now();
+        const dur = 760;
+        const step = now => {
+          const t = Math.min(1, (now - start) / dur);
+          for (const item of nodes) {
+            const len = item.orig.length;
+            let out = '';
+            for (let i = 0; i < len; i++) {
+              const ch = item.orig[i];
+              if (/\s/.test(ch)) { out += ch; continue; }
+              const revealAt = (i / Math.max(1, len)) * 0.75;
+              if (t >= revealAt + 0.25) out += ch;
+              else if (t >= revealAt) out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+              else out += ch;
+            }
+            item.node.nodeValue = out;
+          }
+          if (t < 1) requestAnimationFrame(step);
+          else nodes.forEach(n => { n.node.nodeValue = n.orig; });
+        };
+        requestAnimationFrame(step);
+      };
+      const io = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          scramble(en.target);
+          io.unobserve(en.target);
+        }
+      }, { threshold: 0.3 });
+      $$('[data-scramble]').forEach(el => io.observe(el));
+    }
+  } catch (e) { }
 
   /* ── readiness trace checklist ───────────────────────────── */
   const checks = { manifest: false, loader: false, sha: false };
@@ -77,19 +153,6 @@
         if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false);
       });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-    }
-  } catch (e) { }
-
-  /* ── arrival via provider (soft gate, query param is cosmetic) ── */
-  try {
-    const viaRaw = String(new URLSearchParams(window.location.search).get('via') || '').toLowerCase();
-    const viaName = /^(boostellar|booststellar|bstlar)$/.test(viaRaw) ? 'BoostStellar'
-      : /^loot/.test(viaRaw) ? 'LootLabs' : '';
-    if (viaName) {
-      setText('#via-text', 'Thanks for supporting KRYNEX via ' + viaName + ' — your signed Loader is ready below.');
-      document.body.classList.add('via-arrival');
-      const banner = $('#via-banner');
-      if (banner) banner.setAttribute('data-via', viaName === 'BoostStellar' ? 'booststellar' : 'lootlabs');
     }
   } catch (e) { }
 
@@ -237,7 +300,9 @@
     }
   } catch (e) { }
 
-  if (reduced) markCheck('loader');
-  loadLoaderSize();
-  loadManifest();
+  if (unlocked) {
+    if (reduced) markCheck('loader');
+    loadLoaderSize();
+    loadManifest();
+  }
 })();

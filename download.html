@@ -10,9 +10,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="styles.css?v=9" />
+<link rel="stylesheet" href="styles.css?v=10" />
 </head>
-<body class="page-download">
+<body class="page-download locked">
 
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
@@ -38,7 +38,7 @@
     <a href="index.html#faq">FAQ</a>
   </nav>
   <div class="nav-cta">
-    <a class="btn ghost sm" href="gate.html">Access page</a>
+    <a class="btn ghost sm" href="gate.html">Access tasks</a>
   </div>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -46,135 +46,161 @@
 </header>
 
 <main class="sub-main" id="dl-main">
-  <section class="dl-hero-head">
-    <div class="eyebrow"><span class="live-dot"></span> Download page <span class="dot-sep">·</span> <span id="dl-hero-version">Signed KRYNEX V2.3.3</span></div>
-    <h1>Download the <span class="grad">KRYNEX Loader</span>.</h1>
-    <p class="lead">You made it to the download page. <b>KrynexLoader.exe</b> is the single file you need — it verifies the signed release and installs the newest KRYNEX build for you.</p>
+
+  <section class="dl-locked" id="dl-locked">
+    <div class="dl-lock-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14v2.5"/></svg>
+      <i class="dl-lock-ping"></i>
+    </div>
+    <div class="eyebrow"><span class="live-dot"></span> Download page locked <span class="dot-sep">·</span> Unlock link required</div>
+    <h1 data-scramble>Download is <span class="grad">locked.</span></h1>
+    <p class="lead">This page opens only through a valid private unlock link from the access tasks. There is no direct link on the main site.</p>
+    <p class="dl-lock-reason" id="dl-lock-reason">No unlock link found — complete the three access tasks to generate your private link.</p>
+    <div class="cta-row">
+      <a class="btn primary big" href="gate.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+        Start the 3 access tasks
+      </a>
+      <a class="btn ghost big" href="index.html">Back to site</a>
+    </div>
+    <ol class="lock-steps">
+      <li><span>1</span>Patch the Luau line</li>
+      <li><span>2</span>Charge the link</li>
+      <li><span>3</span>Align the unlock key</li>
+    </ol>
   </section>
 
-  <div class="via-banner" id="via-banner" role="status">
-    <span class="via-dot" aria-hidden="true"></span>
-    <p id="via-text">Download unlocked — thanks for supporting KRYNEX. The signed Loader is ready below.</p>
-  </div>
+  <div id="dl-content" hidden>
+    <section class="dl-hero-head">
+      <div class="eyebrow"><span class="live-dot"></span> Download unlocked <span class="dot-sep">·</span> <span id="dl-hero-version">Signed KRYNEX V2.3.3</span></div>
+      <h1 data-scramble>Download the <span class="grad">KRYNEX Loader</span>.</h1>
+      <p class="lead">Your private unlock link was accepted. <b>KrynexLoader.exe</b> is the single file you need — it verifies the signed release and installs the newest KRYNEX build for you.</p>
+    </section>
 
-  <section class="dl-hero">
-    <div class="dl-hero-main">
-      <div class="dl-window-bar"><i></i><i></i><i></i><span>KrynexLoader.exe</span><b id="dl-win-badge">official</b></div>
-      <div class="dl-hero-body">
-        <div class="dl-file-row">
-          <div class="dl-file-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+    <div class="via-banner" id="via-banner" role="status">
+      <span class="via-dot" aria-hidden="true"></span>
+      <p id="via-text">Unlock link verified — your signed Loader is ready below.</p>
+    </div>
+
+    <section class="dl-hero">
+      <div class="dl-hero-main">
+        <div class="dl-window-bar"><i></i><i></i><i></i><span>KrynexLoader.exe</span><b id="dl-win-badge">official</b></div>
+        <div class="dl-hero-body">
+          <div class="dl-file-row">
+            <div class="dl-file-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+            </div>
+            <div>
+              <h2 class="dl-title">KRYNEX Loader</h2>
+              <p class="dl-filename">KrynexLoader.exe <span class="dot-sep">·</span> <span id="dl-size">~100 KB</span> <span class="dot-sep">·</span> Windows x64</p>
+            </div>
+            <span class="pill rec" id="dl-pill">Signed</span>
           </div>
+          <p class="dl-desc">A tiny always-updated launcher that reads the signed release manifest, checks WebView2 Runtime, downloads the newest KRYNEX build from the official release channel, verifies its SHA-256 and installs it per-user — then opens KRYNEX. No admin prompt needed unless Windows asks for the runtime installer.</p>
+          <ul class="ticks two-col">
+            <li>Checks <b>WebView2 Runtime</b> and offers Microsoft's official runtime if missing</li>
+            <li>Verifies the <b>RSA-3072 signed manifest</b> and the package SHA-256</li>
+            <li>Installs to <b>%LOCALAPPDATA%\Programs\KRYNEX</b> with Start Menu &amp; Desktop shortcuts</li>
+            <li>Staged updates — never launches an outdated copy</li>
+            <li>Live speed, size, stage and progress for every download</li>
+            <li>Re-running it later updates KRYNEX to the newest signed build</li>
+          </ul>
+          <div class="dl-actions">
+            <a class="btn primary big dl-download-btn" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe" id="dl-main-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+              Download KrynexLoader.exe
+            </a>
+            <button class="btn ghost big" id="copy-sha-btn" type="button" data-sha="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Copy SHA-256
+            </button>
+          </div>
+          <div class="dl-quick" aria-live="polite">
+            <div><span>Current version</span><b id="dl-version">V2.3.3</b></div>
+            <div><span>Published</span><b id="dl-date">—</b></div>
+            <div><span>Package</span><b id="dl-package">—</b></div>
+          </div>
+          <div class="dl-verify" id="dl-verify" aria-live="polite">
+            <div class="dv-head"><span>Release readiness</span><b id="dl-verify-state">checking…</b></div>
+            <div class="dv-bar" aria-hidden="true"><i id="dl-verify-bar"></i></div>
+            <ul class="dv-list">
+              <li data-check="1"><i></i>Signed manifest reachable (RSA-3072)</li>
+              <li data-check="2"><i></i>Loader file measured over Range</li>
+              <li data-check="3"><i></i>Release SHA-256 loaded and copy-ready</li>
+              <li data-check="4"><i></i>Ready for Windows x64</li>
+            </ul>
+          </div>
+          <p class="dl-fine">If Windows SmartScreen appears for the Loader, choose <b>More info → Run anyway</b>. Only run a Loader downloaded from this page. <span id="copy-note" class="copy-note" aria-live="polite"></span></p>
+        </div>
+      </div>
+
+      <aside class="dl-flow" aria-label="What happens next">
+        <div class="eyebrow">What happens next</div>
+        <ol class="flow">
+          <li><span>1</span><div><b>Run KrynexLoader.exe</b><small>No installer wizard. It opens a compact live progress window.</small></div></li>
+          <li><span>2</span><div><b>Runtime check</b><small>If WebView2 is missing, it asks once and downloads Microsoft's official installer.</small></div></li>
+          <li><span>3</span><div><b>Signed release check</b><small>Fetches manifest.json, verifies the owner signature and checks the installed version.</small></div></li>
+          <li><span>4</span><div><b>Verified install</b><small>Downloads only when changed, verifies SHA-256, installs per-user and launches KRYNEX.</small></div></li>
+        </ol>
+        <div class="flow-note">
+          <span class="live-dot"></span>
+          <p>After the first install, KRYNEX updates itself. New releases show a live update screen, restart into the new version and open <b>What's New?</b>.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="dl-support">
+      <div>
+        <div class="eyebrow">Need a fresh link?</div>
+        <h2>Unlock links last 30 minutes.</h2>
+        <p>If your private link expired or you want to run the challenge again, the three access tasks take under a minute.</p>
+      </div>
+      <a class="btn ghost big" href="gate.html">Open access tasks</a>
+    </section>
+
+    <section class="section compact" id="release">
+      <div class="section-head">
+        <div class="eyebrow">Signed release channel</div>
+        <h2 data-scramble>Live from <span class="grad">manifest.json</span></h2>
+      </div>
+      <div class="release-panel">
+        <div class="rp-head">
           <div>
-            <h2 class="dl-title">KRYNEX Loader</h2>
-            <p class="dl-filename">KrynexLoader.exe <span class="dot-sep">·</span> <span id="dl-size">~100 KB</span> <span class="dot-sep">·</span> Windows x64</p>
+            <div class="eyebrow">Current release</div>
+            <h3 id="rp-version">KRYNEX V2.3.3</h3>
           </div>
-          <span class="pill rec" id="dl-pill">Signed</span>
+          <div class="rp-badges">
+            <span class="chip" id="rp-state">Verified</span>
+            <span class="chip">RSA-3072</span>
+            <span class="chip">SHA-256</span>
+          </div>
         </div>
-        <p class="dl-desc">A tiny always-updated launcher that reads the signed release manifest, checks WebView2 Runtime, downloads the newest KRYNEX build from the official release channel, verifies its SHA-256 and installs it per-user — then opens KRYNEX. No admin prompt needed unless Windows asks for the runtime installer.</p>
-        <ul class="ticks two-col">
-          <li>Checks <b>WebView2 Runtime</b> and offers Microsoft's official runtime if missing</li>
-          <li>Verifies the <b>RSA-3072 signed manifest</b> and the package SHA-256</li>
-          <li>Installs to <b>%LOCALAPPDATA%\Programs\KRYNEX</b> with Start Menu &amp; Desktop shortcuts</li>
-          <li>Staged updates — never launches an outdated copy</li>
-          <li>Live speed, size, stage and progress for every download</li>
-          <li>Re-running it later updates KRYNEX to the newest signed build</li>
-        </ul>
-        <div class="dl-actions">
-          <a class="btn primary big dl-download-btn" href="downloads/KrynexLoader.exe" download="KrynexLoader.exe" id="dl-main-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
-            Download KrynexLoader.exe
-          </a>
-          <button class="btn ghost big" id="copy-sha-btn" type="button" data-sha="">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-            Copy SHA-256
-          </button>
+        <div class="rp-body">
+          <div>
+            <div class="rp-label">What changed</div>
+            <ul class="notes" id="rp-notes">
+              <li>Loading signed release notes…</li>
+            </ul>
+          </div>
+          <div class="rp-facts">
+            <div><span>Published</span><code id="rp-date">—</code></div>
+            <div><span>Package size</span><code id="rp-size">—</code></div>
+            <div><span>Release package</span><code class="break" id="rp-url">—</code></div>
+            <div><span>SHA-256</span><code class="break" id="rp-sha">—</code></div>
+          </div>
         </div>
-        <div class="dl-quick" aria-live="polite">
-          <div><span>Current version</span><b id="dl-version">V2.3.3</b></div>
-          <div><span>Published</span><b id="dl-date">—</b></div>
-          <div><span>Package</span><b id="dl-package">—</b></div>
-        </div>
-        <div class="dl-verify" id="dl-verify" aria-live="polite">
-          <div class="dv-head"><span>Release readiness</span><b id="dl-verify-state">checking…</b></div>
-          <div class="dv-bar" aria-hidden="true"><i id="dl-verify-bar"></i></div>
-          <ul class="dv-list">
-            <li data-check="1"><i></i>Signed manifest reachable (RSA-3072)</li>
-            <li data-check="2"><i></i>Loader file measured over Range</li>
-            <li data-check="3"><i></i>Release SHA-256 loaded and copy-ready</li>
-            <li data-check="4"><i></i>Ready for Windows x64</li>
-          </ul>
-        </div>
-        <p class="dl-fine">If Windows SmartScreen appears for the Loader, choose <b>More info → Run anyway</b>. Only run a Loader downloaded from this page. <span id="copy-note" class="copy-note" aria-live="polite"></span></p>
+        <div class="rp-foot" id="rp-status">Loading live manifest…</div>
       </div>
-    </div>
+    </section>
 
-    <aside class="dl-flow" aria-label="What happens next">
-      <div class="eyebrow">What happens next</div>
-      <ol class="flow">
-        <li><span>1</span><div><b>Run KrynexLoader.exe</b><small>No installer wizard. It opens a compact live progress window.</small></div></li>
-        <li><span>2</span><div><b>Runtime check</b><small>If WebView2 is missing, it asks once and downloads Microsoft's official installer.</small></div></li>
-        <li><span>3</span><div><b>Signed release check</b><small>Fetches manifest.json, verifies the owner signature and checks the installed version.</small></div></li>
-        <li><span>4</span><div><b>Verified install</b><small>Downloads only when changed, verifies SHA-256, installs per-user and launches KRYNEX.</small></div></li>
-      </ol>
-      <div class="flow-note">
-        <span class="live-dot"></span>
-        <p>After the first install, KRYNEX updates itself. New releases show a live update screen, restart into the new version and open <b>What's New?</b>.</p>
+    <section class="section compact">
+      <div class="trust-grid three">
+        <div class="trust-card"><b>01</b><h3>Signed before shipped</h3><p>Every release URL, SHA-256 and note is covered by the publisher's RSA-3072 signature. The Loader refuses a manifest that fails verification.</p></div>
+        <div class="trust-card"><b>02</b><h3>Hash-checked file</h3><p>After downloading KrynexLoader.exe you can check its SHA-256 locally against the value you recorded or compare it with the release manifest data.</p></div>
+        <div class="trust-card"><b>03</b><h3>No gate inside the binary</h3><p>The access tasks live only on this website. They never touch the loader, the release package or self-updates.</p></div>
       </div>
-    </aside>
-  </section>
-
-  <section class="dl-support">
-    <div>
-      <div class="eyebrow">Support KRYNEX</div>
-      <h2>Got the Loader from a direct link?</h2>
-      <p>The <b>BoostStellar</b> and <b>LootLabs</b> access gate is how most downloads support development. It is a soft gate — no DRM, same signed files.</p>
-    </div>
-    <a class="btn ghost big" href="gate.html">Open the access page</a>
-  </section>
-
-  <section class="section compact" id="release">
-    <div class="section-head">
-      <div class="eyebrow">Signed release channel</div>
-      <h2>Live from <span class="grad">manifest.json</span></h2>
-    </div>
-    <div class="release-panel">
-      <div class="rp-head">
-        <div>
-          <div class="eyebrow">Current release</div>
-          <h3 id="rp-version">KRYNEX V2.3.3</h3>
-        </div>
-        <div class="rp-badges">
-          <span class="chip" id="rp-state">Verified</span>
-          <span class="chip">RSA-3072</span>
-          <span class="chip">SHA-256</span>
-        </div>
-      </div>
-      <div class="rp-body">
-        <div>
-          <div class="rp-label">What changed</div>
-          <ul class="notes" id="rp-notes">
-            <li>Loading signed release notes…</li>
-          </ul>
-        </div>
-        <div class="rp-facts">
-          <div><span>Published</span><code id="rp-date">—</code></div>
-          <div><span>Package size</span><code id="rp-size">—</code></div>
-          <div><span>Release package</span><code class="break" id="rp-url">—</code></div>
-          <div><span>SHA-256</span><code class="break" id="rp-sha">—</code></div>
-        </div>
-      </div>
-      <div class="rp-foot" id="rp-status">Loading live manifest…</div>
-    </div>
-  </section>
-
-  <section class="section compact">
-    <div class="trust-grid three">
-      <div class="trust-card"><b>01</b><h3>Signed before shipped</h3><p>Every release URL, SHA-256 and note is covered by the publisher's RSA-3072 signature. The Loader refuses a manifest that fails verification.</p></div>
-      <div class="trust-card"><b>02</b><h3>Hash-checked file</h3><p>After downloading KrynexLoader.exe you can check its SHA-256 locally against the value you recorded or compare it with the release manifest data.</p></div>
-      <div class="trust-card"><b>03</b><h3>No gate inside the binary</h3><p>The BoostStellar / LootLabs gate lives only on this website. It never touches the loader, the release package or self-updates.</p></div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer class="footer">
@@ -182,9 +208,10 @@
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.6v6.1L15.2 4h5.5l-7 8 7.6 8h-5.7l-4.5-5.2L9.1 16v4H4.5z" fill="currentColor"/></svg>
     <span>KRYNEX</span>
   </div>
-  <p>KRYNEX download page · <a href="index.html">home</a> · <a href="gate.html">access gate</a> · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
+  <p>KRYNEX download page · access requires a valid unlock link · <a href="index.html">home</a> · <a href="gate.html">access tasks</a> · <a href="manifest.json">manifest.json</a> · <a href="updates.json">updates.json</a></p>
 </footer>
 
-<script src="download.js?v=9"></script>
+<script src="unlock.js?v=10"></script>
+<script src="download.js?v=10"></script>
 </body>
 </html>
