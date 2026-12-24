@@ -795,8 +795,8 @@ button { font: inherit; color: inherit; }
 .slot-row.shake { animation: shakeX .35s ease; }
 .slot-row.valid { border-color: rgba(52, 211, 153, .45); background: rgba(52, 211, 153, .045); }
 .slot { display: inline-flex; align-items: center; justify-content: center; min-width: 78px; height: 36px; padding: 0 12px; border-radius: 9px; border: 1px dashed var(--line-2); background: rgba(255, 255, 255, .02); font: 600 12px var(--mono); color: var(--txt-2); cursor: pointer; transition: transform .15s, border-color .2s, background .2s; }
-.slot.empty { flex: 1 1 64px; color: var(--txt-3); }
-.slot.empty i { font-style: normal; opacity: .5; }
+.slot.empty { flex: 1 1 64px; color: var(--txt-2); }
+.slot.empty i { font-style: normal; opacity: .75; }
 .slot.filled { border-style: solid; border-color: rgba(139, 92, 246, .45); background: rgba(139, 92, 246, .1); color: var(--txt); }
 .slot.filled:hover { border-color: var(--acc-2); background: rgba(139, 92, 246, .18); transform: translateY(-1px); }
 .slot:disabled { cursor: default; opacity: .8; }
@@ -859,7 +859,7 @@ button { font: inherit; color: inherit; }
 .line-ref code { font: 600 12.5px/1.5 var(--mono); color: var(--txt); white-space: normal; overflow-wrap: anywhere; }
 .line-ref code span { display: inline; }
 .token-btn.wrong { border-color: rgba(248, 113, 113, .7); background: rgba(248, 113, 113, .14); color: #fca5a5; animation: shakeX .32s ease; }
-.slot.empty em { font: 600 8.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .62; font-style: normal; }
+.slot.empty em { font: 600 8.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .9; color: var(--txt-2); font-style: normal; }
 .slot.empty i { opacity: .38; font-size: 10px; }
 .token-btn.hinted { animation: tokenHint 1s ease-in-out infinite; border-color: var(--acc-3); background: rgba(139, 92, 246, .24); }
 .token-btn.used { pointer-events: none; }
@@ -921,3 +921,13 @@ button { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   .fx-canvas, .bg-beam, .st-scan, .am-scan { display: none; }
 }
+
+/* v13: clean title reveals + smooth rotating phrase (no glyph glitch) */
+[data-reveal].reveal-prep { opacity: 0; transform: translateY(18px); transition: opacity .75s cubic-bezier(.2, .65, .25, 1), transform .75s cubic-bezier(.2, .65, .25, 1); will-change: opacity, transform; }
+[data-reveal].reveal-prep.in { opacity: 1; transform: none; }
+.rot-swap { display: inline-block; transition: opacity .3s ease, transform .3s ease, filter .3s ease; }
+.rot-swap.out { opacity: 0; transform: translateY(8px); filter: blur(2px); }
+[data-words][data-words-ready] .w { display: inline-block; opacity: 0; transform: translateY(8px); filter: none; transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 22ms + 30ms); }
+[data-words][data-words-ready].in .w { opacity: 1; transform: none; filter: none; animation: none; }
+.kinetic-line .kt { animation: ktWave 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * 46ms); }
+@keyframes ktWave { 0%, 100% { transform: translateY(0) scale(1); color: #c4b5fd; text-shadow: 0 0 0 rgba(167, 139, 250, 0); } 50% { transform: translateY(-3px) scale(1.025); color: #f2eeff; text-shadow: 0 0 10px rgba(167, 139, 250, .35); } }

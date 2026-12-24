@@ -112,56 +112,25 @@
     }
   } catch (e) { }
 
-  /* ── scramble heading reveal ────────────────────────────── */
-  const scrambleEl = el => {
-    if (!el || el.getAttribute('data-scrambling') === '1') return;
-    const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
-    const nodes = [];
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (node.nodeValue && node.nodeValue.trim()) nodes.push({ node: node, orig: node.nodeValue });
-    }
-    if (!nodes.length) return;
-    el.setAttribute('data-scrambling', '1');
-    el.setAttribute('data-scrambled', '1');
-    const start = performance.now();
-    const dur = 760;
-    const step = now => {
-      const t = Math.min(1, (now - start) / dur);
-      for (const item of nodes) {
-        const len = item.orig.length;
-        let out = '';
-        for (let i = 0; i < len; i++) {
-          const ch = item.orig[i];
-          if (/\s/.test(ch)) { out += ch; continue; }
-          const revealAt = (i / Math.max(1, len)) * 0.75;
-          if (t >= revealAt + 0.25) out += ch;
-          else if (t >= revealAt) out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          else out += ch;
-        }
-        item.node.nodeValue = out;
-      }
-      if (t < 1) requestAnimationFrame(step);
-      else {
-        nodes.forEach(n => { n.node.nodeValue = n.orig; });
-        el.removeAttribute('data-scrambling');
-      }
-    };
-    requestAnimationFrame(step);
-  };
+  /* heading reveal: clean fade-up when a heading enters the viewport */
   try {
+    $$('[data-reveal]').forEach(el => el.classList.add('reveal-prep'));
+    const revealEl = el => {
+      if (!el || el.classList.contains('in')) return;
+      el.classList.add('in');
+    };
     if ('IntersectionObserver' in window) {
       const sio = new IntersectionObserver(entries => {
         for (const en of entries) {
           if (!en.isIntersecting) continue;
-          scrambleEl(en.target);
           sio.unobserve(en.target);
+          const el = en.target;
+          requestAnimationFrame(() => requestAnimationFrame(() => revealEl(el)));
         }
-      }, { threshold: 0.3 });
-      $$('[data-scramble]').forEach(el => sio.observe(el));
+      }, { threshold: 0.12 });
+      $$('[data-reveal]').forEach(el => sio.observe(el));
     } else {
-      $$('[data-scramble]').forEach(el => scrambleEl(el));
+      $$('[data-reveal]').forEach(revealEl);
     }
   } catch (e) { }
 
@@ -672,8 +641,8 @@
         unlockedPanel.classList.add('open');
         try {
           revealWordsNow(unlockedPanel);
-          const h2 = unlockedPanel.querySelector('[data-scramble]');
-          if (h2) scrambleEl(h2);
+          const h2 = unlockedPanel.querySelector('[data-reveal]');
+          if (h2) h2.classList.add('in');
         } catch (e) { }
         try { unlockedPanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
       }

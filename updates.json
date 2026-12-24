@@ -2,7 +2,7 @@
     "schema":  1,
     "version":  "2.3.4",
     "name":  "KRYNEX V2.3.4",
-    "publishedAt":  "2026-12-24T23:02:53Z",
+    "publishedAt":  "2026-12-24T23:16:41Z",
     "notes":  [
                   "Website refresh: unobvious text motion is now always on - kinetic waving headline strip, looping Luau typer, animated terminal, moving gradient headings, pipeline marquee and word-by-word reveals",
                   "Website access tasks reworked: Task 1 now shows the target Luau line and guides the tokens in order, Task 2 is a simple 10-tap charge core with no timing pressure, Task 3 keeps the pulse memory challenge",

@@ -707,47 +707,9 @@
     }
   } catch (e) { }
 
-  /* ── text motion: scramble headings, rotating headline, count-up stats, feed typer ── */
+  /* ── text motion: clean heading reveals, rotating headline, count-up stats, feed typer ── */
   try {
-    const GLYPHS = '!<>-_\\/[]{}=+*^?#01ABCDEF';
-    const scrambleEl = (el, duration) => {
-      if (!el || reduced || el.getAttribute('data-scrambling') === '1') return;
-      const nodes = [];
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-      let node;
-      while ((node = walker.nextNode())) {
-        if (node.nodeValue && node.nodeValue.trim()) nodes.push({ node: node, orig: node.nodeValue });
-      }
-      if (!nodes.length) return;
-      el.setAttribute('data-scrambling', '1');
-      const dur = duration || 720;
-      const start = performance.now();
-      const step = now => {
-        const t = Math.min(1, (now - start) / dur);
-        for (const item of nodes) {
-          const len = item.orig.length;
-          let out = '';
-          for (let i = 0; i < len; i++) {
-            const ch = item.orig[i];
-            if (/\s/.test(ch)) { out += ch; continue; }
-            const revealAt = (i / Math.max(1, len)) * 0.72;
-            if (t >= revealAt + 0.28) out += ch;
-            else if (t >= revealAt) out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-            else out += ch;
-          }
-          item.node.nodeValue = out;
-        }
-        if (t < 1) requestAnimationFrame(step);
-        else {
-          nodes.forEach(n => { n.node.nodeValue = n.orig; });
-          el.removeAttribute('data-scrambling');
-          el.setAttribute('data-scrambled', '1');
-        }
-      };
-      requestAnimationFrame(step);
-    };
-
-    /* kinetic text strip: every letter waves continuously on load */
+/* kinetic text strip: every letter waves continuously on load */
     $$('.kinetic-line').forEach(el => {
       const txt = String(el.textContent || '').trim();
       if (!txt) return;
@@ -797,16 +759,18 @@
       return wi;
     };
     if (!reduced) $$('[data-words]').forEach(wrapWords);
+    $$('[data-reveal]').forEach(el => el.classList.add('reveal-prep'));
 
     if (!reduced && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
+      const rio = new IntersectionObserver(entries => {
         for (const en of entries) {
           if (!en.isIntersecting) continue;
-          scrambleEl(en.target, 720);
-          io.unobserve(en.target);
+          const el = en.target;
+          rio.unobserve(el);
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
         }
-      }, { threshold: 0.35 });
-      $$('[data-scramble]').forEach(el => io.observe(el));
+      }, { threshold: 0.12 });
+      $$('[data-reveal]').forEach(el => rio.observe(el));
 
       const wio = new IntersectionObserver(entries => {
         for (const en of entries) {
@@ -818,34 +782,25 @@
       $$('[data-words][data-words-ready]').forEach(el => wio.observe(el));
     } else {
       $$('[data-words][data-words-ready]').forEach(el => el.classList.add('in'));
+      $$('[data-reveal]').forEach(el => el.classList.add('in'));
     }
 
     if (!reduced && 'IntersectionObserver' in window) {
-      /* rotating gradient headline word with scramble transitions */
+      /* rotating gradient headline phrase with a clean fade/slide swap */
       const rot = $('[data-rotate]');
       if (rot) {
         const words = String(rot.getAttribute('data-rotate') || '').split('|').map(s => s.trim()).filter(Boolean);
         if (words.length > 1) {
           let ri = 0, busy = false;
-          const show = (text) => {
-            rot.textContent = text;
+          rot.classList.add('rot-swap');
+          const show = text => {
             busy = true;
-            const nodes = [{ node: rot.firstChild, orig: text }];
-            if (!nodes[0].node) { busy = false; return; }
-            const dur = 520, start = performance.now();
-            const step = now => {
-              const t = Math.min(1, (now - start) / dur);
-              let out = '';
-              for (let i = 0; i < text.length; i++) {
-                const ch = text[i];
-                if (ch === ' ') { out += ch; continue; }
-                out += t >= (i / Math.max(1, text.length)) * 0.7 + 0.3 ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-              }
-              rot.textContent = out;
-              if (t < 1) requestAnimationFrame(step);
-              else { rot.textContent = text; busy = false; }
-            };
-            requestAnimationFrame(step);
+            rot.classList.add('out');
+            setTimeout(() => {
+              rot.textContent = text;
+              rot.classList.remove('out');
+              setTimeout(() => { busy = false; }, 520);
+            }, 260);
           };
           setInterval(() => {
             if (document.hidden || busy) return;
