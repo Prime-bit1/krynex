@@ -2,10 +2,10 @@
     "schema":  2,
     "version":  "2.3.4",
     "name":  "KRYNEX V2.3.4",
-    "publishedAt":  "2026-12-24T23:01:43Z",
-    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.4.exe?sha256=8ab551df97c04230",
+    "publishedAt":  "2026-12-24T23:02:53Z",
+    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.4.exe?sha256=fb86698b4159761f",
     "size":  8858112,
-    "sha256":  "8ab551df97c042303ad41eb3218d657eaf580665978cc5a9ed5b5f1972109211",
+    "sha256":  "fb86698b4159761ff7c8e3c2afaf90a314383f92dfcf28a238a60161fc0cd51d",
     "notes":  [
                   "Website refresh: unobvious text motion is now always on - kinetic waving headline strip, looping Luau typer, animated terminal, moving gradient headings, pipeline marquee and word-by-word reveals",
                   "Website access tasks reworked: Task 1 now shows the target Luau line and guides the tokens in order, Task 2 is a simple 10-tap charge core with no timing pressure, Task 3 keeps the pulse memory challenge",
@@ -13,7 +13,7 @@
                   "KrynexLoader.exe now asks for the one-time activation code on first run, verifies its HMAC signature, records it as spent for the current user and refuses any second use",
                   "Everything from V2.3.3 stays: stable executor startup/heartbeat, signed self-updates with What\u0027s New, and one signed KrynexLoader.exe download"
               ],
-    "signature":  "sIhYqFTuG1WuexxOjrGGbXTZ+knzU96jdWCLiRqMZqN2LAobbFvPVszf+qPDNz6UsCSTY3rPRqKN7Ex0nfQLYmzDuhnFY1si3ZtqJ0RpdRhoIVncPIg+1PxW5Ju780p7OG7VjA30B5fqeH1griSYEGqjYkkIYrMmCar1iaY2NRetdefPFsvU9qKEvGvLCMWdRNEpYMIOWkrItnciVyNagjIq0ZoK4RvzR3SA1qxr/07hByZ1zmAMxtxkbPTkZyrnmTxicTM+tMLS5zfcwQ8Mpwv2PXbepn+ov7T7JgmGsXyMLDx7UaLOlu/m67YeHNoacI4TmKbID45d6DtK8Urk1pYUqpWzDhLvIp7Tal1qI+9KGZQoyOx6LDnJr7flmDWyeTV+p+h6pKYHxkV4/oy4qmkIItgvUcr35qE824dSLYXdpUmWv8oB8A+6f8DzS3iHljNwwMlPCWrEjQrLhxmglIymzLZc9Bo4WCwIvaxo07WOefjUkdS2A2HrxVHts1pD",
+    "signature":  "qvAPhl4qdXGlR8rDXUrvLEKsJ590/QLQ0UWUuaqdFCy6zyaKlw2uvzUb8kzlNNFN4uP+V/Gohqe682kJgROK91XgpZ1ODgdyPoWXM5vjavfBFPjrXauFPj2PY/sgyU0Azh2U/FXwbXyOtPsX3ELvdZDjKmHnH2diafB8OkoQCNDl9leGNcqFowPcQrHT2p/ysJKUXJCiy5wtPyFExYcNxGBGUQzhKaBWwDM2Vhu8vdoDZFzDREX1W2qmrQWW5c+NgmdVKOEo1h0wpJfVivDKoQaQXqpSqRcjxoSvU5rlbNagxhWp/xzVBwdxXAW1SmcN5qZifobt2+FtrfLgI6C6lMLZHn1nBRFcfG5HMCt7QF7/6IgIT770yQpxLv7iWl5M5H/wwNzRZMnsGAnAa92SsTy2DwdIkeyDFe4rCH+4g8TaGpNBi/vV5lJ1P8I+fVgZOLB0S4wgPo/+Hwr4kcbk9cBnpRcXguT0STSH1HYneOCimaQivwqMTvVw2LjgW+K2",
     "signer":  "KRYNEX Publisher",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
     "site":  "https://prime-bit1.github.io/krynex/"

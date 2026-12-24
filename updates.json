@@ -2,7 +2,7 @@
     "schema":  1,
     "version":  "2.3.4",
     "name":  "KRYNEX V2.3.4",
-    "publishedAt":  "2026-12-24T23:01:43Z",
+    "publishedAt":  "2026-12-24T23:02:53Z",
     "notes":  [
                   "Website refresh: unobvious text motion is now always on - kinetic waving headline strip, looping Luau typer, animated terminal, moving gradient headings, pipeline marquee and word-by-word reveals",
                   "Website access tasks reworked: Task 1 now shows the target Luau line and guides the tokens in order, Task 2 is a simple 10-tap charge core with no timing pressure, Task 3 keeps the pulse memory challenge",
@@ -11,8 +11,8 @@
                   "Everything from V2.3.3 stays: stable executor startup/heartbeat, signed self-updates with What\u0027s New, and one signed KrynexLoader.exe download"
               ],
     "site":  "https://prime-bit1.github.io/krynex/",
-    "download":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.4.exe?sha256=8ab551df97c04230",
+    "download":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.4.exe?sha256=fb86698b4159761f",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
-    "sha256":  "8ab551df97c042303ad41eb3218d657eaf580665978cc5a9ed5b5f1972109211",
+    "sha256":  "fb86698b4159761ff7c8e3c2afaf90a314383f92dfcf28a238a60161fc0cd51d",
     "size":  8858112
 }
