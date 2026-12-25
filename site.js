@@ -851,6 +851,22 @@
     makeRichTyper($('#feed-typer'), feedLines, { type: 30, erase: 12, hold: 1500, gap: 260 });
   } catch (e) { }
 
+  /* Discord server section: shows when discord.json has an invite URL */
+  async function loadDiscord() {
+    try {
+      const res = await fetch('discord.json?v=14', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const invite = String(data && data.invite || '').trim();
+      if (!/^https:\/\/(discord\.gg\/|discord\.com\/invite\/)[A-Za-z0-9-]+$/.test(invite)) return;
+      $$('[data-discord-link]').forEach(a => { a.href = invite; });
+      $$('[data-discord-nav]').forEach(a => { a.hidden = false; });
+      const sec = $('#community');
+      if (sec) sec.hidden = false;
+    } catch (e) { }
+  }
+
   loadLoaderSize();
   loadManifest();
+  loadDiscord();
 })();
