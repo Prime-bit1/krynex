@@ -1,18 +1,20 @@
 {
     "schema":  1,
-    "version":  "2.3.4",
-    "name":  "KRYNEX V2.3.4",
-    "publishedAt":  "2026-12-24T23:16:41Z",
+    "version":  "2.3.5",
+    "name":  "KRYNEX V2.3.5",
+    "publishedAt":  "2026-12-25T21:17:21Z",
     "notes":  [
-                  "Website refresh: unobvious text motion is now always on - kinetic waving headline strip, looping Luau typer, animated terminal, moving gradient headings, pipeline marquee and word-by-word reveals",
-                  "Website access tasks reworked: Task 1 now shows the target Luau line and guides the tokens in order, Task 2 is a simple 10-tap charge core with no timing pressure, Task 3 keeps the pulse memory challenge",
-                  "One-time activation code: completing the three tasks generates a single-use KRX code alongside the private 30-minute download link",
-                  "KrynexLoader.exe now asks for the one-time activation code on first run, verifies its HMAC signature, records it as spent for the current user and refuses any second use",
-                  "Everything from V2.3.3 stays: stable executor startup/heartbeat, signed self-updates with What\u0027s New, and one signed KrynexLoader.exe download"
+                  "Injection is now verified, not assumed: remote LoadLibraryW/DllMain return codes are checked (including dead-thread codes like 0xC000071C), so a blocked or rejected attach reports a real failure instead of a false \"loaded\"",
+                  "Attach fails fast and truthfully: waits up to 30 seconds for the core pipe, checks whether the client is still alive, and reports whether the core never answered (Resolve failed or blocked) or the client exited",
+                  "Execution wait increased from 15s to 30s with a precise error message when the Luau hook sees no tick - no more unexplained \"15 seconds\" failure during game load or pause",
+                  "Execute log lines now include the core reply message so the UI shows exactly what happened",
+                  "Current Roblox client 0.751.0 / version-52ce6b53b208434f verified end-to-end on the unprotected DLL: attach, resolve, capability bypass, scheduler heartbeat and full Blade Ball v6.1 input-only script run in ~0.6s",
+                  "Blade Ball hub script source now ships v6.1 input-only (the v6.0 self-disabling SIGNED toast is gone)",
+                  "Everything from V2.3.4 stays: site refresh, activation gate, signed self-updates and 24/7 bots"
               ],
     "site":  "https://prime-bit1.github.io/krynex/",
-    "download":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.4.exe?sha256=fb86698b4159761f",
+    "download":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.5.exe?sha256=c4a94a7bb1bb88dd",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
-    "sha256":  "fb86698b4159761ff7c8e3c2afaf90a314383f92dfcf28a238a60161fc0cd51d",
-    "size":  8858112
+    "sha256":  "c4a94a7bb1bb88ddf3f16f37ebe2db0b374e17586ef264481b363857084cbf2e",
+    "size":  8862208
 }

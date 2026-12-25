@@ -1,19 +1,21 @@
 {
     "schema":  2,
-    "version":  "2.3.4",
-    "name":  "KRYNEX V2.3.4",
-    "publishedAt":  "2026-12-24T23:16:41Z",
-    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.4.exe?sha256=fb86698b4159761f",
-    "size":  8858112,
-    "sha256":  "fb86698b4159761ff7c8e3c2afaf90a314383f92dfcf28a238a60161fc0cd51d",
+    "version":  "2.3.5",
+    "name":  "KRYNEX V2.3.5",
+    "publishedAt":  "2026-12-25T21:17:21Z",
+    "url":  "https://prime-bit1.github.io/krynex/releases/Krynex-V2.3.5.exe?sha256=c4a94a7bb1bb88dd",
+    "size":  8862208,
+    "sha256":  "c4a94a7bb1bb88ddf3f16f37ebe2db0b374e17586ef264481b363857084cbf2e",
     "notes":  [
-                  "Website refresh: unobvious text motion is now always on - kinetic waving headline strip, looping Luau typer, animated terminal, moving gradient headings, pipeline marquee and word-by-word reveals",
-                  "Website access tasks reworked: Task 1 now shows the target Luau line and guides the tokens in order, Task 2 is a simple 10-tap charge core with no timing pressure, Task 3 keeps the pulse memory challenge",
-                  "One-time activation code: completing the three tasks generates a single-use KRX code alongside the private 30-minute download link",
-                  "KrynexLoader.exe now asks for the one-time activation code on first run, verifies its HMAC signature, records it as spent for the current user and refuses any second use",
-                  "Everything from V2.3.3 stays: stable executor startup/heartbeat, signed self-updates with What\u0027s New, and one signed KrynexLoader.exe download"
+                  "Injection is now verified, not assumed: remote LoadLibraryW/DllMain return codes are checked (including dead-thread codes like 0xC000071C), so a blocked or rejected attach reports a real failure instead of a false \"loaded\"",
+                  "Attach fails fast and truthfully: waits up to 30 seconds for the core pipe, checks whether the client is still alive, and reports whether the core never answered (Resolve failed or blocked) or the client exited",
+                  "Execution wait increased from 15s to 30s with a precise error message when the Luau hook sees no tick - no more unexplained \"15 seconds\" failure during game load or pause",
+                  "Execute log lines now include the core reply message so the UI shows exactly what happened",
+                  "Current Roblox client 0.751.0 / version-52ce6b53b208434f verified end-to-end on the unprotected DLL: attach, resolve, capability bypass, scheduler heartbeat and full Blade Ball v6.1 input-only script run in ~0.6s",
+                  "Blade Ball hub script source now ships v6.1 input-only (the v6.0 self-disabling SIGNED toast is gone)",
+                  "Everything from V2.3.4 stays: site refresh, activation gate, signed self-updates and 24/7 bots"
               ],
-    "signature":  "l2fAMQh4QRFPYq8yehm6/kbYzFJbKOh7g5DOX6zcmX3IU+iMHxtIt94y257YWx4CO1HJCS23KD4cZGZZevKY1eG/zQj9hoS4TvOkaGSHiuGgDZ0CJ0l/HJpMixt//HksCwirMLHQFijtdyhozy/gEyPGSb6andAXD/7JFgtW/FghVSg4E5wzbG2pR0tArhwLkKDSDZvvZqEO6GFWBqXresJ4eyVfzDNKDROY5dpnlsW70DL5Nn6+rbc4+rBIgdsWjC+SUjMh5NfOXsbKxAyXSozF17VhwH/sfTdyyC3jfNOFUC0g5Flasomy+7+mqvRUC4E/ghYwT+DGGwkYSPegkN9A1OMRdFM4bgC+Nj0VISzNR8QMfdugZJQUI1YkQlpJDs1AdOVkqi6l0XYhWnkIEtsLFi0WsfHyjYO3kTyQJBwtAvt98MJ4gYfGgdY2opxsfWb2pv257u1o6R2/YZBoId7DyHQgQ+ZgLDsOOWzyGNSAl2lriqLMCtHMGoBFUwni",
+    "signature":  "rCJCUuONR0Kr2iP3Ooa1bMoF2k/9gWGLKPzJYdR82EB1V2UWqLacV2g1LJeLMgsnYNTXmLrvijdDMx3B0u8Iu5+b6gf03lHe3eYlImg8t5onX2NEObsJ51Ci2hEYTEJE7q8D5IJB6a2y/Qws3CEqpy/Oi+P3V1fVpjIXPHNxEw6KOX5f1D8SEk0hdxZcGVJwfECZ0jLjZneViqVPkF6AZ8ryV4xcEFUhs5tCjy15+Ie4Yf1qkwKm24PXTti4heHhYYE5OV83E611lhtYdf+lb+U0QozA8M2g+gRtE3LrureiV6SL3MvMCNqACrJp2cF/44Tw+qYwusWosQMfxTu1gm8I4H6c0lRiT0EtXqrMXSct/U0I9py4BfNCzT7gCbUTDUTM9q2gTyyk72RTfpo/fI5z1fPI0bF5ME6d1DePrDYqFA4tzlGUfN3/TvkiWtJ8+1ga/MoSOK1BbKH1bJm7xDaQySU3vLuWZsZlufy2oarA3ood62Vfc4LcxrJk0WMc",
     "signer":  "KRYNEX Publisher",
     "loader":  "https://prime-bit1.github.io/krynex/downloads/KrynexLoader.exe",
     "site":  "https://prime-bit1.github.io/krynex/"
